@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>영화 선정 — 구월중 학년말 교과연계</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="rws.css">
+<link rel="stylesheet" href="app.css">
+<style>
+main { max-width: 1100px; }
+.tabs { display: flex; gap: 6px; margin: 14px 0 8px; flex-wrap: wrap; }
+.tabs button { border: 2px solid var(--line); background: #fff; border-radius: 99px; padding: 7px 14px; font-weight: 800; cursor: pointer; }
+.tabs button.on { background: var(--bl); border-color: var(--bl); color: #fff; }
+.cgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; margin-top: 10px; }
+.cc { display: flex; gap: 10px; background: #fff; border-radius: 14px; padding: 10px; box-shadow: 0 3px 10px rgba(60,50,20,.07); border: 3px solid transparent; }
+.cc.p1 { border-color: var(--or); } .cc.p2 { border-color: var(--sky); }
+.cc img { width: 78px; height: 117px; object-fit: cover; border-radius: 8px; flex: none; background: #ddd; }
+.cc .t { font-weight: 900; line-height: 1.3; } .cc .why { font-size: .85rem; margin: 4px 0; }
+.cc .note { font-size: .8rem; color: #b42318; font-weight: 700; }
+.cc .acts { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; align-items: center; }
+.cc .acts .btn { padding: 6px 10px; font-size: .85rem; }
+.star { color: var(--or-d); font-weight: 900; }
+.dec { background: var(--gr-soft); color: var(--gr-d); border-radius: 99px; padding: 2px 8px; font-weight: 900; font-size: .78rem; }
+.pickchips { display: flex; flex-wrap: wrap; gap: 6px; }
+.pickchips button { border: 2px solid var(--line); background: #fff; border-radius: 12px; padding: 8px 12px; font-weight: 800; cursor: pointer; }
+.pickchips button.on { background: var(--gr-d); border-color: var(--gr-d); color: #fff; }
+.sel { background: #fffaf0; border: 2px solid var(--gold); border-radius: 12px; padding: 10px 14px; font-weight: 800; margin-top: 10px; }
+.sbox { background: #fff; border-radius: 16px; padding: 12px 14px; box-shadow: 0 3px 12px rgba(60,50,20,.07); border-top: 5px solid var(--bl); margin-bottom: 12px; }
+.sbox h3 { margin: 0 0 6px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.sbox table { width: 100%; border-collapse: collapse; font-size: .88rem; margin-top: 6px; }
+.sbox th, .sbox td { padding: 6px; border-bottom: 1px solid var(--line-2); text-align: left; vertical-align: top; }
+.sbox th { color: var(--muted); font-weight: 800; }
+.decrow { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--line); }
+.decrow select, .decrow input { width: auto; padding: 7px 10px; font-size: .9rem; }
+.hide { display: none !important; }
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <div class="badge-no">🗳️</div>
+  <div class="tt"><b>교과별 영화 선정</b><small>구월중 학년말 교과연계 프로그램 · 2026. 12. 23.~2027. 1. 6. 4~6교시 · 선생님용</small></div>
+  <div class="top-chars"><img src="img/ch-read.png" alt=""><img src="img/ch-walk.png" alt=""><img src="img/ch-write.png" alt=""></div>
+</div></header>
+<main>
+  <div class="panel t-write mt" id="login">
+    <h2>선생님 확인</h2><p class="lead">쪽지로 안내한 교사 확인 코드를 넣어 주세요. (선정 결정은 결정 코드로 들어오면 단추가 보입니다)</p>
+    <div class="row mt"><input class="field" id="code" type="password" placeholder="교사 확인 코드"><button class="btn" id="enter" style="flex:0 0 auto">들어가기</button></div>
+    <div id="lerr"></div>
+  </div>
+  <div id="main" class="hide">
+    <div class="tabs" id="tabs"><button data-t="pick" class="on">① 영화 고르기</button><button data-t="stat">② 선정 현황</button></div>
+    <div id="vPick">
+      <div class="panel t-read mt">
+        <span class="lbl" style="margin-top:0">교과</span>
+        <div class="pickchips" id="subj"></div>
+        <p class="small mt">포스터 아래 <b>1지망·2지망</b>을 눌러 고르세요. <b>🎮 활동지</b>로 학생 활동지를 미리 해 볼 수 있어요. ★는 활동을 고려한 1순위입니다.</p>
+        <div class="cgrid" id="cands"></div>
+        <span class="lbl">목록에 없는 작품을 원하면 (활동지는 따로 만들어 드립니다)</span>
+        <input class="field" id="other" maxlength="60" placeholder="예) 작품명 · 넷플릭스 제공 여부">
+        <div class="sel" id="selView"></div>
+      </div>
+      <div class="panel t-walk mt">
+        <div class="who" style="grid-template-columns:1fr"><input class="field" id="teacher" maxlength="12" placeholder="선생님 이름"></div>
+        <span class="lbl">대상 학년 (모두 고르면 전체)</span><div class="pickchips" id="grades"></div>
+        <span class="lbl">희망 날짜 (여러 개 가능, 없으면 비워 두기)</span><div class="pickchips" id="dates"></div>
+        <span class="lbl">학생 활동지에 더 넣고 싶은 질문 (있으면)</span>
+        <textarea class="field" id="question" maxlength="500" style="min-height:80px" placeholder="예) 주인공이 포기하지 않은 까닭을 우리 교과 개념으로 설명해 보기"></textarea>
+        <span class="lbl">메모</span><input class="field" id="memo" maxlength="300" placeholder="예) 2·3반은 다른 날 희망">
+        <div id="perr"></div>
+        <button class="btn block orange mt2" id="send" style="font-size:1.1rem;padding:15px">희망 제출 ▶</button>
+        <p class="small center mt">같은 교과·같은 이름으로 다시 내면 앞의 것을 고쳐 씁니다. 회신 12. 18.(금)까지</p>
+      </div>
+    </div>
+    <div id="vStat" class="hide">
+      <div class="row mt" style="justify-content:space-between"><span class="small" id="upd"></span><button class="btn ghost" id="rf" style="flex:0 0 auto">↻ 새로 고침</button></div>
+      <div id="stat" class="mt"></div>
+    </div>
+    <p class="center small mt2"><a href="../">추천표</a> · <a href="./">학생 활동지</a> · <a href="dashboard.html">반별 통과 대시보드</a></p>
+  </div>
+</main>
+<footer class="ft"><span class="rws"><b>읽</b><b>걷</b><b>쓰</b></span>구월중학교 교무기획부 · 고른 내용은 기록 스프레드시트의 [영화 선정(희망)]·[결정된 영화] 시트에 남습니다</footer>
+<script src="config.js"></script>
+<script>
+(function () {
+const $ = s => document.querySelector(s), esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const SUBJ = ['체육', '과학', '음악', '영어', '사회·역사', '수학', '국어', '미술', '진로·도덕'];
+const DAYS = ['12/23(수)', '12/28(월)', '12/29(화)', '12/30(수)', '12/31(목)', '1/4(월)', '1/5(화)', '1/6(수)'];
+const demo = new URLSearchParams(location.search).has('demo');
+let C = [], D = { picks: [], decided: [], admin: false }, code = '', subj = '', first = '', second = '', grades = [], dates = [];
+const toast = (m, ms = 2000) => { const t = document.createElement('div'); t.className = 'toast'; t.textContent = m; document.body.appendChild(t); setTimeout(() => t.remove(), ms); };
+const titleOf = k => (C.find(c => c.key === k) || {}).title || k;
+
+async function api(params) {
+  if (demo) return demoApi(params);
+  if (!window.GAS_URL) throw new Error('기록 서버 주소가 없어요');
+  const r = await fetch(window.GAS_URL + '?' + new URLSearchParams(params));
+  return r.json();
+}
+async function post(o) {
+  if (demo) { demoPost(o); return { ok: true }; }
+  const r = await fetch(window.GAS_URL, { method: 'POST', body: JSON.stringify(Object.assign({ code }, o)) });
+  return r.json();
+}
+const ERR = { code: '코드가 맞지 않아요.', admin: '결정 코드로 들어와야 결정할 수 있어요.', teacher: '선생님 이름을 써 주세요.', film: '1지망 또는 목록 밖 작품을 골라 주세요.', subject: '교과를 골라 주세요.' };
+
+async function enter() {
+  code = $('#code').value.trim(); if (!code) return;
+  $('#lerr').innerHTML = '<p class="small">확인 중…</p>';
+  try {
+    const j = await api({ action: 'choose', code });
+    if (!j.ok) { $('#lerr').innerHTML = `<div class="err">${ERR[j.error] || j.error}</div>`; return; }
+    D = j; sessionStorage.setItem('gwm1:ccode', code);
+    $('#login').classList.add('hide'); $('#main').classList.remove('hide');
+    drawSubj(); drawCands(); drawStat();
+  } catch (e) { $('#lerr').innerHTML = `<div class="err">기록 서버에 연결하지 못했어요. (관리자가 Apps Script 승인을 마쳤는지 확인해 주세요)</div>`; }
+}
+$('#enter').onclick = enter; $('#code').onkeydown = e => { if (e.key === 'Enter') enter(); };
+
+function chips(el, list, sel, multi, cb) {
+  el.innerHTML = list.map(x => `<button data-v="${esc(x)}" class="${sel.includes(x) ? 'on' : ''}">${esc(x)}</button>`).join('');
+  el.querySelectorAll('button').forEach(b => b.onclick = () => cb(b.dataset.v));
+}
+function drawSubj() { chips($('#subj'), SUBJ, [subj], false, v => { subj = v; first = second = ''; prefill(); drawSubj(); drawCands(); }); }
+function drawGD() {
+  chips($('#grades'), ['1학년', '2학년', '3학년'], grades, true, v => { grades = grades.includes(v) ? grades.filter(x => x !== v) : grades.concat(v).sort(); drawGD(); });
+  chips($('#dates'), DAYS, dates, true, v => { dates = dates.includes(v) ? dates.filter(x => x !== v) : DAYS.filter(d => dates.includes(d) || d === v); drawGD(); });
+}
+function prefill() {
+  const name = $('#teacher').value.trim(); if (!subj || !name) return;
+  const p = D.picks.find(x => x.subject === subj && x.teacher === name); if (!p) return;
+  const k = s => (String(s).match(/\(([^)]+)\)\s*$/) || [])[1] || '';
+  first = k(p.first); second = k(p.second); $('#other').value = p.other || '';
+  grades = p.grades === '전체' ? ['1학년', '2학년', '3학년'] : String(p.grades).replace('학년', '').split('·').map(g => g + '학년');
+  dates = DAYS.filter(d => String(p.dates).includes(d)); $('#question').value = p.question || ''; $('#memo').value = p.memo || '';
+  drawGD(); toast('전에 낸 희망을 불러왔어요');
+}
+$('#teacher').onchange = () => { prefill(); drawCands(); };
+function drawCands() {
+  const list = C.filter(c => c.subject === subj);
+  $('#cands').innerHTML = !subj ? '<p class="small">먼저 교과를 골라 주세요.</p>' : list.map(c => {
+    const dec = D.decided.filter(d => d.subject === subj && d.key === c.key);
+    return `<div class="cc ${first === c.key ? 'p1' : second === c.key ? 'p2' : ''}"><img src="../posters/${esc(c.key)}.jpg" alt="">
+    <div><div class="t">${c.star ? '<span class="star">★</span> ' : ''}${esc(c.title)} ${dec.map(d => `<span class="dec">결정 ${esc(d.grades)}</span>`).join(' ')}</div>
+    <div class="small">${esc(c.en)} · ${esc(c.year)} · ${c.min}분</div><div class="why">${esc(c.why)}</div>${c.note ? `<div class="note">※ ${esc(c.note)}</div>` : ''}
+    <div class="acts"><button class="btn ${first === c.key ? 'orange' : 'ghost'}" data-p="1" data-k="${esc(c.key)}">1지망</button><button class="btn ${second === c.key ? '' : 'ghost'}" data-p="2" data-k="${esc(c.key)}">2지망</button>
+    <a class="small" href="./?m=${encodeURIComponent(c.key)}&s=${encodeURIComponent(subj)}" target="_blank">🎮 활동지</a></div></div></div>`;
+  }).join('');
+  $('#cands').querySelectorAll('[data-p]').forEach(b => b.onclick = () => {
+    const k = b.dataset.k;
+    if (b.dataset.p === '1') { first = first === k ? '' : k; if (second === k) second = ''; } else { second = second === k ? '' : k; if (first === k) first = ''; }
+    drawCands();
+  });
+  $('#selView').innerHTML = subj ? `선택: ${esc(subj)} · 1지망 <b>${first ? esc(titleOf(first)) : '—'}</b> · 2지망 <b>${second ? esc(titleOf(second)) : '—'}</b>` : '교과를 골라 주세요';
+}
+$('#send').onclick = async () => {
+  const o = { action: 'pick', subject: subj, teacher: $('#teacher').value.trim(), first, second, other: $('#other').value.trim(), grades: grades.map(g => g[0]).join(','), dates: dates.join(', '), question: $('#question').value.trim(), memo: $('#memo').value.trim() };
+  const err = !subj ? ERR.subject : o.teacher.length < 2 ? ERR.teacher : !first && !o.other ? ERR.film : '';
+  if (err) { $('#perr').innerHTML = `<div class="err">${err}</div>`; return; }
+  $('#perr').innerHTML = ''; $('#send').disabled = true;
+  try {
+    const j = await post(o);
+    if (!j.ok) { $('#perr').innerHTML = `<div class="err">${ERR[j.error] || j.error}</div>`; return; }
+    toast('제출했어요! 스프레드시트에 기록됐습니다 ✔', 2600); await reload();
+  } catch (e) { $('#perr').innerHTML = `<div class="err">보내지 못했어요. 인터넷 연결을 확인해 주세요.</div>`; }
+  finally { $('#send').disabled = false; }
+};
+
+async function reload() { try { const j = await api({ action: 'choose', code }); if (j.ok) { D = j; drawCands(); drawStat(); } } catch (e) {} }
+$('#rf').onclick = reload;
+$('#tabs').querySelectorAll('button').forEach(b => b.onclick = () => {
+  $('#tabs').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+  $('#vPick').classList.toggle('hide', b.dataset.t !== 'pick'); $('#vStat').classList.toggle('hide', b.dataset.t !== 'stat');
+  if (b.dataset.t === 'stat') reload();
+});
+
+function drawStat() {
+  $('#upd').textContent = '불러온 시각 ' + new Date().toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' }) + (D.admin ? ' · 결정 권한으로 보는 중' : '');
+  $('#stat').innerHTML = SUBJ.map(s => {
+    const ps = D.picks.filter(p => p.subject === s), ds = D.decided.filter(d => d.subject === s), cs = C.filter(c => c.subject === s);
+    const cnt = k => ps.filter(p => String(p.first).endsWith('(' + k + ')')).length;
+    const others = ps.filter(p => p.other).map(p => p.other);
+    return `<div class="sbox"><h3>${esc(s)} ${ds.length ? ds.map(d => `<span class="dec">✔ ${esc(d.grades)} 「${esc(d.title)}」${d.date ? ' · ' + esc(d.date) : ''}</span>${D.admin ? ` <button class="btn ghost" style="padding:3px 8px;font-size:.78rem" data-un="${esc(s)}" data-g="${esc(d.grades)}">취소</button>` : ''}`).join(' ') : '<span class="small">아직 결정 전</span>'}</h3>
+    <div class="small">1지망 수: ${cs.map(c => `${esc(c.title)} <b>${cnt(c.key)}</b>`).join(' · ')}${others.length ? ' · 목록 밖: ' + others.map(esc).join(', ') : ''}</div>
+    ${ps.length ? `<table><tr><th>선생님</th><th>학년</th><th>1지망</th><th>2지망·목록 밖</th><th>희망 날짜</th><th>질문·메모</th></tr>${ps.map(p => `<tr><td>${esc(p.teacher)}</td><td>${esc(p.grades)}</td><td>${esc(String(p.first).replace(/\s*\([^)]*\)$/, ''))}</td><td>${esc(String(p.second).replace(/\s*\([^)]*\)$/, ''))}${p.other ? ' ' + esc(p.other) : ''}</td><td>${esc(p.dates)}</td><td>${esc(p.question)}${p.memo ? '<br><span class="small">' + esc(p.memo) + '</span>' : ''}</td></tr>`).join('')}</table>` : '<p class="small">아직 낸 선생님이 없어요.</p>'}
+    ${D.admin ? `<div class="decrow"><b>결정:</b><select class="field" data-dk="${esc(s)}">${cs.map(c => `<option value="${esc(c.key)}">${esc(c.title)}</option>`).join('')}<option value="">(목록 밖 — 오른쪽에 작품명)</option></select>
+      <input class="field" data-dt="${esc(s)}" placeholder="목록 밖 작품명" style="max-width:150px">
+      <select class="field" data-dg="${esc(s)}"><option value="">전체 학년</option><option value="1">1학년</option><option value="2">2학년</option><option value="3">3학년</option><option value="1,2">1·2학년</option><option value="2,3">2·3학년</option></select>
+      <select class="field" data-dd="${esc(s)}"><option value="">날짜 미정</option>${DAYS.map(d => `<option>${d}</option>`).join('')}</select>
+      <button class="btn green" data-dec="${esc(s)}" style="padding:8px 14px">결정</button></div>` : ''}</div>`;
+  }).join('');
+  $('#stat').querySelectorAll('[data-dec]').forEach(b => b.onclick = async () => {
+    const s = b.dataset.dec, q = a => $(`[${a}="${s}"]`).value;
+    const j = await post({ action: 'decide', subject: s, key: q('data-dk'), title: q('data-dt'), grades: q('data-dg'), date: q('data-dd') });
+    if (!j.ok) return toast(ERR[j.error] || j.error); toast(s + ' 결정 기록 ✔'); reload();
+  });
+  $('#stat').querySelectorAll('[data-un]').forEach(b => b.onclick = async () => {
+    const g = b.dataset.g === '전체' ? '' : b.dataset.g.replace('학년', '').replace('·', ',');
+    const j = await post({ action: 'undecide', subject: b.dataset.un, grades: g });
+    if (!j.ok) return toast(ERR[j.error] || j.error); toast('결정을 취소했어요'); reload();
+  });
+}
+
+/* ?demo — 서버 없이 화면 미리 보기 */
+function demoApi(p) { return { ok: true, admin: true, picks: D.picks, decided: D.decided }; }
+function demoPost(o) {
+  if (o.action === 'pick') { D.picks = D.picks.filter(p => !(p.subject === o.subject && p.teacher === o.teacher)); D.picks.push({ subject: o.subject, teacher: o.teacher, grades: o.grades ? o.grades.split(',').length === 3 ? '전체' : o.grades.split(',').join('·') + '학년' : '전체', first: o.first ? titleOf(o.first) + ' (' + o.first + ')' : '', second: o.second ? titleOf(o.second) + ' (' + o.second + ')' : '', other: o.other, dates: o.dates, question: o.question, memo: o.memo }); }
+  if (o.action === 'decide') { const g = o.grades ? o.grades.split(',').join('·') + '학년' : '전체'; D.decided = D.decided.filter(d => !(d.subject === o.subject && d.grades === g)); D.decided.push({ subject: o.subject, grades: g, key: o.key, title: o.key ? titleOf(o.key) : o.title, date: o.date }); }
+  if (o.action === 'undecide') { const g = o.grades ? o.grades.split(',').join('·') + '학년' : '전체'; D.decided = D.decided.filter(d => !(d.subject === o.subject && d.grades === g)); }
+}
+
+(async function boot() {
+  try { C = await (await fetch('data/candidates.json', { cache: 'no-cache' })).json(); } catch (e) { C = []; }
+  drawGD();
+  if (demo) { $('#code').value = 'demo'; enter(); return; }
+  const saved = sessionStorage.getItem('gwm1:ccode'); if (saved) { $('#code').value = saved; enter(); }
+})();
+})();
+</script>
+</body>
+</html>

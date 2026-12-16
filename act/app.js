@@ -108,6 +108,20 @@ function home(filter) {
     `<div class="subj-tabs"><button class="${f ? '' : 'on'}" data-f="">전체</button>${subjects.map(s => `<button class="${f === s ? 'on' : ''}" data-f="${esc(s)}">${esc(s)}</button>`).join('')}</div>
     <div class="mgrid">${items.map(m => `<a class="mcard" href="?m=${encodeURIComponent(m.key)}"><img src="../posters/${esc(m.key)}.jpg" alt="" loading="lazy"><div class="mt-t">${esc(m.title)}</div><div class="mt-s">${esc(m.subjects.join(' · '))} · ${m.min}분</div></a>`).join('')}</div>`;
   app.querySelectorAll('.subj-tabs button').forEach(b => b.onclick = () => home(b.dataset.f));
+  showChosen();
+}
+/* 선생님들이 정한 영화(결정된 영화)를 맨 위에 보여 줌 */
+let chosenCache = null;
+async function showChosen() {
+  if (!window.GAS_URL) return;
+  try {
+    if (!chosenCache) { const j = await (await fetch(window.GAS_URL + '?action=chosen')).json(); chosenCache = j.ok ? j.decided || [] : []; }
+    const list = chosenCache.filter(d => d.key && S.list.some(m => m.key === d.key));
+    if (!list.length || !$('.mgrid')) return;
+    const box = document.createElement('div'); box.className = 'panel t-walk'; box.style.marginBottom = '12px';
+    box.innerHTML = `<b>🏫 우리 학교가 고른 영화</b><div class="pickrow">${list.map(d => `<a class="chipc" href="?m=${encodeURIComponent(d.key)}&s=${encodeURIComponent(d.subject)}">${esc(d.subject)} · ${esc(d.title)}<br><span class="small">${esc(d.grades)}${d.date ? ' · ' + esc(d.date) : ''}</span></a>`).join('')}</div>`;
+    const tabs = $('.subj-tabs'); if (tabs && !$('.pickrow')) tabs.before(box);
+  } catch (e) {}
 }
 
 /* ---------- 화면 2: 시작(학생 정보) ---------- */

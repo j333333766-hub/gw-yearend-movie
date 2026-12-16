@@ -38,3 +38,9 @@ for (const k of ORDER) {
 }
 fs.writeFileSync(new URL('list.json', dir), JSON.stringify(list, null, 1));
 console.log('영화', list.length, '편 · 오류', errs.length); errs.forEach(e => console.log(' -', e));
+
+// 영화 선정용 후보 목록 → Apps Script(gas/Candidates.gs)
+const cand = JSON.parse(fs.readFileSync(new URL('candidates.json', dir), 'utf8'));
+cand.forEach(c => { if (!list.some(m => m.key === c.key)) console.log(' - 후보에 활동지 없는 영화:', c.key); });
+fs.writeFileSync(new URL('../../gas/Candidates.gs', dir), '/** 자동 생성(tools_check.mjs) — 손으로 고치지 말고 추천표 생성기(gen.py)를 고친 뒤 다시 만들기 */\nconst CANDIDATES = ' + JSON.stringify(cand.map(c => [c.subject, c.order, c.star ? '★' : '', c.key, c.title, c.en, c.min, c.why, c.note])) + ';\n');
+console.log('후보', cand.length, '건 → gas/Candidates.gs');

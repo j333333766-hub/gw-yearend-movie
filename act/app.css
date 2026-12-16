@@ -22,6 +22,9 @@ main { max-width: 860px; }
 .subj-tabs button { border: 2px solid var(--line); background: #fff; border-radius: 99px; padding: 6px 12px; font-weight: 800; cursor: pointer; }
 .subj-tabs button.on { background: var(--bl); border-color: var(--bl); color: #fff; }
 
+.pickrow { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.pickrow .chipc { text-decoration: none; color: inherit; }
+
 /* 학생 정보 */
 .who { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .who select, .who input { width: 100%; }
