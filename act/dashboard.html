@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>영화 감상 미션 — 반별 통과 대시보드</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="rws.css">
+<link rel="stylesheet" href="app.css">
+<style>
+main { max-width: 1200px; }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.filters select, .filters input { width: auto; min-width: 110px; padding: 9px 12px; font-size: .95rem; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin: 14px 0; }
+.kpi { background: #fff; border-radius: 14px; padding: 12px 14px; border-top: 5px solid var(--c); box-shadow: 0 3px 10px rgba(60,50,20,.06); }
+.kpi b { display: block; font-size: 1.7rem; font-weight: 900; color: var(--cd); }
+.kpi span { font-size: .85rem; color: var(--muted); font-weight: 700; }
+.clsgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.cls { background: #fff; border-radius: 16px; padding: 12px 14px; box-shadow: 0 3px 12px rgba(60,50,20,.07); border-top: 5px solid var(--gr); }
+.cls h3 { margin: 0 0 6px; display: flex; justify-content: space-between; font-size: 1.05rem; }
+.cls h3 small { color: var(--gr-d); font-weight: 900; }
+.bar { height: 10px; background: #efe9dc; border-radius: 99px; overflow: hidden; margin-bottom: 8px; }
+.bar i { display: block; height: 100%; background: var(--gr); }
+.names { display: flex; flex-wrap: wrap; gap: 5px; }
+.nm { border: 0; border-radius: 99px; padding: 4px 10px; font-weight: 800; font-size: .85rem; cursor: pointer; }
+.nm.pass { background: var(--gr); color: #fff; }
+.nm.ing { background: #f3eee3; color: var(--ink); }
+table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 12px; overflow: hidden; font-size: .9rem; }
+th, td { padding: 7px 8px; border-bottom: 1px solid var(--line-2); text-align: center; }
+th { background: var(--bl); color: #fff; font-weight: 800; position: sticky; top: 0; }
+td.l { text-align: left; }
+tr:hover td { background: #fffaf0; cursor: pointer; }
+.ok { color: var(--gr-d); font-weight: 900; } .no { color: #c9c1b0; }
+.tabs { display: flex; gap: 6px; margin: 14px 0 8px; }
+.tabs button { border: 2px solid var(--line); background: #fff; border-radius: 99px; padding: 7px 14px; font-weight: 800; cursor: pointer; }
+.tabs button.on { background: var(--or); border-color: var(--or); color: #fff; }
+.mv { display: flex; gap: 10px; align-items: center; background: #fff; border-radius: 12px; padding: 8px 12px; margin-bottom: 6px; }
+.mv .rk { font-weight: 900; font-size: 1.3rem; width: 34px; text-align: center; }
+.mv img { width: 40px; height: 60px; object-fit: cover; border-radius: 6px; }
+.mv .st { margin-left: auto; font-weight: 900; color: var(--or-d); }
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <div class="badge-no">📊</div>
+  <div class="tt"><b>영화 감상 미션 · 반별 통과 대시보드</b><small>구월중 학년말 교과연계 프로그램 · 선생님용</small></div>
+  <div class="top-chars"><img src="img/ch-read.png" alt=""><img src="img/ch-walk.png" alt=""><img src="img/ch-write.png" alt=""></div>
+</div></header>
+<main>
+  <div class="panel t-write mt" id="login">
+    <h2>선생님 확인</h2><p class="lead">기록 시트의 [설정] 탭 B1 칸에 있는 교사 확인 코드를 넣어 주세요.</p>
+    <div class="row mt"><input class="field" id="code" type="password" placeholder="교사 확인 코드"><button class="btn" id="enter" style="flex:0 0 auto">보기</button></div>
+    <div id="lerr"></div>
+  </div>
+  <div id="dash" class="hide">
+    <div class="filters mt">
+      <select class="field" id="fg"><option value="">전체 학년</option><option>1</option><option>2</option><option>3</option></select>
+      <select class="field" id="fc"><option value="">전체 반</option></select>
+      <select class="field" id="fm"><option value="">전체 영화</option></select>
+      <input class="field" id="fq" placeholder="이름 찾기">
+      <button class="btn ghost" id="rf">↻ 새로 고침</button>
+      <span class="small" id="upd"></span>
+    </div>
+    <div class="kpis" id="kpis"></div>
+    <div class="tabs"><button data-t="cls" class="on">반별 통과</button><button data-t="tbl">학생 목록</button><button data-t="best">올해의 영화(별점)</button></div>
+    <div id="view"></div>
+    <p class="small mt">통과 = ① 이해 퀴즈 7개 이상 + ② 게임 미션 성공 + ③ 교과 미션(문제·생각 쓰기) + ④ 감상(별점·대사·소감). 이름을 누르면 학생이 쓴 글을 볼 수 있어요. 1분마다 저절로 새로 고칩니다.</p>
+  </div>
+</main>
+<div class="modal hide" id="md"><div class="box"><h3><span id="mdt"></span><button class="x" id="mdx">✕</button></h3><div id="mdb" class="mt"></div></div></div>
+<footer class="ft"><span class="rws"><b>읽</b><b>걷</b><b>쓰</b></span>구월중학교 교무기획부 · 학생 기록은 2027. 2. 말에 지웁니다</footer>
+<script src="config.js"></script>
+<script>
+(function(){
+const $=s=>document.querySelector(s), esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let H=[], R=[], tab='cls', timer=null;
+const I=n=>H.indexOf(n);
+const demo=new URLSearchParams(location.search).has('demo');
+async function get(code){
+  if(demo) return demoData();
+  if(!window.GAS_URL) throw new Error('기록 서버 주소(config.js의 GAS_URL)가 아직 비어 있어요.');
+  const r=await fetch(window.GAS_URL+'?action=list&code='+encodeURIComponent(code)); const j=await r.json();
+  if(!j.ok) throw new Error(j.error==='code'?'코드가 맞지 않아요.':j.error); return j;
+}
+function demoData(){
+  const head=['갱신 시각','영화키','영화','교과','학년','반','번호','이름','마지막 단계','퀴즈 최고(10)','퀴즈 시도','게임','게임 실수','교과 미션','교과 생각 쓰기','별점','기억에 남는 대사','소감','XP','배지','통과','통과 시각','첫 기록'];
+  const ms=[['windmill','바람을 길들인 풍차소년','과학'],['klaus','클라우스','영어'],['nyad','나이애드의 다섯 번째 파도','체육']];
+  const rows=[];for(let c=1;c<=4;c++)for(let n=1;n<=12;n++){const m=ms[(c+n)%3],p=(n*7+c)%3!==0;rows.push(['12.23 11:2'+(n%10),m[0],m[1],m[2],1,c,n,'학생'+c+'-'+n,p?'pass':'game',p?8+(n%3):5,1,p?'성공':'',n%4,p?'완료':'',p?'영화에서 풍차가 돌면서 운동 에너지가 전기 에너지로 바뀌는 장면이 인상 깊었다. (예시)':'',p?3+(n%3):0,p?'예시 대사':'',p?'예시 소감입니다. 친구에게 추천하고 싶어요.':'',p?250:90,p?'pass':'',p?'통과':'',p?'12.23 11:30':'','12.23 11:00']);}
+  return {ok:true,head,rows};
+}
+async function load(){
+  const code=$('#code').value.trim();
+  try{ const j=await get(code); H=j.head; R=j.rows; localStorage.setItem('gwm1:tcode',code);
+    $('#login').classList.add('hide'); $('#dash').classList.remove('hide'); opts(); draw();
+    $('#upd').textContent='마지막 갱신 '+new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'});
+    clearInterval(timer); timer=setInterval(load,60000);
+  }catch(e){ $('#lerr').innerHTML='<div class="err">'+esc(e.message)+'</div>'; }
+}
+function opts(){
+  const keep=[$('#fc').value,$('#fm').value];
+  const cls=[...new Set(R.map(r=>+r[I('반')]))].sort((a,b)=>a-b);
+  $('#fc').innerHTML='<option value="">전체 반</option>'+cls.map(c=>`<option>${c}</option>`).join('');
+  const mv=[...new Map(R.map(r=>[r[I('영화키')],r[I('영화')]])).entries()];
+  $('#fm').innerHTML='<option value="">전체 영화</option>'+mv.map(([k,t])=>`<option value="${esc(k)}">${esc(t)}</option>`).join('');
+  $('#fc').value=keep[0]; $('#fm').value=keep[1];
+}
+function rows(){
+  const g=$('#fg').value,c=$('#fc').value,m=$('#fm').value,q=$('#fq').value.trim();
+  return R.filter(r=>(!g||r[I('학년')]==g)&&(!c||r[I('반')]==c)&&(!m||r[I('영화키')]===m)&&(!q||String(r[I('이름')]).includes(q)));
+}
+function draw(){
+  const rs=rows(), pass=rs.filter(r=>r[I('통과')]==='통과');
+  const people=new Set(rs.map(r=>r[I('학년')]+'-'+r[I('반')]+'-'+r[I('번호')]));
+  const ppass=new Set(pass.map(r=>r[I('학년')]+'-'+r[I('반')]+'-'+r[I('번호')]));
+  $('#kpis').innerHTML=[['t-walk',people.size,'참여 학생'],['t-read',ppass.size,'통과 학생(1편 이상)'],['t-write',people.size?Math.round(ppass.size/people.size*100)+'%':'-','통과율'],['t-read',rs.length,'활동지 수(영화×교과)']].map(k=>`<div class="kpi ${k[0]}"><b>${k[1]}</b><span>${k[2]}</span></div>`).join('');
+  document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));
+  if(tab==='cls'){
+    const by={}; rs.forEach(r=>{const k=r[I('학년')]+'학년 '+r[I('반')]+'반'; (by[k]=by[k]||[]).push(r);});
+    const keys=Object.keys(by).sort((a,b)=>{const p=s=>s.match(/\d+/g).map(Number);const x=p(a),y=p(b);return x[0]-y[0]||x[1]-y[1];});
+    $('#view').innerHTML=keys.length?`<div class="clsgrid">${keys.map(k=>{const L=by[k].sort((a,b)=>a[I('번호')]-b[I('번호')]);const ps=L.filter(r=>r[I('통과')]==='통과');
+      return `<div class="cls"><h3>${k}<small>통과 ${ps.length} / ${L.length}</small></h3><div class="bar"><i style="width:${L.length?ps.length/L.length*100:0}%"></i></div>
+      <div class="names">${L.map(r=>`<button class="nm ${r[I('통과')]==='통과'?'pass':'ing'}" data-i="${R.indexOf(r)}" title="${esc(r[I('영화')])}">${r[I('번호')]} ${esc(r[I('이름')])}${r[I('통과')]==='통과'?' ✔':''}</button>`).join('')}</div></div>`;}).join('')}</div>`:'<p class="center small mt2">아직 기록이 없어요.</p>';
+  } else if(tab==='tbl'){
+    const L=rs.slice().sort((a,b)=>a[I('학년')]-b[I('학년')]||a[I('반')]-b[I('반')]||a[I('번호')]-b[I('번호')]);
+    const mk=v=>v?'<span class="ok">✔</span>':'<span class="no">·</span>';
+    $('#view').innerHTML=`<div style="overflow:auto;max-height:70vh"><table><tr><th>학년</th><th>반</th><th>번호</th><th>이름</th><th>영화</th><th>교과</th><th>① 퀴즈</th><th>② 게임</th><th>③ 교과</th><th>④ 감상</th><th>통과</th><th>갱신</th></tr>
+      ${L.map(r=>`<tr data-i="${R.indexOf(r)}"><td>${r[I('학년')]}</td><td>${r[I('반')]}</td><td>${r[I('번호')]}</td><td class="l"><b>${esc(r[I('이름')])}</b></td><td class="l">${esc(r[I('영화')])}</td><td>${esc(r[I('교과')])}</td>
+      <td>${r[I('퀴즈 최고(10)')]===''?'·':r[I('퀴즈 최고(10)')]+'/10'}</td><td>${mk(r[I('게임')])}</td><td>${mk(r[I('교과 미션')])}</td><td>${mk(r[I('별점')])}</td><td>${r[I('통과')]?'<b class="ok">통과</b>':''}</td><td class="small">${esc(r[I('갱신 시각')])}</td></tr>`).join('')}</table></div>`;
+  } else {
+    const by={}; rs.filter(r=>+r[I('별점')]>0).forEach(r=>{const k=r[I('영화키')];(by[k]=by[k]||{t:r[I('영화')],s:0,n:0});by[k].s+=+r[I('별점')];by[k].n++;});
+    const L=Object.entries(by).map(([k,v])=>({k,t:v.t,avg:v.s/v.n,n:v.n})).sort((a,b)=>b.avg-a.avg||b.n-a.n);
+    $('#view').innerHTML=L.length?L.map((m,i)=>`<div class="mv"><span class="rk">${['🥇','🥈','🥉'][i]||i+1}</span><img src="../posters/${esc(m.k)}.jpg" alt=""><b>${esc(m.t)}</b><span class="small">${m.n}명 평가</span><span class="st">⭐ ${m.avg.toFixed(2)}</span></div>`).join('')+'<p class="small">위 칸에서 학년·반을 고르면 「우리 반 올해의 영화」를 볼 수 있어요.</p>':'<p class="center small mt2">아직 별점이 없어요.</p>';
+  }
+  document.querySelectorAll('[data-i]').forEach(e=>e.onclick=()=>detail(R[+e.dataset.i]));
+}
+function detail(r){
+  $('#mdt').textContent=`${r[I('학년')]}-${r[I('반')]} ${r[I('번호')]}번 ${r[I('이름')]} · ${r[I('영화')]}`;
+  const f=(k,l)=>`<p><b>${l||k}</b><br>${esc(r[I(k)])||'<span class="small">—</span>'}</p>`;
+  $('#mdb').innerHTML=`<p>${r[I('통과')]?'<b class="ok">🏆 통과</b> ('+esc(r[I('통과 시각')])+')':'진행 중 · 마지막 단계: '+esc(r[I('마지막 단계')])}</p>
+    <p>① 퀴즈 ${esc(r[I('퀴즈 최고(10)')])}/10 (${esc(r[I('퀴즈 시도')])}번 도전) · ② 게임 ${r[I('게임')]?'성공(실수 '+esc(r[I('게임 실수')])+')':'아직'} · XP ${esc(r[I('XP')])}</p>
+    ${f('교과 생각 쓰기','③ '+esc(r[I('교과')])+' 생각 쓰기')}<p><b>④ 별점</b> ${'⭐'.repeat(+r[I('별점')]||0)}</p>${f('기억에 남는 대사')}${f('소감')}`;
+  $('#md').classList.remove('hide');
+}
+$('#mdx').onclick=()=>$('#md').classList.add('hide');
+$('#md').onclick=e=>{if(e.target.id==='md')$('#md').classList.add('hide');};
+$('#enter').onclick=load; $('#code').onkeydown=e=>{if(e.key==='Enter')load();};
+['#fg','#fc','#fm'].forEach(s=>$(s).onchange=draw); $('#fq').oninput=draw; $('#rf').onclick=load;
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;draw();});
+const saved=localStorage.getItem('gwm1:tcode'); if(saved){$('#code').value=saved;} if(demo||saved) load();
+})();
+</script>
+</body>
+</html>

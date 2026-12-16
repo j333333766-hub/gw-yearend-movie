@@ -1,0 +1,317 @@
+[
+ {
+  "key": "nyad",
+  "title": "나이애드의 다섯 번째 파도",
+  "en": "NYAD",
+  "year": 2023,
+  "min": 121,
+  "subjects": [
+   "체육",
+   "수학"
+  ],
+  "game": "adventure"
+ },
+ {
+  "key": "hustle",
+  "title": "허슬",
+  "en": "Hustle",
+  "year": 2022,
+  "min": 118,
+  "subjects": [
+   "체육"
+  ],
+  "game": "sort"
+ },
+ {
+  "key": "phoenix",
+  "title": "라이징 피닉스",
+  "en": "Rising Phoenix",
+  "year": 2020,
+  "min": 106,
+  "subjects": [
+   "체육",
+   "진로·도덕"
+  ],
+  "game": "match"
+ },
+ {
+  "key": "icarus",
+  "title": "이카루스",
+  "en": "Icarus",
+  "year": 2017,
+  "min": 121,
+  "subjects": [
+   "체육",
+   "진로·도덕"
+  ],
+  "game": "sort"
+ },
+ {
+  "key": "windmill",
+  "title": "바람을 길들인 풍차소년",
+  "en": "The Boy Who Harnessed the Wind",
+  "year": 2019,
+  "min": 113,
+  "subjects": [
+   "과학",
+   "진로·도덕"
+  ],
+  "game": "chain"
+ },
+ {
+  "key": "attenborough",
+  "title": "데이비드 애튼버러: 우리의 지구를 위하여",
+  "en": "David Attenborough: A Life on Our Planet",
+  "year": 2020,
+  "min": 83,
+  "subjects": [
+   "과학"
+  ],
+  "game": "chain"
+ },
+ {
+  "key": "overmoon",
+  "title": "오버 더 문",
+  "en": "Over the Moon",
+  "year": 2020,
+  "min": 100,
+  "subjects": [
+   "과학"
+  ],
+  "game": "cipher"
+ },
+ {
+  "key": "jung_e",
+  "title": "정이",
+  "en": "JUNG_E",
+  "year": 2023,
+  "min": 99,
+  "subjects": [
+   "과학"
+  ],
+  "game": "sort"
+ },
+ {
+  "key": "vivo",
+  "title": "비보의 살아있는 모험",
+  "en": "Vivo",
+  "year": 2021,
+  "min": 99,
+  "subjects": [
+   "음악"
+  ],
+  "game": "rhythm"
+ },
+ {
+  "key": "leo",
+  "title": "레오",
+  "en": "Leo",
+  "year": 2023,
+  "min": 102,
+  "subjects": [
+   "음악"
+  ],
+  "game": "match"
+ },
+ {
+  "key": "tick",
+  "title": "틱, 틱... 붐!",
+  "en": "tick, tick... BOOM!",
+  "year": 2021,
+  "min": 115,
+  "subjects": [
+   "음악"
+  ],
+  "game": "chain"
+ },
+ {
+  "key": "enola",
+  "title": "에놀라 홈즈",
+  "en": "Enola Holmes",
+  "year": 2020,
+  "min": 123,
+  "subjects": [
+   "영어"
+  ],
+  "game": "cipher"
+ },
+ {
+  "key": "klaus",
+  "title": "클라우스",
+  "en": "Klaus",
+  "year": 2019,
+  "min": 96,
+  "subjects": [
+   "영어",
+   "미술"
+  ],
+  "game": "adventure"
+ },
+ {
+  "key": "sugar",
+  "title": "기상천외한 헨리 슈거 이야기",
+  "en": "The Wonderful Story of Henry Sugar",
+  "year": 2023,
+  "min": 39,
+  "subjects": [
+   "영어",
+   "국어"
+  ],
+  "game": "chain"
+ },
+ {
+  "key": "seabeast",
+  "title": "씨 비스트",
+  "en": "The Sea Beast",
+  "year": 2022,
+  "min": 115,
+  "subjects": [
+   "사회·역사"
+  ],
+  "game": "sort"
+ },
+ {
+  "key": "6888",
+  "title": "6888 중앙우편대대",
+  "en": "The Six Triple Eight",
+  "year": 2024,
+  "min": 127,
+  "subjects": [
+   "사회·역사"
+  ],
+  "game": "cipher"
+ },
+ {
+  "key": "dig",
+  "title": "더 디그",
+  "en": "The Dig",
+  "year": 2021,
+  "min": 112,
+  "subjects": [
+   "사회·역사"
+  ],
+  "game": "match"
+ },
+ {
+  "key": "mogadishu",
+  "title": "모가디슈",
+  "en": "Escape from Mogadishu",
+  "year": 2021,
+  "min": 121,
+  "subjects": [
+   "사회·역사"
+  ],
+  "game": "adventure"
+ },
+ {
+  "key": "mitchells",
+  "title": "미첼 가족과 기계 전쟁",
+  "en": "The Mitchells vs. the Machines",
+  "year": 2021,
+  "min": 113,
+  "subjects": [
+   "수학"
+  ],
+  "game": "sort"
+ },
+ {
+  "key": "infinity",
+  "title": "무한대를 향해",
+  "en": "A Trip to Infinity",
+  "year": 2022,
+  "min": 81,
+  "subjects": [
+   "수학"
+  ],
+  "game": "cipher"
+ },
+ {
+  "key": "prime",
+  "title": "이상한 나라의 수학자",
+  "en": "In Our Prime",
+  "year": 2022,
+  "min": 117,
+  "subjects": [
+   "수학"
+  ],
+  "game": "cipher"
+ },
+ {
+  "key": "orion",
+  "title": "오리온과 어둠",
+  "en": "Orion and the Dark",
+  "year": 2024,
+  "min": 93,
+  "subjects": [
+   "국어"
+  ],
+  "game": "match"
+ },
+ {
+  "key": "matilda",
+  "title": "로알드 달의 뮤지컬 마틸다",
+  "en": "Roald Dahl's Matilda the Musical",
+  "year": 2022,
+  "min": 117,
+  "subjects": [
+   "국어",
+   "음악"
+  ],
+  "game": "adventure"
+ },
+ {
+  "key": "girl20",
+  "title": "20세기 소녀",
+  "en": "20th Century Girl",
+  "year": 2022,
+  "min": 119,
+  "subjects": [
+   "국어"
+  ],
+  "game": "chain"
+ },
+ {
+  "key": "wallace",
+  "title": "월레스와 그로밋: 복수의 날개",
+  "en": "Wallace & Gromit: Vengeance Most Fowl",
+  "year": 2024,
+  "min": 79,
+  "subjects": [
+   "미술"
+  ],
+  "game": "chain"
+ },
+ {
+  "key": "chickenrun",
+  "title": "치킨 런: 너겟의 탄생",
+  "en": "Chicken Run: Dawn of the Nugget",
+  "year": 2023,
+  "min": 101,
+  "subjects": [
+   "미술"
+  ],
+  "game": "adventure"
+ },
+ {
+  "key": "social",
+  "title": "소셜 딜레마",
+  "en": "The Social Dilemma",
+  "year": 2020,
+  "min": 94,
+  "subjects": [
+   "진로·도덕"
+  ],
+  "game": "sort"
+ },
+ {
+  "key": "nimona",
+  "title": "니모나",
+  "en": "Nimona",
+  "year": 2023,
+  "min": 99,
+  "subjects": [
+   "진로·도덕"
+  ],
+  "game": "adventure"
+ }
+]

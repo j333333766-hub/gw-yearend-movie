@@ -1,0 +1,72 @@
+/**
+ * 구월중 학년말 영화 감상 미션 — 기록 서버 (스프레드시트에 붙은 Apps Script)
+ * 학생 화면(GitHub Pages act/) → doPost 로 진행 상황 저장 (학생·영화·교과마다 한 줄, 다시 보내면 그 줄을 갱신)
+ * 대시보드(act/dashboard.html) → doGet?action=list&code=교사코드 로 읽기
+ * 처음 한 번: 편집기에서 setup 실행(권한 승인) → 배포 > 새 배포 > 웹 앱(실행: 나, 액세스: 모든 사용자)
+ */
+const SHEET = '기록';
+const HEAD = ['갱신 시각', '영화키', '영화', '교과', '학년', '반', '번호', '이름', '마지막 단계', '퀴즈 최고(10)', '퀴즈 시도', '게임', '게임 실수',
+  '교과 미션', '교과 생각 쓰기', '별점', '기억에 남는 대사', '소감', 'XP', '배지', '통과', '통과 시각', '첫 기록', 'key'];
+
+function setup() {
+  const ss = SpreadsheetApp.getActive();
+  let sh = ss.getSheetByName(SHEET) || ss.insertSheet(SHEET, 0);
+  if (sh.getLastRow() === 0) {
+    sh.getRange(1, 1, 1, HEAD.length).setValues([HEAD]).setFontWeight('bold').setBackground('#1a64b7').setFontColor('#ffffff');
+    sh.setFrozenRows(1); sh.hideColumns(HEAD.length);
+  }
+  let cf = ss.getSheetByName('설정') || ss.insertSheet('설정');
+  if (!cf.getRange('B1').getValue()) {
+    cf.getRange('A1:B3').setValues([['교사 확인 코드', 'gw2026'], ['설명', '대시보드에서 이 코드를 넣어야 학생 기록이 보입니다. 바꿔도 됩니다.'], ['기록 지우기', '2027. 2. 말에 [기록] 시트 2행부터 모두 지웁니다.']]);
+  }
+  ['Sheet1', '시트1'].forEach(n => { const s = ss.getSheetByName(n); if (s && ss.getSheets().length > 2 && s.getLastRow() === 0) ss.deleteSheet(s); });
+  return 'ok';
+}
+
+function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
+function safe_(v, max) { let s = String(v == null ? '' : v).slice(0, max || 500); if (/^[=+\-@]/.test(s)) s = "'" + s; return s; }
+function num_(v, lo, hi) { const n = Math.round(Number(v)); return isFinite(n) && n >= lo && n <= hi ? n : ''; }
+
+function doPost(e) {
+  try {
+    const d = JSON.parse(e.postData.contents);
+    if (d.action !== 'save') return out_({ ok: false, error: 'action' });
+    const g = num_(d.grade, 1, 3), c = num_(d.cls, 1, 20), n = num_(d.no, 1, 50);
+    const movie = safe_(d.movie, 40), subj = safe_(d.subject, 20);
+    if (!g || !c || !n || !movie) return out_({ ok: false, error: 'who' });
+    const key = [movie, subj, g, c, n].join('|');
+    const lock = LockService.getScriptLock(); lock.waitLock(20000);
+    try {
+      const sh = SpreadsheetApp.getActive().getSheetByName(SHEET) || (setup(), SpreadsheetApp.getActive().getSheetByName(SHEET));
+      const now = new Date();
+      const last = sh.getLastRow();
+      let row = 0, prev = null;
+      if (last > 1) {
+        const f = sh.getRange(2, HEAD.length, last - 1, 1).createTextFinder(key).matchEntireCell(true).findNext();
+        if (f) { row = f.getRow(); prev = sh.getRange(row, 1, 1, HEAD.length).getValues()[0]; }
+      }
+      const pass = d.pass ? '통과' : '';
+      const vals = [now, movie, safe_(d.title, 60), subj, g, c, n, safe_(d.name, 12), safe_(d.stage, 10), num_(d.quiz, 0, 10), num_(d.quizTries, 0, 999),
+        d.game ? '성공' : '', num_(d.gameMistakes, 0, 9999), d.subj ? '완료' : '', safe_(d.write, 2000), num_(d.stars, 0, 5), safe_(d.quote, 200), safe_(d.review, 2000),
+        num_(d.xp, 0, 9999), safe_(d.badges, 100), pass, prev && prev[21] ? prev[21] : (pass ? now : ''), prev ? prev[22] : now, key];
+      if (row) sh.getRange(row, 1, 1, HEAD.length).setValues([vals]); else sh.appendRow(vals);
+    } finally { lock.releaseLock(); }
+    return out_({ ok: true });
+  } catch (err) { return out_({ ok: false, error: String(err) }); }
+}
+
+function doGet(e) {
+  const p = (e && e.parameter) || {};
+  if (p.action === 'ping') return out_({ ok: true, t: new Date().toISOString() });
+  if (p.action === 'list') {
+    const code = String(SpreadsheetApp.getActive().getSheetByName('설정').getRange('B1').getValue());
+    if (String(p.code || '') !== code) return out_({ ok: false, error: 'code' });
+    const sh = SpreadsheetApp.getActive().getSheetByName(SHEET);
+    const last = sh.getLastRow();
+    const rows = last > 1 ? sh.getRange(2, 1, last - 1, HEAD.length - 1).getValues() : [];
+    const tz = Session.getScriptTimeZone();
+    const f = v => v instanceof Date ? Utilities.formatDate(v, tz, 'MM.dd HH:mm') : v;
+    return out_({ ok: true, head: HEAD.slice(0, -1), rows: rows.map(r => r.map(f)) });
+  }
+  return out_({ ok: true, msg: '구월중 영화 감상 미션 기록 서버' });
+}
