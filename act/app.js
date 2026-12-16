@@ -28,12 +28,30 @@ function guide(ch, text) { const img = { read: 'ch-read', walk: 'ch-walk', write
 function top(title, sub) { $('#hTitle').textContent = title; $('#hSub').textContent = sub; document.title = title + ' — 영화 감상 미션'; }
 window.scrollToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
 
+/* ---------- 효과음·글자 크기 ---------- */
+let sfxAc = null, muted = !!load('gwm1:mute', false);
+function sfx(kind) {
+  if (muted) return;
+  try {
+    const a = sfxAc || (sfxAc = new (window.AudioContext || window.webkitAudioContext)()); a.resume();
+    const notes = { ok: [[660, 0], [990, .09]], no: [[220, 0], [180, .12]], win: [[523, 0], [659, .1], [784, .2], [1047, .3]], tap: [[880, 0]] }[kind] || [];
+    notes.forEach(([f, d]) => { const t = a.currentTime + d, o = a.createOscillator(), g = a.createGain(); o.type = kind === 'no' ? 'square' : 'triangle'; o.frequency.value = f; g.gain.setValueAtTime(kind === 'no' ? .05 : .12, t); g.gain.exponentialRampToValueAtTime(.001, t + .18); o.connect(g).connect(a.destination); o.start(t); o.stop(t + .2); });
+  } catch (e) {}
+}
+function setupTools() {
+  const fz = $('#fsz'), sd = $('#snd');
+  if (load('gwm1:big', false)) document.documentElement.classList.add('big');
+  if (fz) fz.onclick = () => { const on = document.documentElement.classList.toggle('big'); save('gwm1:big', on); fz.textContent = on ? '가-' : '가+'; };
+  if (fz && document.documentElement.classList.contains('big')) fz.textContent = '가-';
+  if (sd) { sd.textContent = muted ? '🔇' : '🔊'; sd.onclick = () => { muted = !muted; save('gwm1:mute', muted); sd.textContent = muted ? '🔇' : '🔊'; if (!muted) sfx('ok'); }; }
+}
+
 /* ---------- 진행 저장 ---------- */
 const pkey = () => `${STORE}:${S.key}:${S.subj}:${S.who.g}-${S.who.c}-${S.who.n}`;
 function newProgress() { return { quiz: { best: 0, tries: 0 }, game: { done: false, mistakes: 0 }, subj: { done: false, items: 0, write: '' }, ref: { done: false, stars: 0, quote: '', review: '' }, xp: 0, badges: [], passed: false, at: Date.now() }; }
 function persist() { save(pkey(), S.p); }
 function addXp(n, el) { S.p.xp += n; persist(); xpFly(n, el); }
-function badge(id) { if (!S.p.badges.includes(id)) { S.p.badges.push(id); persist(); const b = BADGES.find(x => x.id === id); if (b) toast('배지 획득! ' + b.i + ' ' + b.t, 2200); } }
+function badge(id) { if (!S.p.badges.includes(id)) { S.p.badges.push(id); S.p.xp += 10; persist(); const b = BADGES.find(x => x.id === id); if (b) { toast('배지 획득! ' + b.i + ' ' + b.t + ' +10 XP', 2200); sfx('win'); } } }
 const BADGES = [
   { id: 'perfect', i: '🎯', t: '만점 관객', d: '이해 퀴즈 10개 모두 정답' },
   { id: 'oneshot', i: '⚡', t: '한 번에 클리어', d: '게임 미션을 실수 없이' },
@@ -42,7 +60,7 @@ const BADGES = [
   { id: 'critic', i: '⭐', t: '영화 평론가', d: '감상 소감 80자 이상' },
   { id: 'pass', i: '🏆', t: '미션 완료', d: '네 단계 모두 통과' }
 ];
-const LEVELS = [[0, '새내기 관객'], [60, '열혈 관객'], [130, '영화 탐정'], [210, '영화 평론가'], [290, '명예 감독']];
+const LEVELS = [[0, '새내기 관객'], [60, '열혈 관객'], [130, '영화 탐정'], [210, '영화 평론가'], [300, '명예 감독']];
 function level(xp) { let i = 0; LEVELS.forEach((l, k) => { if (xp >= l[0]) i = k; }); const next = LEVELS[i + 1]; return { name: LEVELS[i][1], i, pct: next ? Math.round((xp - LEVELS[i][0]) / (next[0] - LEVELS[i][0]) * 100) : 100, next: next ? next[0] - xp : 0 }; }
 
 /* ---------- 기록 보내기 (Apps Script) ---------- */
@@ -145,6 +163,7 @@ function map() {
     { k: 'ref', ch: 't-read', n: '4', t: '나의 감상', d: '별점 · 기억에 남는 대사 · 소감', done: p.ref.done }
   ];
   const nextI = st.findIndex(s => !s.done);
+  const lvUp = lv.i > (p.lvSeen || 0); if (lvUp) { p.lvSeen = lv.i; persist(); }
   const talk = p.passed ? '모든 미션 통과! 🏆 선생님 화면에 기록됐어요.' : nextI === 0 ? '먼저 <b>① 영화 이해 퀴즈</b>부터! 영화 내용을 잘 기억하나 볼까요?' : `좋아요! 이제 <b>${st[nextI].n}. ${st[nextI].t.split(' · ')[0]}</b> 차례예요.`;
   app.innerHTML = guide(['read', 'walk', 'write', 'read'][Math.max(0, nextI)] || 'walk', talk) +
     `<div class="panel t-walk"><div class="lv"><span>Lv.${lv.i + 1} ${lv.name}</span><span>${p.xp} XP${lv.next ? ` · 다음 단계까지 ${lv.next}` : ''}</span></div><div class="xpbar"><i style="width:${lv.pct}%"></i></div>
@@ -153,6 +172,8 @@ function map() {
       <span class="num">${s.done ? '✔' : s.n}</span><span><span class="st-t">${esc(s.t)}</span><br><span class="st-d">${esc(s.d)}</span></span><span class="go">${s.done ? '다시 보기' : i === nextI ? '시작 ▶' : ''}</span></button>`).join('')}</div>
     ${p.passed ? `<button class="btn block green mt2" id="cert">🏆 통과 인증서 보기</button>` : ''}
     <div class="center mt"><a href="./" class="small">← 다른 영화 고르기</a> · <a href="#" id="me" class="small">다른 학생으로 하기</a></div>`;
+  app.querySelectorAll('.bdg').forEach((el, k) => el.onclick = () => toast(BADGES[k].i + ' ' + BADGES[k].t + ' — ' + BADGES[k].d + (p.badges.includes(BADGES[k].id) ? ' ✔' : ''), 2400));
+  if (lvUp) setTimeout(() => { toast('⬆️ 레벨 업! Lv.' + (lv.i + 1) + ' ' + lv.name, 2600); sfx('win'); confetti(50); }, 300);
   app.querySelectorAll('.stage').forEach(b => b.onclick = () => ({ quiz, game, subj: subject, ref: reflect })[b.dataset.k]());
   if ($('#cert')) $('#cert').onclick = done;
   $('#me').onclick = e => { e.preventDefault(); start(); };
@@ -178,7 +199,8 @@ function quiz() {
     if (q.t === 'ox') body = `<div class="ox"><button class="opt" data-v="1">⭕</button><button class="opt" data-v="0">❌</button></div>`;
     else if (q.t === 'mc') body = `<div class="opts">${q.order.map(k => `<button class="opt" data-v="${k}">${esc(q.o[k])}</button>`).join('')}</div>`;
     else body = `<div class="small">카드를 <b>일어난 순서대로</b> 누르세요. 잘못 놓은 카드는 위 칸을 누르면 빠져요.</div><div class="picked" id="pk"></div><div class="pool" id="pool"></div><button class="btn block mt" id="chk" disabled>확인</button>`;
-    app.innerHTML = `<div class="panel t-read mt"><div class="qhead"><span>문제 ${i + 1} / ${qs10.length}</span>${dots()}</div>
+    let streak = 0; for (let k = res.length - 1; k >= 0 && res[k]; k--) streak++;
+    app.innerHTML = `<div class="panel t-read mt"><div class="qhead"><span>문제 ${i + 1} / ${qs10.length}${streak >= 2 ? ` <span class="combo">🔥 ${streak}연속 정답</span>` : ''}</span>${dots()}</div>
       <div class="q">${esc(q.q)}</div>${body}<div id="fb"></div></div>`;
     if (q.t === 'order') orderUI(q); else app.querySelectorAll('.opt').forEach(b => b.onclick = () => answer(q, b));
   }
@@ -208,6 +230,7 @@ function quiz() {
     res.push(ok);
     $('#fb').innerHTML = `<div class="fb ${ok ? 'ok' : 'no'}">${ok ? '정답! 🎉' : '아쉬워요!'} ${esc(q.ex || '')}</div><button class="btn block mt" id="nx">${i + 1 < qs10.length ? '다음 문제 ▶' : '결과 보기 ▶'}</button>`;
     if (ok) xpFly(10, $('#fb'));
+    sfx(ok ? 'ok' : 'no');
     $('#nx').onclick = () => { i++; if (i < qs10.length) { show(); scrollToTop(); } else end(); };
     $('#nx').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   }
@@ -215,6 +238,7 @@ function quiz() {
     const sc = res.filter(Boolean).length, p = S.p, prev = p.quiz.best;
     if (sc > prev) { p.quiz.best = sc; p.xp += (sc - prev) * 10; persist(); }
     if (sc === 10) badge('perfect');
+    if (sc >= P.quiz) { sfx('win'); confetti(sc === 10 ? 90 : 40); }
     const pass = p.quiz.best >= P.quiz;
     send('quiz');
     app.innerHTML = `<div class="panel t-read mt center"><div style="font-size:3rem">${sc >= P.quiz ? (sc === 10 ? '🎯' : '🎉') : '💪'}</div>
@@ -243,7 +267,7 @@ function game() {
     box.innerHTML = `<div class="center"><div style="font-size:3rem">🏅</div><h2>게임 미션 성공!</h2><p class="lead">${mistakes === 0 ? '실수 없이 한 번에! 대단해요.' : '실수 ' + mistakes + '번을 딛고 끝까지 해냈어요.'}${first ? ' +60 XP' : ''}</p>
       <button class="btn green block mt2" id="bk">다음 단계로 ▶</button></div>`;
     $('#bk').onclick = () => { if (!checkPass()) map(); };
-    confetti(60);
+    confetti(60); sfx('win');
   };
   ({ match: gMatch, cipher: gCipher, sort: gSort, chain: gChain, adventure: gAdventure, rhythm: gRhythm }[g.type] || (() => box.innerHTML = '준비 중'))(g, box, finish);
 }
@@ -259,8 +283,8 @@ function gMatch(g, box, finish) {
     if (open.length === 2) {
       moves++; $('#mv').textContent = moves;
       const [x, y] = open.map(j => cards[j]);
-      if (x.k === y.k) { x.done = y.done = true; open.forEach(j => { const e = box.querySelector(`[data-i="${j}"]`); e.classList.remove('open'); e.classList.add('done'); }); open = []; got++; $('#got').textContent = got; if (got === g.pairs.length) setTimeout(() => finish(Math.max(0, moves - g.pairs.length * 2)), 600); }
-      else { lock = true; setTimeout(() => { open.forEach(j => { const e = box.querySelector(`[data-i="${j}"]`); e.classList.remove('open'); e.innerHTML = '<span class="back">?</span>'; }); open = []; lock = false; }, 1100); }
+      if (x.k === y.k) { sfx('ok'); x.done = y.done = true; open.forEach(j => { const e = box.querySelector(`[data-i="${j}"]`); e.classList.remove('open'); e.classList.add('done'); }); open = []; got++; $('#got').textContent = got; if (got === g.pairs.length) setTimeout(() => finish(Math.max(0, moves - g.pairs.length * 2)), 600); }
+      else { sfx('no'); lock = true; setTimeout(() => { open.forEach(j => { const e = box.querySelector(`[data-i="${j}"]`); e.classList.remove('open'); e.innerHTML = '<span class="back">?</span>'; }); open = []; lock = false; }, 1100); }
     }
   });
 }
@@ -277,8 +301,8 @@ function gCipher(g, box, finish) {
     const tryIt = () => {
       const v = norm($('#ans').value); if (!v) return;
       const ok = [L.answer].concat(L.accept || []).some(a => norm(a) === v);
-      if (ok) { $('#li').textContent = '🔓'; $('#li').classList.add('open'); $('#fb').innerHTML = `<div class="fb ok">철컥! 열렸어요. ${esc(L.ok || '')}</div><button class="btn green block mt" id="nx">${i + 1 < g.locks.length ? '다음 자물쇠 ▶' : '탈출! ▶'}</button>`; xpFly(15, $('#fb')); $('#try').disabled = true; $('#nx').onclick = () => { i++; i < g.locks.length ? show() : finish(mistakes); }; }
-      else { wrong++; mistakes++; $('#ans').classList.add('shake'); setTimeout(() => $('#ans').classList.remove('shake'), 400); $('#fb').innerHTML = `<div class="fb no">안 열려요. 다시 생각해 봐요!</div>`; $('#hint').classList.remove('hide'); if (wrong >= 5) $('#give').classList.remove('hide'); }
+      if (ok) { sfx('ok'); $('#li').textContent = '🔓'; $('#li').classList.add('open'); $('#fb').innerHTML = `<div class="fb ok">철컥! 열렸어요. ${esc(L.ok || '')}</div><button class="btn green block mt" id="nx">${i + 1 < g.locks.length ? '다음 자물쇠 ▶' : '탈출! ▶'}</button>`; xpFly(15, $('#fb')); $('#try').disabled = true; $('#nx').onclick = () => { i++; i < g.locks.length ? show() : finish(mistakes); }; }
+      else { sfx('no'); wrong++; mistakes++; $('#ans').classList.add('shake'); setTimeout(() => $('#ans').classList.remove('shake'), 400); $('#fb').innerHTML = `<div class="fb no">안 열려요. 다시 생각해 봐요!</div>`; $('#hint').classList.remove('hide'); if (wrong >= 5) $('#give').classList.remove('hide'); }
     };
     $('#try').onclick = tryIt; $('#ans').onkeydown = e => { if (e.key === 'Enter') tryIt(); };
     $('#hint').onclick = () => { $('#fb').innerHTML = `<div class="fb info">💡 ${esc(L.hint || '문제를 천천히 다시 읽어 봐요.')}</div>`; };
@@ -297,8 +321,8 @@ function gSort(g, box, finish) {
       <div class="sortcard mt" id="sc">${esc(it.text)}</div>
       <div class="bins" style="grid-template-columns:repeat(${g.bins.length},1fr)">${g.bins.map((b, k) => `<button class="btn ${cols[k]}" data-b="${k}">${esc(b)}</button>`).join('')}</div><div id="fb"></div>`;
     box.querySelectorAll('.bins .btn').forEach(b => b.onclick = () => {
-      if (+b.dataset.b === it.bin) { q.shift(); done++; combo++; $('#fb').innerHTML = `<div class="fb ok">딩동댕! ${esc(it.why || '')}</div>`; box.querySelectorAll('.bins .btn').forEach(x => x.disabled = true); xpFly(5, $('#sc')); setTimeout(show, it.why ? 1500 : 700); }
-      else { mistakes++; combo = 0; $('#sc').classList.add('shake'); setTimeout(() => $('#sc').classList.remove('shake'), 400); $('#fb').innerHTML = `<div class="fb no">다른 칸이에요! ${esc(it.why || '')} — 이 카드는 맨 뒤로 가서 다시 나와요.</div>`; box.querySelectorAll('.bins .btn').forEach(x => x.disabled = true); setTimeout(() => { q.push(q.shift()); show(); }, 2600); }
+      if (+b.dataset.b === it.bin) { sfx('ok'); q.shift(); done++; combo++; $('#fb').innerHTML = `<div class="fb ok">딩동댕! ${esc(it.why || '')}</div>`; box.querySelectorAll('.bins .btn').forEach(x => x.disabled = true); xpFly(5, $('#sc')); setTimeout(show, it.why ? 1500 : 700); }
+      else { sfx('no'); mistakes++; combo = 0; $('#sc').classList.add('shake'); setTimeout(() => $('#sc').classList.remove('shake'), 400); $('#fb').innerHTML = `<div class="fb no">다른 칸이에요! ${esc(it.why || '')} — 이 카드는 맨 뒤로 가서 다시 나와요.</div>`; box.querySelectorAll('.bins .btn').forEach(x => x.disabled = true); setTimeout(() => { q.push(q.shift()); show(); }, 2600); }
     });
   }
   show();
@@ -316,8 +340,8 @@ function gChain(g, box, finish) {
     box.querySelectorAll('.slot').forEach(s => s.onclick = () => { const k = +s.dataset.k; if (!okd[k] && slot[k]) { slot[k] = null; draw(); } });
     $('#chk').onclick = () => {
       let bad = 0; slot.forEach((c, k) => { if (c && c.k === k) okd[k] = true; else { bad++; } });
-      if (!bad) { draw(); return setTimeout(() => finish(mistakes), 500); }
-      mistakes += bad;
+      if (!bad) { sfx('ok'); draw(); return setTimeout(() => finish(mistakes), 500); }
+      mistakes += bad; sfx('no');
       box.querySelectorAll('.slot').forEach((s, k) => { if (!okd[k]) s.classList.add('no'); });
       setTimeout(() => { slot.forEach((c, k) => { if (!okd[k]) slot[k] = null; }); draw(`<div class="fb no">초록 칸은 맞았어요! 빨간 ${bad}칸을 다시 채워 봐요.</div>`); }, 1200);
     };
@@ -333,9 +357,9 @@ function gAdventure(g, box, finish) {
       ${msg || ''}<div class="scene mt">${esc(sc.text)}</div><div class="opts mt">${shuffle(sc.choices.map((c, k) => k)).map(k => `<button class="opt" data-k="${k}">${esc(sc.choices[k].t)}</button>`).join('')}</div><div id="fb"></div>`;
     box.querySelectorAll('.opt').forEach(b => b.onclick = () => {
       const c = sc.choices[+b.dataset.k]; box.querySelectorAll('.opt').forEach(x => x.disabled = true);
-      if (c.ok) { b.classList.add('ok'); $('#fb').innerHTML = `<div class="fb ok">${esc(c.fb || '좋은 선택!')}</div><button class="btn green block mt" id="nx">${i + 1 < g.scenes.length ? '다음 장면 ▶' : '이야기 끝! ▶'}</button>`; xpFly(10, $('#fb')); $('#nx').onclick = () => { i++; i < g.scenes.length ? show() : finish(mistakes); }; }
+      if (c.ok) { sfx('ok'); b.classList.add('ok'); $('#fb').innerHTML = `<div class="fb ok">${esc(c.fb || '좋은 선택!')}</div><button class="btn green block mt" id="nx">${i + 1 < g.scenes.length ? '다음 장면 ▶' : '이야기 끝! ▶'}</button>`; xpFly(10, $('#fb')); $('#nx').onclick = () => { i++; i < g.scenes.length ? show() : finish(mistakes); }; }
       else {
-        b.classList.add('no'); hearts--; mistakes++;
+        b.classList.add('no'); hearts--; mistakes++; sfx('no');
         if (hearts <= 0) { $('#fb').innerHTML = `<div class="fb no">${esc(c.fb || '')}<br>💔 하트를 모두 잃었어요. 처음 장면부터 다시!</div><button class="btn block mt" id="nx">다시 시작</button>`; $('#nx').onclick = () => { i = 0; hearts = 3; show(); }; }
         else { $('#fb').innerHTML = `<div class="fb no">${esc(c.fb || '다시 생각해 봐요.')}</div><button class="btn block mt" id="nx">다시 고르기</button>`; $('#nx').onclick = () => show(); }
       }
@@ -403,8 +427,8 @@ function subject() {
       : q.t === 'ox' ? `<div class="ox"><button class="opt" data-v="1">⭕</button><button class="opt" data-v="0">❌</button></div>`
       : `<div class="opts">${q.o.map((o, k) => `<button class="opt" data-v="${k}">${esc(o)}</button>`).join('')}</div>`;
     box.innerHTML = `<div class="qhead"><span>교과 문제 ${i + 1} / ${items.length}</span></div><div class="q">${esc(q.q)}</div>${body}<div id="fb"></div>`;
-    const right = () => { $('#fb').innerHTML = `<div class="fb ok">정답! ${esc(q.ex || '')}</div><button class="btn green block mt" id="nx">다음 ▶</button>`; xpFly(20, $('#fb')); $('#nx').onclick = () => { i++; showItem(); }; };
-    const miss = () => { wrong++; wrongAll++; $('#fb').innerHTML = `<div class="fb no">다시 해 봐요! 💡 ${esc(q.hint || '문제를 천천히 다시 읽어 봐요.')}${wrong >= 3 && q.ex ? '<br>📘 풀이: ' + esc(q.ex) : ''}</div>`; };
+    const right = () => { sfx('ok'); $('#fb').innerHTML = `<div class="fb ok">정답! ${esc(q.ex || '')}</div><button class="btn green block mt" id="nx">다음 ▶</button>`; xpFly(20, $('#fb')); $('#nx').onclick = () => { i++; showItem(); }; };
+    const miss = () => { sfx('no'); wrong++; wrongAll++; $('#fb').innerHTML = `<div class="fb no">다시 해 봐요! 💡 ${esc(q.hint || '문제를 천천히 다시 읽어 봐요.')}${wrong >= 3 && q.ex ? '<br>📘 풀이: ' + esc(q.ex) : ''}</div>`; };
     if (q.t === 'num') {
       const chk = () => { const v = parseFloat(String($('#v').value).replace(/,/g, '')); if (isNaN(v)) return; if (Math.abs(v - q.a) <= (q.tol || 0) + 1e-9) { $('#ok').disabled = true; right(); } else miss(); };
       $('#ok').onclick = chk; $('#v').onkeydown = e => { if (e.key === 'Enter') chk(); };
@@ -481,6 +505,7 @@ function confetti(n) {
 
 /* ---------- 시작 ---------- */
 async function boot() {
+  setupTools();
   try {
     S.list = await (await fetch('data/list.json', { cache: 'no-cache' })).json();
     const key = qs.get('m');

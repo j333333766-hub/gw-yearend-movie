@@ -74,8 +74,8 @@ main { max-width: 980px; margin: 0 auto; padding: 8px 16px 40px; }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 0; border-radius: 12px; padding: 12px 18px; font-weight: 800; color: #fff; background: var(--bl); box-shadow: 0 4px 0 var(--bl-d); cursor: pointer; text-decoration: none; transition: transform .1s, box-shadow .1s, filter .1s; }
 .btn:hover:not(:disabled) { filter: brightness(1.07); }
 .btn:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 var(--bl-d); }
-.btn.green { background: var(--gr); box-shadow: 0 4px 0 var(--gr-d); }
-.btn.orange { background: var(--or); box-shadow: 0 4px 0 var(--or-d); }
+.btn.green { background: #00875a; box-shadow: 0 4px 0 #006640; }
+.btn.orange { background: #c95a10; box-shadow: 0 4px 0 #9a430a; }
 .btn.ghost { background: #f3eee3; color: var(--ink); box-shadow: 0 3px 0 #ddd3bf; }
 .btn:disabled { opacity: .45; box-shadow: none; cursor: default; }
 .btn.block { width: 100%; }

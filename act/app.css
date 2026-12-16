@@ -17,7 +17,7 @@ main { max-width: 860px; }
 .mcard:hover { border-color: var(--sky); transform: translateY(-2px); }
 .mcard img { width: 100%; aspect-ratio: 2/3; object-fit: cover; display: block; background: #ddd; }
 .mcard .mt-t { padding: 8px 10px 2px; font-weight: 900; font-size: .95rem; line-height: 1.3; }
-.mcard .mt-s { padding: 0 10px 10px; font-size: .78rem; color: var(--muted); }
+.mcard .mt-s { padding: 0 10px 10px; font-size: .82rem; color: var(--muted); }
 .subj-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 14px; }
 .subj-tabs button { border: 2px solid var(--line); background: #fff; border-radius: 99px; padding: 6px 12px; font-weight: 800; cursor: pointer; }
 .subj-tabs button.on { background: var(--bl); border-color: var(--bl); color: #fff; }
@@ -40,7 +40,8 @@ main { max-width: 860px; }
 .stage .go { margin-left: auto; font-weight: 900; color: var(--cd); white-space: nowrap; }
 .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
 .bdg { background: #fff8e6; border: 1.5px solid var(--gold); border-radius: 99px; padding: 4px 10px; font-weight: 800; font-size: .82rem; }
-.bdg.off { background: #f5f3ee; border-color: var(--line); color: #aaa; }
+.bdg.off { background: #f5f3ee; border-color: var(--line); color: #6f6f6f; }
+.bdg { cursor: pointer; }
 
 /* 문제 */
 .qhead { display: flex; justify-content: space-between; align-items: center; font-weight: 800; color: var(--muted); font-size: .88rem; }
@@ -57,7 +58,7 @@ main { max-width: 860px; }
 .ox .opt { text-align: center; font-size: 2.2rem; padding: 18px 0; }
 .fb { border-radius: 12px; padding: 10px 14px; margin-top: 12px; font-weight: 700; animation: pop .2s ease-out; }
 .fb.ok { background: var(--gr-soft); color: var(--gr-d); }
-.fb.no { background: var(--red-soft); color: var(--red); }
+.fb.no { background: var(--red-soft); color: #b42318; }
 .fb.info { background: var(--bl-soft); color: var(--bl-d); }
 
 /* 순서·사슬 */
@@ -109,7 +110,7 @@ main { max-width: 860px; }
 .rgrid i.hit { background: var(--gr); }
 .rgrid i.miss { background: var(--red); }
 .pad { width: 100%; height: 130px; border: 0; border-radius: 20px; background: var(--bl); color: #fff; font-size: 1.5rem; font-weight: 900; box-shadow: 0 6px 0 var(--bl-d); cursor: pointer; user-select: none; touch-action: manipulation; }
-.pad:active, .pad.hitfx { transform: translateY(4px); box-shadow: 0 2px 0 var(--bl-d); background: var(--sky); }
+.pad:active, .pad.hitfx { transform: translateY(4px); box-shadow: 0 2px 0 var(--bl-d); background: var(--bl-d); }
 
 /* 글쓰기·별점 */
 textarea.field { min-height: 120px; resize: vertical; line-height: 1.6; }
@@ -126,15 +127,22 @@ textarea.field { min-height: 120px; resize: vertical; line-height: 1.6; }
 .cert { text-align: center; padding: 26px 16px; background: #fff; border-radius: 22px; border: 4px double var(--gold); box-shadow: 0 10px 30px rgba(0,0,0,.08); }
 .cert .big { font-size: 3.4rem; }
 .cert h2 { font-size: 1.6rem; margin: 6px 0; }
-.toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 10px 18px; border-radius: 99px; font-weight: 800; z-index: 80; animation: pop .2s; }
-.xpfly { position: fixed; font-weight: 900; color: var(--or); font-size: 1.4rem; pointer-events: none; z-index: 90; animation: fly 1s ease-out forwards; }
+.toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); width: max-content; max-width: 88vw; text-align: center; background: var(--ink); color: #fff; padding: 10px 18px; border-radius: 99px; font-weight: 800; z-index: 80; animation: toastIn .2s ease-out; }
+@keyframes toastIn { from { transform: translate(-50%, 10px); opacity: 0; } }
+.xpfly { position: fixed; font-weight: 900; color: var(--or-d); text-shadow: 0 1px 0 #fff; font-size: 1.4rem; pointer-events: none; z-index: 90; animation: fly 1s ease-out forwards; }
 @keyframes fly { to { transform: translateY(-60px); opacity: 0; } }
 canvas#confetti { position: fixed; inset: 0; pointer-events: none; z-index: 70; }
 .netstate { font-size: .8rem; font-weight: 800; }
 
+/* 머리 도구(글자 크기·소리) */
+header.top .tools { display: flex; gap: 6px; flex: none; }
+html.big { font-size: 112.5%; }
+.combo { color: var(--or-d); font-weight: 900; }
+
 @media (max-width: 620px) {
+  header.top .tools { order: 6; margin-left: auto; }
   .who { grid-template-columns: 1fr 1fr; }
   .mgame { gap: 6px; }
-  .card2 { font-size: .78rem; }
+  .card2 { font-size: .8rem; }
   .q { font-size: 1.06rem; }
 }
