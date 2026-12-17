@@ -324,5 +324,16 @@
    "교양"
   ],
   "game": "chain"
+ },
+ {
+  "key": "hidden",
+  "title": "히든 피겨스",
+  "en": "Hidden Figures",
+  "year": 2016,
+  "min": 127,
+  "subjects": [
+   "수학"
+  ],
+  "game": "cipher"
  }
 ]

@@ -217,15 +217,27 @@
  },
  {
   "subject": "수학",
+  "key": "hidden",
+  "title": "히든 피겨스",
+  "en": "Hidden Figures",
+  "year": "2016",
+  "min": 127,
+  "star": true,
+  "why": "1961년 NASA의 흑인 여성 수학자 세 사람 실화. 활동: 관제실 금고 자물쇠(거리·속력·좌표) · 좌표와 검산",
+  "note": "127분, 수학 유력 · 넷플릭스 제공·등급 확인",
+  "order": 1
+ },
+ {
+  "subject": "수학",
   "key": "mitchells",
   "title": "미첼 가족과 기계 전쟁",
   "en": "The Mitchells vs. the Machines",
   "year": "2021 · 애니",
   "min": 113,
-  "star": true,
+  "star": false,
   "why": "AI 반란 코미디. 활동: 개·돼지·빵 AI 분류 규칙 세우기 · 분류와 알고리즘",
   "note": "",
-  "order": 1
+  "order": 2
  },
  {
   "subject": "수학",
@@ -237,7 +249,7 @@
   "star": false,
   "why": "무한의 개념 다큐. 활동: 힐베르트 호텔 숫자 자물쇠 · 무한",
   "note": "어려움",
-  "order": 2
+  "order": 3
  },
  {
   "subject": "수학",
@@ -249,7 +261,7 @@
   "star": false,
   "why": "탈북 수학자와 고등학생. 활동: 소수·π 수학 자물쇠",
   "note": "제공 여부 확인",
-  "order": 3
+  "order": 4
  },
  {
   "subject": "국어",
