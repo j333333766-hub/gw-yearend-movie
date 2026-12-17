@@ -48,6 +48,7 @@ main { max-width: 1100px; }
     <div id="lerr"></div>
   </div>
   <div id="main" class="hide">
+    <div class="panel t-walk mt"><b>📅 상영 일정</b> <span class="small">4~6교시 · 하루 한 교과씩 (1/6은 미술·진로·도덕 중 반별로 하나)</span><div class="pickrow mt-s" id="sched"></div></div>
     <div class="tabs" id="tabs"><button data-t="pick" class="on">① 영화 고르기</button><button data-t="stat">② 선정 현황</button></div>
     <div id="vPick">
       <div class="panel t-read mt">
@@ -62,7 +63,7 @@ main { max-width: 1100px; }
       <div class="panel t-walk mt">
         <div class="who" style="grid-template-columns:1fr"><input class="field" id="teacher" maxlength="12" placeholder="선생님 이름"></div>
         <span class="lbl">대상 학년 (모두 고르면 전체)</span><div class="pickchips" id="grades"></div>
-        <span class="lbl">희망 날짜 (여러 개 가능, 없으면 비워 두기)</span><div class="pickchips" id="dates"></div>
+        <span class="lbl">상영 날짜 (교과별로 정해져 있어요)</span><div id="sday" class="small" style="font-weight:700;color:var(--bl-d,#1a64b7)">교과를 먼저 골라 주세요</div><div class="pickchips hide" id="dates"></div>
         <span class="lbl">학생 활동지에 더 넣고 싶은 질문 (있으면)</span>
         <textarea class="field" id="question" maxlength="500" style="min-height:80px" placeholder="예) 주인공이 포기하지 않은 까닭을 우리 교과 개념으로 설명해 보기"></textarea>
         <span class="lbl">메모</span><input class="field" id="memo" maxlength="300" placeholder="예) 2·3반은 다른 날 희망">
@@ -84,6 +85,7 @@ main { max-width: 1100px; }
 (function () {
 const $ = s => document.querySelector(s), esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const SUBJ = ['체육', '과학', '음악', '영어', '사회·역사', '수학', '국어', '미술', '진로·도덕'];
+const SCHED = { '영어': '12/23(수)', '국어': '12/28(월)', '수학': '12/29(화)', '음악': '12/30(수)', '사회·역사': '12/31(목)', '과학': '1/4(월)', '체육': '1/5(화)', '미술': '1/6(수)', '진로·도덕': '1/6(수)' };
 const DAYS = ['12/23(수)', '12/28(월)', '12/29(화)', '12/30(수)', '12/31(목)', '1/4(월)', '1/5(화)', '1/6(수)'];
 const demo = new URLSearchParams(location.search).has('demo');
 let C = [], D = { picks: [], decided: [], admin: false }, code = '', subj = '', first = '', second = '', grades = [], dates = [];
@@ -118,7 +120,8 @@ function chips(el, list, sel, multi, cb) {
   el.innerHTML = list.map(x => `<button data-v="${esc(x)}" class="${sel.includes(x) ? 'on' : ''}">${esc(x)}</button>`).join('');
   el.querySelectorAll('button').forEach(b => b.onclick = () => cb(b.dataset.v));
 }
-function drawSubj() { chips($('#subj'), SUBJ, [subj], false, v => { subj = v; first = second = ''; prefill(); drawSubj(); drawCands(); }); }
+function drawSched() { $('#sched').innerHTML = DAYS.map(d => `<span class="chip-w" style="display:inline-block;margin:2px 4px 2px 0"><b>${d}</b> ${SUBJ.filter(x => SCHED[x] === d).join('·')}</span>`).join(''); $('#sday').textContent = subj ? subj + ' → ' + SCHED[subj] + ' 4~6교시' + (SCHED[subj] === '1/6(수)' ? ' (미술·진로·도덕 중 반별로 하나)' : '') : '교과를 먼저 골라 주세요'; }
+function drawSubj() { drawSched(); chips($('#subj'), SUBJ, [subj], false, v => { subj = v; first = second = ''; prefill(); drawSubj(); drawCands(); }); }
 function drawGD() {
   chips($('#grades'), ['1학년', '2학년', '3학년'], grades, true, v => { grades = grades.includes(v) ? grades.filter(x => x !== v) : grades.concat(v).sort(); drawGD(); });
   chips($('#dates'), DAYS, dates, true, v => { dates = dates.includes(v) ? dates.filter(x => x !== v) : DAYS.filter(d => dates.includes(d) || d === v); drawGD(); });
@@ -151,7 +154,7 @@ function drawCands() {
   $('#selView').innerHTML = subj ? `선택: ${esc(subj)} · 1지망 <b>${first ? esc(titleOf(first)) : '—'}</b> · 2지망 <b>${second ? esc(titleOf(second)) : '—'}</b>` : '교과를 골라 주세요';
 }
 $('#send').onclick = async () => {
-  const o = { action: 'pick', subject: subj, teacher: $('#teacher').value.trim(), first, second, other: $('#other').value.trim(), grades: grades.map(g => g[0]).join(','), dates: dates.join(', '), question: $('#question').value.trim(), memo: $('#memo').value.trim() };
+  const o = { action: 'pick', subject: subj, teacher: $('#teacher').value.trim(), first, second, other: $('#other').value.trim(), grades: grades.map(g => g[0]).join(','), dates: SCHED[subj] || '', question: $('#question').value.trim(), memo: $('#memo').value.trim() };
   const err = !subj ? ERR.subject : o.teacher.length < 2 ? ERR.teacher : !first && !o.other ? ERR.film : '';
   if (err) { $('#perr').innerHTML = `<div class="err">${err}</div>`; return; }
   $('#perr').innerHTML = ''; $('#send').disabled = true;
@@ -177,13 +180,13 @@ function drawStat() {
     const ps = D.picks.filter(p => p.subject === s), ds = D.decided.filter(d => d.subject === s), cs = C.filter(c => c.subject === s);
     const cnt = k => ps.filter(p => String(p.first).endsWith('(' + k + ')')).length;
     const others = ps.filter(p => p.other).map(p => p.other);
-    return `<div class="sbox"><h3>${esc(s)} ${ds.length ? ds.map(d => `<span class="dec">✔ ${esc(d.grades)} 「${esc(d.title)}」${d.date ? ' · ' + esc(d.date) : ''}</span>${D.admin ? ` <button class="btn ghost" style="padding:3px 8px;font-size:.78rem" data-un="${esc(s)}" data-g="${esc(d.grades)}">취소</button>` : ''}`).join(' ') : '<span class="small">아직 결정 전</span>'}</h3>
+    return `<div class="sbox"><h3>${esc(s)} <span class="small">📅 ${SCHED[s]}</span> ${ds.length ? ds.map(d => `<span class="dec">✔ ${esc(d.grades)} 「${esc(d.title)}」${d.date ? ' · ' + esc(d.date) : ''}</span>${D.admin ? ` <button class="btn ghost" style="padding:3px 8px;font-size:.78rem" data-un="${esc(s)}" data-g="${esc(d.grades)}">취소</button>` : ''}`).join(' ') : '<span class="small">아직 결정 전</span>'}</h3>
     <div class="small">1지망 수: ${cs.map(c => `${esc(c.title)} <b>${cnt(c.key)}</b>`).join(' · ')}${others.length ? ' · 목록 밖: ' + others.map(esc).join(', ') : ''}</div>
-    ${ps.length ? `<table><tr><th>선생님</th><th>학년</th><th>1지망</th><th>2지망·목록 밖</th><th>희망 날짜</th><th>질문·메모</th></tr>${ps.map(p => `<tr><td>${esc(p.teacher)}</td><td>${esc(p.grades)}</td><td>${esc(String(p.first).replace(/\s*\([^)]*\)$/, ''))}</td><td>${esc(String(p.second).replace(/\s*\([^)]*\)$/, ''))}${p.other ? ' ' + esc(p.other) : ''}</td><td>${esc(p.dates)}</td><td>${esc(p.question)}${p.memo ? '<br><span class="small">' + esc(p.memo) + '</span>' : ''}</td></tr>`).join('')}</table>` : '<p class="small">아직 낸 선생님이 없어요.</p>'}
+    ${ps.length ? `<table><tr><th>선생님</th><th>학년</th><th>1지망</th><th>2지망·목록 밖</th><th>상영일</th><th>질문·메모</th></tr>${ps.map(p => `<tr><td>${esc(p.teacher)}</td><td>${esc(p.grades)}</td><td>${esc(String(p.first).replace(/\s*\([^)]*\)$/, ''))}</td><td>${esc(String(p.second).replace(/\s*\([^)]*\)$/, ''))}${p.other ? ' ' + esc(p.other) : ''}</td><td>${esc(p.dates)}</td><td>${esc(p.question)}${p.memo ? '<br><span class="small">' + esc(p.memo) + '</span>' : ''}</td></tr>`).join('')}</table>` : '<p class="small">아직 낸 선생님이 없어요.</p>'}
     ${D.admin ? `<div class="decrow"><b>결정:</b><select class="field" data-dk="${esc(s)}">${cs.map(c => `<option value="${esc(c.key)}">${esc(c.title)}</option>`).join('')}<option value="">(목록 밖 — 오른쪽에 작품명)</option></select>
       <input class="field" data-dt="${esc(s)}" placeholder="목록 밖 작품명" style="max-width:150px">
       <select class="field" data-dg="${esc(s)}"><option value="">전체 학년</option><option value="1">1학년</option><option value="2">2학년</option><option value="3">3학년</option><option value="1,2">1·2학년</option><option value="2,3">2·3학년</option></select>
-      <select class="field" data-dd="${esc(s)}"><option value="">날짜 미정</option>${DAYS.map(d => `<option>${d}</option>`).join('')}</select>
+      <select class="field" data-dd="${esc(s)}"><option value="">날짜 미정</option>${DAYS.map(d => `<option${d === SCHED[s] ? ' selected' : ''}>${d}</option>`).join('')}</select>
       <button class="btn green" data-dec="${esc(s)}" style="padding:8px 14px">결정</button></div>` : ''}</div>`;
   }).join('');
   $('#stat').querySelectorAll('[data-dec]').forEach(b => b.onclick = async () => {
