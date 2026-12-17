@@ -313,5 +313,16 @@
    "진로·도덕"
   ],
   "game": "adventure"
+ },
+ {
+  "key": "august",
+  "title": "8월의 크리스마스",
+  "en": "Christmas in August",
+  "year": 1998,
+  "min": 97,
+  "subjects": [
+   "교양"
+  ],
+  "game": "chain"
  }
 ]

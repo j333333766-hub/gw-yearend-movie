@@ -114,7 +114,7 @@ function refreshCandidates_(ss) {
   if (vals.length) sh.getRange(2, 1, vals.length, CAND_HEAD.length).setValues(vals);
 }
 
-const SUBJECTS = ['체육', '과학', '음악', '영어', '사회·역사', '수학', '국어', '미술', '진로·도덕'];
+const SUBJECTS = ['체육', '과학', '음악', '영어', '사회·역사', '수학', '국어', '미술', '진로·도덕', '교양'];
 function grades_(v) { const g = String(v || '').split(/[^1-3]+/).filter(Boolean).filter((x, i, a) => a.indexOf(x) === i).sort(); return g.length && g.length < 3 ? g.join('·') + '학년' : '전체'; }
 function film_(subj, key) { if (!key) return ''; const t = titleOf_(key); return t ? t + ' (' + key + ')' : ''; }
 

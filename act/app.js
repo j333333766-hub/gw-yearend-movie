@@ -5,7 +5,7 @@
 const $ = (s, r = document) => r.querySelector(s);
 const app = $('#app');
 const P = window.PASS || { quiz: 7, writeMin: 50, quoteMin: 5, reviewMin: 30 };
-const SUBJ_ORDER = ['체육', '과학', '음악', '영어', '사회·역사', '수학', '국어', '미술', '진로·도덕'];
+const SUBJ_ORDER = ['체육', '과학', '음악', '영어', '사회·역사', '수학', '국어', '미술', '진로·도덕', '교양'];
 const STORE = 'gwm1';
 const qs = new URLSearchParams(location.search);
 const S = { list: [], m: null, key: '', subj: '', who: null, p: null };

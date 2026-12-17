@@ -39,7 +39,7 @@ main { max-width: 1100px; }
 <body>
 <header class="top"><div class="in">
   <div class="badge-no">🗳️</div>
-  <div class="tt"><b>교과별 영화 선정</b><small>구월중 학년말 교과연계 프로그램 · 2026. 12. 23.~2027. 1. 6. 4~6교시 · 선생님용</small></div>
+  <div class="tt"><b>교과별 영화 선정</b><small>구월중 학년말 교과연계 프로그램 · 2026. 12. 22.~2027. 1. 6. 4~6교시 · 선생님용</small></div>
   <div class="top-chars"><img src="img/ch-read.png" alt=""><img src="img/ch-walk.png" alt=""><img src="img/ch-write.png" alt=""></div>
 </div></header>
 <main>
@@ -48,7 +48,7 @@ main { max-width: 1100px; }
     <div id="lerr"></div>
   </div>
   <div id="main" class="hide">
-    <div class="panel t-walk mt"><b>📅 상영 일정</b> <span class="small">4~6교시 · 하루 한 교과씩 (1/6은 미술·진로·도덕 중 반별로 하나)</span><div class="pickrow mt-s" id="sched"></div></div>
+    <div class="panel t-walk mt"><b>📅 상영 일정</b> <span class="small">4~6교시 · 하루 한 교과씩 (1/5는 미술·진로·도덕 중 반별로 하나 · 1/6은 교양 「8월의 크리스마스」)</span><div class="pickrow mt-s" id="sched"></div></div>
     <div class="tabs" id="tabs"><button data-t="pick" class="on">① 영화 고르기</button><button data-t="stat">② 선정 현황</button></div>
     <div id="vPick">
       <div class="panel t-read mt">
@@ -84,9 +84,9 @@ main { max-width: 1100px; }
 <script>
 (function () {
 const $ = s => document.querySelector(s), esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const SUBJ = ['체육', '과학', '음악', '영어', '사회·역사', '수학', '국어', '미술', '진로·도덕'];
-const SCHED = { '영어': '12/23(수)', '국어': '12/28(월)', '수학': '12/29(화)', '음악': '12/30(수)', '사회·역사': '12/31(목)', '과학': '1/4(월)', '체육': '1/5(화)', '미술': '1/6(수)', '진로·도덕': '1/6(수)' };
-const DAYS = ['12/23(수)', '12/28(월)', '12/29(화)', '12/30(수)', '12/31(목)', '1/4(월)', '1/5(화)', '1/6(수)'];
+const SUBJ = ['체육', '과학', '음악', '영어', '사회·역사', '수학', '국어', '미술', '진로·도덕', '교양'];
+const SCHED = { '체육': '12/22(화)', '영어': '12/23(수)', '국어': '12/28(월)', '수학': '12/29(화)', '음악': '12/30(수)', '사회·역사': '12/31(목)', '과학': '1/4(월)', '미술': '1/5(화)', '진로·도덕': '1/5(화)', '교양': '1/6(수)' };
+const DAYS = ['12/22(화)', '12/23(수)', '12/28(월)', '12/29(화)', '12/30(수)', '12/31(목)', '1/4(월)', '1/5(화)', '1/6(수)'];
 const demo = new URLSearchParams(location.search).has('demo');
 let C = [], D = { picks: [], decided: [], admin: false }, code = '', subj = '', first = '', second = '', grades = [], dates = [];
 const toast = (m, ms = 2000) => { const t = document.createElement('div'); t.className = 'toast'; t.textContent = m; document.body.appendChild(t); setTimeout(() => t.remove(), ms); };
@@ -120,7 +120,7 @@ function chips(el, list, sel, multi, cb) {
   el.innerHTML = list.map(x => `<button data-v="${esc(x)}" class="${sel.includes(x) ? 'on' : ''}">${esc(x)}</button>`).join('');
   el.querySelectorAll('button').forEach(b => b.onclick = () => cb(b.dataset.v));
 }
-function drawSched() { $('#sched').innerHTML = DAYS.map(d => `<span class="chip-w" style="display:inline-block;margin:2px 4px 2px 0"><b>${d}</b> ${SUBJ.filter(x => SCHED[x] === d).join('·')}</span>`).join(''); $('#sday').textContent = subj ? subj + ' → ' + SCHED[subj] + ' 4~6교시' + (SCHED[subj] === '1/6(수)' ? ' (미술·진로·도덕 중 반별로 하나)' : '') : '교과를 먼저 골라 주세요'; }
+function drawSched() { $('#sched').innerHTML = DAYS.map(d => `<span class="chip-w" style="display:inline-block;margin:2px 4px 2px 0"><b>${d}</b> ${SUBJ.filter(x => SCHED[x] === d).join('·')}</span>`).join(''); $('#sday').textContent = subj ? subj + ' → ' + SCHED[subj] + ' 4~6교시' + (SCHED[subj] === '1/5(화)' ? ' (미술·진로·도덕 중 반별로 하나)' : SCHED[subj] === '1/6(수)' ? ' (8월의 크리스마스로 결정)' : '') : '교과를 먼저 골라 주세요'; }
 function drawSubj() { drawSched(); chips($('#subj'), SUBJ, [subj], false, v => { subj = v; first = second = ''; prefill(); drawSubj(); drawCands(); }); }
 function drawGD() {
   chips($('#grades'), ['1학년', '2학년', '3학년'], grades, true, v => { grades = grades.includes(v) ? grades.filter(x => x !== v) : grades.concat(v).sort(); drawGD(); });
