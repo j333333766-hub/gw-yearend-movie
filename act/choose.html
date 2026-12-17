@@ -44,8 +44,7 @@ main { max-width: 1100px; }
 </div></header>
 <main>
   <div class="panel t-write mt" id="login">
-    <h2>선생님 확인</h2><p class="lead">쪽지로 안내한 교사 확인 코드를 넣어 주세요. (선정 결정은 결정 코드로 들어오면 단추가 보입니다)</p>
-    <div class="row mt"><input class="field" id="code" type="password" placeholder="교사 확인 코드"><button class="btn" id="enter" style="flex:0 0 auto">들어가기</button></div>
+    <h2>불러오는 중…</h2>
     <div id="lerr"></div>
   </div>
   <div id="main" class="hide">
@@ -105,17 +104,15 @@ async function post(o) {
 const ERR = { code: '코드가 맞지 않아요.', admin: '결정 코드로 들어와야 결정할 수 있어요.', teacher: '선생님 이름을 써 주세요.', film: '1지망 또는 목록 밖 작품을 골라 주세요.', subject: '교과를 골라 주세요.' };
 
 async function enter() {
-  code = $('#code').value.trim(); if (!code) return;
   $('#lerr').innerHTML = '<p class="small">확인 중…</p>';
   try {
     const j = await api({ action: 'choose', code });
     if (!j.ok) { $('#lerr').innerHTML = `<div class="err">${ERR[j.error] || j.error}</div>`; return; }
-    D = j; sessionStorage.setItem('gwm1:ccode', code);
+    D = j;
     $('#login').classList.add('hide'); $('#main').classList.remove('hide');
     drawSubj(); drawCands(); drawStat();
   } catch (e) { $('#lerr').innerHTML = `<div class="err">기록 서버에 연결하지 못했어요. (관리자가 Apps Script 승인을 마쳤는지 확인해 주세요)</div>`; }
 }
-$('#enter').onclick = enter; $('#code').onkeydown = e => { if (e.key === 'Enter') enter(); };
 
 function chips(el, list, sel, multi, cb) {
   el.innerHTML = list.map(x => `<button data-v="${esc(x)}" class="${sel.includes(x) ? 'on' : ''}">${esc(x)}</button>`).join('');
@@ -175,7 +172,7 @@ $('#tabs').querySelectorAll('button').forEach(b => b.onclick = () => {
 });
 
 function drawStat() {
-  $('#upd').textContent = '불러온 시각 ' + new Date().toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' }) + (D.admin ? ' · 결정 권한으로 보는 중' : '');
+  $('#upd').textContent = '불러온 시각 ' + new Date().toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' }) + '';
   $('#stat').innerHTML = SUBJ.map(s => {
     const ps = D.picks.filter(p => p.subject === s), ds = D.decided.filter(d => d.subject === s), cs = C.filter(c => c.subject === s);
     const cnt = k => ps.filter(p => String(p.first).endsWith('(' + k + ')')).length;
@@ -212,8 +209,7 @@ function demoPost(o) {
 (async function boot() {
   try { C = await (await fetch('data/candidates.json', { cache: 'no-cache' })).json(); } catch (e) { C = []; }
   drawGD();
-  if (demo) { $('#code').value = 'demo'; enter(); return; }
-  const saved = sessionStorage.getItem('gwm1:ccode'); if (saved) { $('#code').value = saved; enter(); }
+  enter();
 })();
 })();
 </script>

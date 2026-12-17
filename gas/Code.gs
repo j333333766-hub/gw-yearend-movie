@@ -21,7 +21,6 @@ function setup() {
   if (!cf.getRange('B1').getValue()) {
     cf.getRange('A1:B3').setValues([['교사 확인 코드', 'gw2026'], ['설명', '대시보드에서 이 코드를 넣어야 학생 기록이 보입니다. 바꿔도 됩니다.'], ['기록 지우기', '2027. 2. 말에 [기록] 시트 2행부터 모두 지웁니다.']]);
   }
-  if (!cf.getRange('B4').getValue()) cf.getRange('A4:B5').setValues([['선정 결정 코드', 'gwplan2026'], ['설명', '영화 선정 페이지에서 이 코드를 넣어야 [결정] 단추가 보입니다. 교과 선생님 희망 제출은 B1 교사 코드로 합니다.']]);
   setupChoose_(ss);
   ['Sheet1', '시트1'].forEach(n => { const s = ss.getSheetByName(n); if (s && ss.getSheets().length > 2 && s.getLastRow() === 0) ss.deleteSheet(s); });
   return 'ok';
@@ -115,22 +114,17 @@ function refreshCandidates_(ss) {
   if (vals.length) sh.getRange(2, 1, vals.length, CAND_HEAD.length).setValues(vals);
 }
 
-function codes_() {
-  const cf = SpreadsheetApp.getActive().getSheetByName('설정');
-  return { teacher: String(cf.getRange('B1').getValue()), admin: String(cf.getRange('B4').getValue() || '') };
-}
 const SUBJECTS = ['체육', '과학', '음악', '영어', '사회·역사', '수학', '국어', '미술', '진로·도덕'];
 function grades_(v) { const g = String(v || '').split(/[^1-3]+/).filter(Boolean).filter((x, i, a) => a.indexOf(x) === i).sort(); return g.length && g.length < 3 ? g.join('·') + '학년' : '전체'; }
 function film_(subj, key) { if (!key) return ''; const t = titleOf_(key); return t ? t + ' (' + key + ')' : ''; }
 
 function choosePost_(d) {
-  const cd = codes_(), subj = String(d.subject || '');
+  const subj = String(d.subject || '');
   if (SUBJECTS.indexOf(subj) < 0) return { ok: false, error: 'subject' };
   const lock = LockService.getScriptLock(); lock.waitLock(20000);
   try {
     const ss = SpreadsheetApp.getActive();
     if (d.action === 'pick') {
-      if (String(d.code || '') !== cd.teacher && String(d.code || '') !== cd.admin) return { ok: false, error: 'code' };
       const teacher = safe_(d.teacher, 12).trim();
       if (teacher.length < 2) return { ok: false, error: 'teacher' };
       const first = film_(subj, d.first), other = safe_(d.other, 60);
@@ -140,7 +134,6 @@ function choosePost_(d) {
       const vals = [new Date(), subj, teacher, grades_(d.grades), first, film_(subj, d.second), other, safe_(d.dates, 120), safe_(d.question, 500), safe_(d.memo, 300), key];
       upsert_(sh, PICK_HEAD.length, key, vals);
     } else {
-      if (!cd.admin || String(d.code || '') !== cd.admin) return { ok: false, error: 'admin' };
       const g = grades_(d.grades), key = subj + '|' + g;
       const sh = sheet_(ss, DEC_SHEET, DEC_HEAD, '#1a64b7');
       if (d.action === 'undecide') { const r = find_(sh, DEC_HEAD.length, key); if (r) sh.deleteRow(r); }
@@ -166,9 +159,6 @@ function chooseGet_(p) {
   const f = v => v instanceof Date ? Utilities.formatDate(v, tz, 'MM.dd HH:mm') : v;
   const decs = rows_(sheet_(ss, DEC_SHEET, DEC_HEAD, '#1a64b7'), DEC_HEAD.length - 1).map(r => ({ subject: r[0], grades: r[1], key: r[2], title: r[3], date: r[4], memo: r[5], at: f(r[6]) }));
   if (p.action === 'chosen') return { ok: true, decided: decs.map(d => ({ subject: d.subject, grades: d.grades, key: d.key, title: d.title, date: d.date })) };
-  const cd = codes_(), code = String(p.code || '');
-  const admin = !!cd.admin && code === cd.admin;
-  if (code !== cd.teacher && !admin) return { ok: false, error: 'code' };
   const picks = rows_(sheet_(ss, PICK_SHEET, PICK_HEAD, '#f4731c'), PICK_HEAD.length - 1).map(r => ({ at: f(r[0]), subject: r[1], teacher: r[2], grades: r[3], first: r[4], second: r[5], other: r[6], dates: r[7], question: r[8], memo: r[9] }));
-  return { ok: true, admin, picks, decided: decs };
+  return { ok: true, admin: true, picks, decided: decs };
 }

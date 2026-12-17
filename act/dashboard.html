@@ -48,8 +48,8 @@ tr:hover td { background: #fffaf0; cursor: pointer; }
 </div></header>
 <main>
   <div class="panel t-write mt" id="login">
-    <h2>선생님 확인</h2><p class="lead">기록 시트의 [설정] 탭 B1 칸에 있는 교사 확인 코드를 넣어 주세요.</p>
-    <div class="row mt"><input class="field" id="code" type="password" placeholder="교사 확인 코드"><button class="btn" id="enter" style="flex:0 0 auto">보기</button></div>
+    <h2>선생님 확인</h2><p class="lead">대시보드 비밀번호를 넣어 주세요. (기록 시트 [설정] 탭 B1 칸에서 바꿀 수 있어요.)</p>
+    <div class="row mt"><input class="field" id="code" type="password" placeholder="대시보드 비밀번호"><button class="btn" id="enter" style="flex:0 0 auto">보기</button></div>
     <div id="lerr"></div>
   </div>
   <div id="dash" class="hide">
@@ -80,7 +80,7 @@ async function get(code){
   if(demo) return demoData();
   if(!window.GAS_URL) throw new Error('기록 서버 주소(config.js의 GAS_URL)가 아직 비어 있어요.');
   const r=await fetch(window.GAS_URL+'?action=list&code='+encodeURIComponent(code)); const j=await r.json();
-  if(!j.ok) throw new Error(j.error==='code'?'코드가 맞지 않아요.':j.error); return j;
+  if(!j.ok) throw new Error(j.error==='code'?'비밀번호가 맞지 않아요.':j.error); return j;
 }
 function demoData(){
   const head=['갱신 시각','영화키','영화','교과','학년','반','번호','이름','마지막 단계','퀴즈 최고(10)','퀴즈 시도','게임','게임 실수','교과 미션','교과 생각 쓰기','별점','기억에 남는 대사','소감','XP','배지','통과','통과 시각','첫 기록'];
@@ -90,7 +90,7 @@ function demoData(){
 }
 async function load(){
   const code=$('#code').value.trim();
-  try{ const j=await get(code); H=j.head; R=j.rows; localStorage.setItem('gwm1:tcode',code);
+  try{ const j=await get(code); H=j.head; R=j.rows; localStorage.setItem('gwm1:dcode',code);
     $('#login').classList.add('hide'); $('#dash').classList.remove('hide'); opts(); draw();
     $('#upd').textContent='마지막 갱신 '+new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'});
     clearInterval(timer); timer=setInterval(load,60000);
@@ -146,7 +146,7 @@ $('#md').onclick=e=>{if(e.target.id==='md')$('#md').classList.add('hide');};
 $('#enter').onclick=load; $('#code').onkeydown=e=>{if(e.key==='Enter')load();};
 ['#fg','#fc','#fm'].forEach(s=>$(s).onchange=draw); $('#fq').oninput=draw; $('#rf').onclick=load;
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;draw();});
-const saved=localStorage.getItem('gwm1:tcode'); if(saved){$('#code').value=saved;} if(demo||saved) load();
+const saved=localStorage.getItem('gwm1:dcode'); if(saved){$('#code').value=saved;} if(demo||saved) load();
 })();
 </script>
 </body>
