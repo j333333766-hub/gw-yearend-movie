@@ -140,7 +140,7 @@ function start() {
     <div class="guidebox mt"><b>이렇게 해요</b><ol style="margin:6px 0 0;padding-left:20px">
       <li>① <b>영화 이해 퀴즈</b> 10문제 — ${P.quiz}개 이상 맞히면 통과</li>
       <li>② <b>게임 미션</b> — 끝까지 해결하면 통과</li>
-      <li>③ <b>교과 미션</b> — 문제를 풀고 내 생각을 ${P.writeMin}자 이상 쓰기</li>
+      <li>③ <b>교과 미션</b> — 문제를 풀고 ${fixedSubj && ((m.subject[fixedSubj] || {}).write || {}).parts ? `질문 ${m.subject[fixedSubj].write.parts.length}가지에 내 생각을 ${m.subject[fixedSubj].write.min || 20}자 이상씩 쓰기` : `내 생각을 ${P.writeMin}자 이상 쓰기`}</li>
       <li>④ <b>나의 감상</b> — 별점, 기억에 남는 대사, 소감</li></ol>
       <div class="small" style="margin-top:6px">네 단계를 다 하면 <b>🏆 통과</b>! 중간에 꺼져도 같은 기기에서 이어서 할 수 있어요.</div></div>
     <span class="lbl">나는 누구인가요?</span>
@@ -451,7 +451,18 @@ function subject() {
       if (ok) { box.querySelectorAll('.opt').forEach(x => x.disabled = true); b.classList.add('ok'); right(); } else { b.classList.add('no'); b.disabled = true; miss(); }
     });
   }
+  // write.parts 가 있으면 질문마다 칸을 따로 두고, 저장할 때 '1) … 2) …'로 합친다(시트는 한 칸)
+  function writeParts(w) {
+    const ps = w.parts, min = w.min || 20, old = S.p.subj.parts || [];
+    box.innerHTML = `<div class="qhead"><span>✍️ 생각 쓰기 ${ps.length}가지</span></div>${w.q ? `<div class="q">${esc(w.q)}</div>` : ''}` + ps.map((x, k) => `<div class="mt2"><div class="q">${k + 1}. ${esc(x.q)}</div>
+      ${(x.guide || []).length ? `<div class="guidebox"><b>생각 도움말</b><ul style="margin:4px 0 0;padding-left:18px">${x.guide.map(g => `<li>${esc(g)}</li>`).join('')}</ul></div>` : ''}
+      <textarea class="field" id="w${k}" maxlength="400" aria-label="${k + 1}번 생각 쓰기" placeholder="여기에 써요">${esc(old[k] || '')}</textarea><div class="count" id="cn${k}"></div></div>`).join('') + `<button class="btn block mt" id="sv" disabled>제출하기</button>`;
+    const upd = () => { let all = true; ps.forEach((_, k) => { const v = $('#w' + k).value, n = chars(v), ok = n >= min && uniq(v) >= 8; all = all && ok; $('#cn' + k).textContent = `${n}자 / ${min}자 이상`; $('#cn' + k).className = 'count' + (ok ? ' ok' : ''); }); $('#sv').disabled = !all; };
+    ps.forEach((_, k) => { $('#w' + k).oninput = upd; }); upd();
+    $('#sv').onclick = () => { const a = ps.map((_, k) => $('#w' + k).value.trim()); S.p.subj.parts = a; submitWrite(a.map((v, k) => `${k + 1}) ${v}`).join('\n')); };
+  }
   function writeUI() {
+    if (sm.write && sm.write.parts) return writeParts(sm.write);
     const w = sm.write || { q: '이 영화와 교과를 이어 생각을 써 보세요.', min: P.writeMin }, min = w.min || P.writeMin;
     box.innerHTML = `<div class="qhead"><span>✍️ 생각 쓰기</span></div><div class="q">${esc(w.q)}</div>
       ${(w.guide || []).length ? `<div class="guidebox"><b>생각 도움말</b><ul style="margin:4px 0 0;padding-left:18px">${w.guide.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
@@ -459,14 +470,15 @@ function subject() {
       <button class="btn block mt" id="sv" disabled>제출하기</button>`;
     const upd = () => { const v = $('#w').value, n = chars(v), ok = n >= min && uniq(v) >= 10; $('#cn').textContent = `${n}자 / ${min}자 이상`; $('#cn').className = 'count' + (ok ? ' ok' : ''); $('#sv').disabled = !ok; };
     $('#w').oninput = upd; upd();
-    $('#sv').onclick = () => {
-      const p = S.p, first = !p.subj.done, v = $('#w').value.trim();
+    $('#sv').onclick = () => submitWrite($('#w').value.trim());
+  }
+  function submitWrite(v) {
+      const p = S.p, first = !p.subj.done;
       p.subj.write = v; p.subj.done = true; p.subj.items = items.length; if (first) p.xp += items.length * 20 + 30; persist();
       if (first && wrongAll === 0 && items.length) badge('brain');
       if (chars(v) >= 100) badge('writer');
       send('subj');
       if (!checkPass()) { toast('교과 미션 완료! ' + (first ? '+' + (items.length * 20 + 30) + ' XP' : '고친 글을 저장했어요')); map(); }
-    };
   }
   showItem();
 }

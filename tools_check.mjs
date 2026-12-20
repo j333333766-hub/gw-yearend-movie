@@ -31,7 +31,7 @@ for (const k of ORDER) {
   for (const s of d.subjects || []) {
     const sm = d.subject?.[s]; if (!sm) { E('교과 미션 없음 ' + s); continue; }
     (sm.items || []).forEach((q, i) => { if (q.t === 'num' && typeof q.a !== 'number') E(`${s} item${i+1} num a`); if (q.t === 'mc' && (q.o?.length < 2 || q.a == null)) E(`${s} item${i+1} mc`); });
-    if (!sm.write?.q) E(s + ' write 없음');
+    if (!sm.write?.q && !(sm.write?.parts?.length && sm.write.parts.every(x => x.q))) E(s + ' write 없음');
   }
   if (!fs.existsSync(new URL('../../posters/' + k + '.jpg', dir))) E('포스터 없음');
   list.push({ key: k, title: d.title, en: d.en, year: d.year, min: d.min, subjects: d.subjects, game: g.type });

@@ -384,6 +384,18 @@
   "order": 3
  },
  {
+  "subject": "진로·도덕",
+  "key": "mitchells",
+  "title": "미첼 가족과 기계 전쟁",
+  "en": "The Mitchells vs. the Machines",
+  "year": "2021 · 애니",
+  "min": 113,
+  "star": false,
+  "why": "영화감독을 꿈꾸는 딸과 아빠. 활동: 흥미와 직업 · AI 시대의 일 · 가족과 진로 대화",
+  "note": "수학 연계, 1/5(화) 신청",
+  "order": 4
+ },
+ {
   "subject": "교양",
   "key": "august",
   "title": "8월의 크리스마스",
