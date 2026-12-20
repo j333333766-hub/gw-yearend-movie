@@ -265,18 +265,6 @@
  },
  {
   "subject": "국어",
-  "key": "sugar",
-  "title": "기상천외한 헨리 슈거 이야기",
-  "en": "The Wonderful Story of Henry Sugar",
-  "year": "2023 · 단편",
-  "min": 39,
-  "star": true,
-  "why": "이야기 속 이야기(액자식 구성). 활동: 겹겹 이야기 사슬 잇기",
-  "note": "39분, 영어 연계",
-  "order": 1
- },
- {
-  "subject": "국어",
   "key": "orion",
   "title": "오리온과 어둠",
   "en": "Orion and the Dark",
@@ -285,7 +273,7 @@
   "star": true,
   "why": "밤이 무서운 소년과 어둠. 활동: 밤의 정령 카드 짝 맞추기 · 액자식 구성",
   "note": "",
-  "order": 2
+  "order": 1
  },
  {
   "subject": "국어",
@@ -297,7 +285,7 @@
   "star": false,
   "why": "책을 사랑하는 아이. 활동: 마틸다 선택 모험 · 복선과 갈등",
   "note": "음악 연계",
-  "order": 3
+  "order": 2
  },
  {
   "subject": "국어",
@@ -309,7 +297,7 @@
   "star": false,
   "why": "1999년 고등학생의 편지와 일기. 활동: 소설 구성 단계 사슬 잇기",
   "note": "예비",
-  "order": 4
+  "order": 3
  },
  {
   "subject": "미술",
