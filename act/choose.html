@@ -48,7 +48,7 @@ main { max-width: 1100px; }
     <div id="lerr"></div>
   </div>
   <div id="main" class="hide">
-    <div class="panel t-walk mt"><b>📅 상영 일정</b> <span class="small">4~6교시 · 하루 한 교과씩 (1/5는 미술·진로·도덕 중 반별로 하나 · 1/6은 교양 「8월의 크리스마스」)</span><div class="pickrow mt-s" id="sched"></div></div>
+    <div class="panel t-walk mt"><b>📅 상영 일정</b> <span class="small">4~6교시 · 하루 한 교과씩 (1/5는 전 학년 「미첼 가족과 기계 전쟁」 · 1/6은 교양 「8월의 크리스마스」)</span><div class="pickrow mt-s" id="sched"></div></div>
     <div class="tabs" id="tabs"><button data-t="pick" class="on">① 영화 고르기</button><button data-t="stat">② 선정 현황</button></div>
     <div id="vPick">
       <div class="panel t-read mt">
@@ -120,7 +120,7 @@ function chips(el, list, sel, multi, cb) {
   el.innerHTML = list.map(x => `<button data-v="${esc(x)}" class="${sel.includes(x) ? 'on' : ''}">${esc(x)}</button>`).join('');
   el.querySelectorAll('button').forEach(b => b.onclick = () => cb(b.dataset.v));
 }
-function drawSched() { $('#sched').innerHTML = DAYS.map(d => `<span class="chip-w" style="display:inline-block;margin:2px 4px 2px 0"><b>${d}</b> ${SUBJ.filter(x => SCHED[x] === d).join('·')}</span>`).join(''); $('#sday').textContent = subj ? subj + ' → ' + SCHED[subj] + ' 4~6교시' + (SCHED[subj] === '1/5(화)' ? ' (미술·진로·도덕 중 반별로 하나)' : SCHED[subj] === '1/6(수)' ? ' (8월의 크리스마스로 결정)' : '') : '교과를 먼저 골라 주세요'; }
+function drawSched() { $('#sched').innerHTML = DAYS.map(d => `<span class="chip-w" style="display:inline-block;margin:2px 4px 2px 0"><b>${d}</b> ${SUBJ.filter(x => SCHED[x] === d).join('·')}</span>`).join(''); $('#sday').textContent = subj ? subj + ' → ' + SCHED[subj] + ' 4~6교시' + (SCHED[subj] === '1/5(화)' ? ' (전 학년 「미첼 가족과 기계 전쟁」)' : SCHED[subj] === '1/6(수)' ? ' (8월의 크리스마스로 결정)' : '') : '교과를 먼저 골라 주세요'; }
 function drawSubj() { drawSched(); chips($('#subj'), SUBJ, [subj], false, v => { subj = v; first = second = ''; prefill(); drawSubj(); drawCands(); }); }
 function drawGD() {
   chips($('#grades'), ['1학년', '2학년', '3학년'], grades, true, v => { grades = grades.includes(v) ? grades.filter(x => x !== v) : grades.concat(v).sort(); drawGD(); });
