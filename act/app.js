@@ -115,7 +115,7 @@ let chosenCache = null;
 async function showChosen() {
   if (!window.GAS_URL) return;
   try {
-    if (!chosenCache) { const j = await (await fetch(window.GAS_URL + '?action=chosen')).json(); chosenCache = j.ok ? j.decided || [] : []; }
+    if (!chosenCache) { const j = await (await fetch(window.GAS_URL + '?action=chosen')).json(); chosenCache = (j.ok ? j.decided || [] : []).map(d => d.key ? d : { ...d, key: (S.list.find(m => m.title === d.title) || {}).key || '' }); } // 서버 후보 목록에 없는 영화는 키가 비어 오므로 제목으로 찾는다
     const list = chosenCache.filter(d => d.key && S.list.some(m => m.key === d.key));
     if (!list.length || !$('.mgrid')) return;
     const box = document.createElement('div'); box.className = 'panel t-walk'; box.style.marginBottom = '12px';
