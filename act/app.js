@@ -8,7 +8,7 @@ const P = window.PASS || { quiz: 7, writeMin: 50, quoteMin: 5, reviewMin: 30 };
 const SUBJ_ORDER = ['체육', '과학', '음악', '영어', '사회·역사', '수학', '국어', '미술', '진로·도덕', '교양'];
 const STORE = 'gwm1';
 const qs = new URLSearchParams(location.search);
-const S = { list: [], m: null, key: '', subj: '', who: null, p: null };
+const S = { list: [], m: null, key: '', subj: '', who: null, p: null, token: '', preview: false, closeT: [] };
 
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -49,7 +49,7 @@ function setupTools() {
 /* ---------- 진행 저장 ---------- */
 const pkey = () => `${STORE}:${S.key}:${S.subj}:${S.who.g}-${S.who.c}-${S.who.n}`;
 function newProgress() { return { quiz: { best: 0, tries: 0 }, game: { done: false, mistakes: 0 }, subj: { done: false, items: 0, write: '' }, ref: { done: false, stars: 0, quote: '', review: '' }, xp: 0, badges: [], passed: false, at: Date.now() }; }
-function persist() { save(pkey(), S.p); }
+function persist() { if (!S.preview) save(pkey(), S.p); }
 function addXp(n, el) { S.p.xp += n; persist(); xpFly(n, el); }
 function badge(id) { if (!S.p.badges.includes(id)) { S.p.badges.push(id); S.p.xp += 10; persist(); const b = BADGES.find(x => x.id === id); if (b) { toast('배지 획득! ' + b.i + ' ' + b.t + ' +10 XP', 2200); sfx('win'); } } }
 const BADGES = [
@@ -67,12 +67,12 @@ function level(xp) { let i = 0; LEVELS.forEach((l, k) => { if (xp >= l[0]) i = k
 const QKEY = STORE + ':queue';
 function summary(stage) {
   const p = S.p, m = S.m;
-  return { action: 'save', movie: S.key, title: m.title, subject: S.subj, grade: S.who.g, cls: S.who.c, no: S.who.n, name: S.who.name,
+  return { action: 'save', token: S.token, movie: S.key, title: m.title, subject: S.subj, grade: S.who.g, cls: S.who.c, no: S.who.n, name: S.who.name,
     stage, quiz: p.quiz.best, quizTries: p.quiz.tries, game: p.game.done ? 1 : 0, gameMistakes: p.game.mistakes, subj: p.subj.done ? 1 : 0,
     write: p.subj.write, stars: p.ref.stars, quote: p.ref.quote, review: p.ref.review, xp: p.xp, badges: p.badges.join(' '), pass: p.passed ? 1 : 0, client: Date.now() };
 }
 function send(stage) {
-  if (!S.who) return;
+  if (!S.who || S.preview) return;
   const q = load(QKEY, []).filter(x => !(x.movie === S.key && x.subject === S.subj && x.grade === S.who.g && x.cls === S.who.c && x.no === S.who.n));
   q.push(summary(stage)); save(QKEY, q); flush();
 }
@@ -86,8 +86,9 @@ async function flush() {
     while (q.length) {
       const r = await fetch(window.GAS_URL, { method: 'POST', body: JSON.stringify(q[0]) });
       const j = await r.json();
-      if (!j.ok) throw new Error(j.error || 'fail');
-      q = load(QKEY, []); q.shift(); save(QKEY, q);
+      if (!j.ok && !['auth', 'closed', 'who'].includes(j.error)) throw new Error(j.error || 'fail');
+      if (!j.ok) toast(j.error === 'closed' ? '작성 시간이 끝나 저장되지 않았어요.' : '비밀번호 확인이 풀려 저장되지 않았어요. 처음 화면에서 다시 들어와 주세요.', 4000);
+      const sent = q[0]; q = load(QKEY, []).filter(x => JSON.stringify(x) !== JSON.stringify(sent)); save(QKEY, q); // 보내는 사이 새로 들어온 기록은 남김
     }
     if (net) net.textContent = '기록 저장됨 ✔';
   } catch (e) {
@@ -125,51 +126,143 @@ async function showChosen() {
 }
 
 /* ---------- 화면 2: 시작(학생 정보) ---------- */
-function start() {
-  const m = S.m;
-  top(m.title, m.subjects.join(' · ') + ' 연계 영화 감상 미션');
-  const last = load(STORE + ':who', {});
-  const fixedSubj = qs.get('s') && m.subjects.includes(qs.get('s')) ? qs.get('s') : (m.subjects.length === 1 ? m.subjects[0] : '');
-  const cls = window.CLASSES || 12;
-  app.innerHTML = `<div class="panel peek t-read mt">
-    <div class="row" style="align-items:flex-start;gap:16px">
+/* 서버에 묻기. 14시에 한꺼번에 몰리면 잠깐 실패할 수 있어 시간 간격을 두고 다시 시도 */
+async function ask(body, onWait) {
+  for (let k = 0; ; k++) {
+    try {
+      const r = await fetch(window.GAS_URL + (body.action === 'open' ? '?action=open&m=' + encodeURIComponent(body.movie) : ''), body.action === 'open' ? { cache: 'no-store' } : { method: 'POST', body: JSON.stringify(body) });
+      const j = await r.json(); if (!j.ok && /^(Error|Exception)/.test(j.error || '')) throw new Error(j.error); return j;
+    } catch (e) {
+      if (k >= 7) throw e;
+      if (onWait) onWait();
+      await new Promise(z => setTimeout(z, 800 + Math.random() * 1500 * (k + 1)));
+    }
+  }
+}
+const hh = h => h >= 24 ? '자정(24:00)' : String(Math.floor(h)).padStart(2, '0') + ':' + String(Math.round(h % 1 * 60)).padStart(2, '0');
+const filmHead = m => `<div class="row" style="align-items:flex-start;gap:16px">
       <img src="../posters/${esc(m.key)}.jpg" alt="" style="flex:0 0 110px;max-width:110px;border-radius:10px;box-shadow:0 3px 10px rgba(0,0,0,.15)">
       <div><h2>${esc(m.title)}</h2><div class="small">${esc(m.en)} · ${m.year} · ${m.min}분</div>
       <p style="font-weight:800;font-size:1.05rem;margin:10px 0 0">${esc(m.hook || '')}</p></div>
-    </div>
+    </div>`;
+function stopClock() { S.closeT.forEach(clearTimeout); S.closeT = []; }
+
+async function start() {
+  const m = S.m; stopClock(); S.who = null; S.token = ''; S.preview = false;
+  top(m.title, m.subjects.join(' · ') + ' 연계 영화 감상 미션');
+  app.innerHTML = '<p class="center small mt2">작성 시간을 확인하는 중…</p>';
+  let op;
+  try { op = await ask({ action: 'open', movie: S.key }, () => { app.innerHTML = '<p class="center small mt2">접속이 많아 기다리는 중이에요. 화면을 닫지 마세요…</p>'; }); }
+  catch (e) { app.innerHTML = '<div class="err mt2">서버에 연결하지 못했어요. 인터넷을 확인하고 새로 고침해 주세요.</div>'; return; }
+  if (op.state === 'open') return form(op);
+  closed(op);
+}
+/* 작성 시간이 아닐 때. 아직 정해지지 않은 영화는 선생님이 고를 수 있게 기록 없는 미리 보기를 열어 둠 */
+function closed(op) {
+  const m = S.m, und = op.state === 'undecided'; stopClock(); S.who = null; S.token = '';
+  top(m.title, und ? '미리 보기' : '작성 시간이 아니에요');
+  const msg = und ? '아직 상영 날짜가 정해지지 않은 영화예요.<br><span class="small">미리 보기로 해 볼 수 있지만 기록은 남지 않아요.</span>'
+    : op.state === 'before' ? `이 활동지는 <b>${esc(op.date)} ${hh(op.from)}</b>에 열려요.<br><span class="small">상영 당일 ${hh(op.from)}부터 ${hh(op.to)}까지 쓸 수 있어요.</span>`
+    : `작성 시간이 끝났어요.<br><span class="small">이 활동지는 ${esc(op.date)} ${hh(op.from)}부터 ${hh(op.to)}까지 쓸 수 있었어요.</span>`;
+  app.innerHTML = `<div class="panel peek t-read mt">${filmHead(m)}
+    <div class="guidebox mt2" id="closed" style="text-align:center;font-size:1.1rem">${und ? '🎬' : '⏰'} ${msg}</div>
+    ${und ? '<button class="btn block mt2" id="pv">미리 보기 ▶</button>' : `<details class="mt2"><summary class="small" style="cursor:pointer">선생님 미리 보기</summary><div class="row mt"><input class="field" id="tc" type="password" placeholder="대시보드 비밀번호" autocomplete="off"><button class="btn" id="pv" style="flex:0 0 auto">열기</button></div></details>`}
+    <div id="err"></div><div class="center mt"><a href="./" class="small">← 다른 영화 고르기</a></div></div>`;
+  $('#pv').onclick = async () => {
+    if (!und) {
+      $('#pv').disabled = true; let j; try { j = await ask({ action: 'preview', code: $('#tc').value.trim() }); } catch (e) { j = {}; }
+      $('#pv').disabled = false;
+      if (!j.ok) { $('#err').innerHTML = `<div class="err">${j.error === 'code' ? '비밀번호가 맞지 않아요.' : '서버에 연결하지 못했어요.'}</div>`; return; }
+    }
+    S.preview = true; S.who = { g: 0, c: 0, n: 0, name: '미리 보기' };
+    S.subj = m.subjects.includes(op.subject) ? op.subject : m.subjects.includes(qs.get('s')) ? qs.get('s') : m.subjects[0];
+    S.p = newProgress(); map();
+  };
+  if (op.state === 'before' && op.wait < 6 * 3600000) S.closeT.push(setTimeout(start, op.wait + 500 + Math.random() * 8000)); // 열리는 시각에 저절로 열림(한꺼번에 몰리지 않게 조금씩 다르게)
+}
+function startClock(left) {
+  stopClock();
+  if (left > 600000) S.closeT.push(setTimeout(() => toast('⏰ 작성 시간이 10분 남았어요. 쓰던 글을 제출해 주세요.', 6000), left - 600000));
+  S.closeT.push(setTimeout(start, left + 1000));
+}
+
+function form(op) {
+  const m = S.m, last = load(STORE + ':who', {});
+  const fixedSubj = m.subjects.includes(op.subject) ? op.subject : qs.get('s') && m.subjects.includes(qs.get('s')) ? qs.get('s') : (m.subjects.length === 1 ? m.subjects[0] : '');
+  const cls = window.CLASSES || 12;
+  app.innerHTML = `<div class="panel peek t-read mt">${filmHead(m)}
     <div class="guidebox mt"><b>이렇게 해요</b><ol style="margin:6px 0 0;padding-left:20px">
       <li>① <b>영화 이해 퀴즈</b> 10문제 — ${P.quiz}개 이상 맞히면 통과</li>
       <li>② <b>게임 미션</b> — 끝까지 해결하면 통과</li>
       <li>③ <b>교과 미션</b> — 문제를 풀고 ${fixedSubj && ((m.subject[fixedSubj] || {}).write || {}).parts ? `질문 ${m.subject[fixedSubj].write.parts.length}가지에 내 생각을 ${m.subject[fixedSubj].write.min || 20}자 이상씩 쓰기` : `내 생각을 ${P.writeMin}자 이상 쓰기`}</li>
       <li>④ <b>나의 감상</b> — 별점, 기억에 남는 대사, 소감</li></ol>
-      <div class="small" style="margin-top:6px">네 단계를 다 하면 <b>🏆 통과</b>! 중간에 꺼져도 같은 기기에서 이어서 할 수 있어요.</div></div>
-    <span class="lbl">나는 누구인가요?</span>
+      <div class="small" style="margin-top:6px">네 단계를 다 하면 <b>🏆 통과</b>! <b>오늘 ${hh(op.to)}까지</b> 쓸 수 있고, 중간에 꺼져도 비밀번호를 넣으면 이어서 할 수 있어요.</div></div>
+    <div id="w1"><span class="lbl">나는 누구인가요?</span>
     <div class="who">
-      <select class="field" id="g"><option value="">학년</option>${[1, 2, 3].map(i => `<option ${last.g == i ? 'selected' : ''}>${i}</option>`).join('')}</select>
-      <select class="field" id="c"><option value="">반</option>${Array.from({ length: cls }, (_, i) => `<option ${last.c == i + 1 ? 'selected' : ''}>${i + 1}</option>`).join('')}</select>
-      <select class="field" id="n"><option value="">번호</option>${Array.from({ length: 40 }, (_, i) => `<option ${last.n == i + 1 ? 'selected' : ''}>${i + 1}</option>`).join('')}</select>
+      <select class="field" id="g" aria-label="학년"><option value="">학년</option>${[1, 2, 3].map(i => `<option ${last.g == i ? 'selected' : ''}>${i}</option>`).join('')}</select>
+      <select class="field" id="c" aria-label="반"><option value="">반</option>${Array.from({ length: cls }, (_, i) => `<option ${last.c == i + 1 ? 'selected' : ''}>${i + 1}</option>`).join('')}</select>
+      <select class="field" id="n" aria-label="번호"><option value="">번호</option>${Array.from({ length: 40 }, (_, i) => `<option ${last.n == i + 1 ? 'selected' : ''}>${i + 1}</option>`).join('')}</select>
     </div>
-    <input class="field mt" id="name" placeholder="이름" maxlength="10" value="${esc(last.name || '')}">
-    ${fixedSubj ? '' : `<span class="lbl">어느 교과 시간에 봤나요?</span><div class="row" id="subjs">${m.subjects.map(s => `<button class="btn ghost" data-s="${esc(s)}">${esc(s)}</button>`).join('')}</div>`}
+    <input class="field mt" id="name" placeholder="이름" maxlength="10" autocomplete="off" value="${esc(last.name || '')}">
+    ${fixedSubj ? '' : `<span class="lbl">어느 교과 시간에 봤나요?</span><div class="row" id="subjs">${m.subjects.map(s => `<button class="btn ghost" data-s="${esc(s)}">${esc(s)}</button>`).join('')}</div>`}</div>
+    <div id="w2"></div>
     <div id="err"></div>
-    <button class="btn block orange mt2" id="go" style="font-size:1.15rem;padding:16px">미션 시작 ▶</button>
+    <button class="btn block orange mt2" id="go" style="font-size:1.15rem;padding:16px">다음 ▶</button>
     <div class="center mt"><a href="./" class="small">← 다른 영화 고르기</a></div></div>`;
-  let subj = fixedSubj;
+  let subj = fixedSubj, w = null, reg = false;
+  const go = $('#go'), er = t => { $('#err').innerHTML = t ? `<div class="err">${t}</div>` : ''; };
+  const busy = on => { go.disabled = on; if (on) { go.dataset.t = go.textContent; go.textContent = '확인하는 중…'; } else if (go.dataset.t) go.textContent = go.dataset.t; };
+  const call = async b => { busy(true); er(''); try { return await ask(b, () => { go.textContent = '접속이 많아 기다리는 중…'; }); } catch (e) { return { ok: false, error: 'net' }; } finally { busy(false); } };
+  const why = j => ({ othername: '이 번호는 다른 이름으로 이미 쓰고 있어요. 학년·반·번호와 이름을 다시 확인하고, 맞다면 선생님께 말씀드리세요.', badpin: `비밀번호가 달라요. ${j.remain}번 더 해 볼 수 있어요. 잊었다면 선생님께 말씀드리세요.`, taken: '이 번호는 방금 비밀번호가 만들어졌어요. 처음부터 다시 해 주세요.', locked: '비밀번호를 5번 틀렸어요. 3분 뒤에 다시 해 주세요.', unregistered: '비밀번호가 초기화됐어요. 처음부터 다시 해 주세요.', pin: '비밀번호는 숫자 4자리예요.', name: '이름을 써 주세요.', net: '서버에 연결하지 못했어요. 잠시 뒤 다시 눌러 주세요.' })[j.error] || '잠시 뒤 다시 해 주세요.';
   app.querySelectorAll('#subjs button').forEach(b => b.onclick = () => { subj = b.dataset.s; app.querySelectorAll('#subjs button').forEach(x => x.className = 'btn ' + (x === b ? 'green' : 'ghost')); });
-  $('#go').onclick = () => {
-    const w = { g: +$('#g').value, c: +$('#c').value, n: +$('#n').value, name: $('#name').value.trim() };
-    const err = !w.g || !w.c || !w.n ? '학년·반·번호를 골라 주세요.' : w.name.length < 2 ? '이름을 써 주세요.' : !subj ? '교과를 골라 주세요.' : '';
-    if (err) { $('#err').innerHTML = `<div class="err">${err}</div>`; return; }
-    save(STORE + ':who', w); S.who = w; S.subj = subj;
-    S.p = load(pkey(), null) || newProgress(); persist();
-    map();
+  const step1 = () => { w = null; $('#w1').style.display = ''; $('#w2').innerHTML = ''; go.textContent = '다음 ▶'; er(''); };
+  const step2 = () => {
+    const pin = (id, t) => `<input class="field mt pin" id="${id}" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" aria-label="${t}" placeholder="${t}" style="text-align:center;font-size:1.3rem">`;
+    $('#w1').style.display = 'none';
+    $('#w2').innerHTML = `<span class="lbl">${w.g}학년 ${w.c}반 ${w.n}번 ${esc(w.name)} <a href="#" id="bk1" class="small">내가 아니에요</a></span>` + (reg
+      ? `<div class="small">지난번에 만든 비밀번호 4자리를 넣어 주세요.</div>${pin('p1', '비밀번호 4자리')}`
+      : `<div class="guidebox"><b>처음 왔네요! 비밀번호 4자리를 만들어요.</b><br>다음에 들어올 때, 다른 영화 활동지를 쓸 때도 이 비밀번호를 써요. 꼭 기억하고, 친구에게 알려 주지 마세요.</div>${pin('p1', '새 비밀번호 4자리')}${pin('p2', '한 번 더 넣기')}`);
+    go.textContent = '미션 시작 ▶';
+    app.querySelectorAll('.pin').forEach(x => { x.oninput = () => { x.value = x.value.replace(/\D/g, ''); }; x.onkeydown = e => { if (e.key === 'Enter' && !go.disabled) go.click(); }; });
+    $('#bk1').onclick = e => { e.preventDefault(); step1(); }; $('#p1').focus();
   };
+  go.onclick = async () => {
+    if (!w) {
+      const v = { g: +$('#g').value, c: +$('#c').value, n: +$('#n').value, name: $('#name').value.replace(/\s/g, '') };
+      const bad = !v.g || !v.c || !v.n ? '학년·반·번호를 골라 주세요.' : v.name.length < 2 ? '이름을 써 주세요.' : !subj ? '교과를 골라 주세요.' : '';
+      if (bad) return er(bad);
+      const j = await call({ action: 'who', movie: S.key, grade: v.g, cls: v.c, no: v.n, name: v.name });
+      if (j.error === 'closed') return closed(j);
+      if (!j.ok) return er(why(j));
+      w = v; reg = j.registered; return step2();
+    }
+    const p1 = $('#p1').value;
+    if (!/^\d{4}$/.test(p1)) return er('비밀번호는 숫자 4자리예요.');
+    if (!reg && $('#p2').value !== p1) return er('두 비밀번호가 서로 달라요. 다시 넣어 주세요.');
+    const j = await call({ action: 'login', create: !reg, movie: S.key, subject: subj, grade: w.g, cls: w.c, no: w.n, name: w.name, pin: p1 });
+    if (j.error === 'closed') return closed(j);
+    if (!j.ok) { if (j.error === 'unregistered' || j.error === 'taken') step1(); else $('#p1').value = ''; return er(why(j)); }
+    save(STORE + ':who', w); S.who = w; S.subj = subj; S.token = j.token;
+    const local = j.created ? null : load(pkey(), null); // 비밀번호를 새로 만든 학생은 기기에 남은 남의 기록을 이어받지 않음
+    S.p = local || newProgress();
+    if (j.saved && (!local || j.saved.xp > local.xp)) S.p = fromServer(j.saved);
+    persist(); startClock(j.left); if (!checkPass()) map(); // 네 단계를 다 했는데 통과 기록 전에 끊긴 학생은 바로 통과
+  };
+}
+/* 다른 기기에서 하던 기록 이어받기 */
+function fromServer(v) {
+  const p = newProgress();
+  p.quiz = { best: v.quiz, tries: v.tries }; p.game = { done: v.game, mistakes: v.mistakes };
+  p.subj = { done: v.subj, items: 0, write: v.write };
+  const w = (S.m.subject[S.subj] || {}).write; if (w && w.parts && v.write) p.subj.parts = v.write.split(/(?:^|\n)\d\) /).slice(1);
+  p.ref = { done: v.stars > 0 && !!v.review, stars: v.stars, quote: v.quote, review: v.review };
+  p.xp = v.xp; p.badges = v.badges; p.passed = v.passed; return p;
 }
 
 /* ---------- 화면 3: 진행 지도 ---------- */
 function map() {
   const p = S.p, m = S.m, lv = level(p.xp);
-  top(m.title, `${S.who.g}학년 ${S.who.c}반 ${S.who.n}번 ${S.who.name} · ${S.subj} 연계`);
+  top(m.title, S.preview ? `미리 보기(기록 안 됨) · ${S.subj} 연계` : `${S.who.g}학년 ${S.who.c}반 ${S.who.n}번 ${S.who.name} · ${S.subj} 연계`);
   const st = [
     { k: 'quiz', ch: 't-read', n: '1', t: '영화 이해 퀴즈', d: p.quiz.best ? `최고 ${p.quiz.best}/10 · ${P.quiz}개 이상이면 통과` : `10문제 · ${P.quiz}개 이상 맞히면 통과`, done: p.quiz.best >= P.quiz },
     { k: 'game', ch: 't-walk', n: '2', t: '게임 미션 · ' + (m.game.title || ''), d: GAME_NAME[m.game.type] || '', done: p.game.done },
@@ -511,7 +604,7 @@ function done() {
   top(S.m.title, '🏆 미션 통과');
   app.innerHTML = `<div class="cert mt2"><div class="big">🏆</div><div class="small">구월중학교 학년말 교과연계 프로그램</div>
     <h2>영화 감상 미션 통과</h2>
-    <p style="font-size:1.1rem;font-weight:800">${S.who.g}학년 ${S.who.c}반 ${S.who.n}번 ${esc(S.who.name)}</p>
+    <p style="font-size:1.1rem;font-weight:800">${S.preview ? '미리 보기(기록 안 됨)' : `${S.who.g}학년 ${S.who.c}반 ${S.who.n}번 ${esc(S.who.name)}`}</p>
     <p>「${esc(S.m.title)}」 · ${esc(S.subj)} 연계<br>이해 퀴즈 ${p.quiz.best}/10 · 게임 미션 성공 · 교과 미션 완료 · 별점 ${'⭐'.repeat(p.ref.stars)}</p>
     <p style="font-weight:900;color:var(--bl-d)">Lv.${lv.i + 1} ${lv.name} · ${p.xp} XP</p>
     <div class="badges" style="justify-content:center">${BADGES.filter(b => p.badges.includes(b.id)).map(b => `<span class="bdg">${b.i} ${b.t}</span>`).join('')}</div>

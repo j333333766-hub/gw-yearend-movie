@@ -58,6 +58,7 @@ tr:hover td { background: #fffaf0; cursor: pointer; }
       <select class="field" id="fc"><option value="">전체 반</option></select>
       <select class="field" id="fm"><option value="">전체 영화</option></select>
       <input class="field" id="fq" placeholder="이름 찾기">
+      <button class="btn ghost" id="rp">🔑 비밀번호 초기화</button>
       <button class="btn ghost" id="rf">↻ 새로 고침</button>
       <span class="small" id="upd"></span>
     </div>
@@ -141,6 +142,18 @@ function detail(r){
     ${f('교과 생각 쓰기','③ '+esc(r[I('교과')])+' 생각 쓰기')}<p><b>④ 별점</b> ${'⭐'.repeat(+r[I('별점')]||0)}</p>${f('기억에 남는 대사')}${f('소감')}`;
   $('#md').classList.remove('hide');
 }
+$('#rp').onclick=()=>{
+  $('#mdt').textContent='학생 비밀번호 초기화';
+  const sel=(id,t,n)=>`<select class="field" id="${id}" aria-label="${t}"><option value="">${t}</option>${Array.from({length:n},(_,i)=>`<option>${i+1}</option>`).join('')}</select>`;
+  $('#mdb').innerHTML=`<p>비밀번호를 잊었거나 이름을 잘못 넣은 학생에게 씁니다. 초기화하면 학생이 다음에 들어올 때 비밀번호를 새로 만듭니다. 활동 기록은 지워지지 않습니다.</p><div class="who">${sel('rg','학년',3)}${sel('rc','반',window.CLASSES||12)}${sel('rn','번호',40)}</div><button class="btn block mt" id="rgo">초기화</button><div id="rmsg" class="mt"></div>`;
+  $('#md').classList.remove('hide');
+  $('#rgo').onclick=async()=>{
+    const g=$('#rg').value,c=$('#rc').value,n=$('#rn').value; if(!g||!c||!n){$('#rmsg').innerHTML='<div class="err">학년, 반, 번호를 골라 주세요.</div>';return;}
+    $('#rgo').disabled=true; let j; try{ j=demo?{ok:true,had:true}:await (await fetch(window.GAS_URL,{method:'POST',body:JSON.stringify({action:'resetpin',code:$('#code').value.trim(),grade:g,cls:c,no:n})})).json(); }catch(e){ j={ok:false}; }
+    $('#rgo').disabled=false;
+    $('#rmsg').innerHTML=!j.ok?'<div class="err">초기화하지 못했어요. 잠시 뒤 다시 해 주세요.</div>':`<b class="ok">${g}학년 ${c}반 ${n}번: ${j.had?'초기화했습니다.':'아직 만든 비밀번호가 없습니다.'}</b>`;
+  };
+};
 $('#mdx').onclick=()=>$('#md').classList.add('hide');
 $('#md').onclick=e=>{if(e.target.id==='md')$('#md').classList.add('hide');};
 $('#enter').onclick=load; $('#code').onkeydown=e=>{if(e.key==='Enter')load();};
