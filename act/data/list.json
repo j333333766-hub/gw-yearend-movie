@@ -347,5 +347,16 @@
    "과학"
   ],
   "game": "adventure"
+ },
+ {
+  "key": "finale",
+  "title": "오퍼레이션 피날레",
+  "en": "Operation Finale",
+  "year": 2018,
+  "min": 123,
+  "subjects": [
+   "사회·역사"
+  ],
+  "game": "cipher"
  }
 ]

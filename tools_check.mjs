@@ -1,7 +1,7 @@
 // 활동지 데이터 검사 + list.json 만들기:  node tools_check.mjs
 import fs from 'fs';
 const dir = new URL('./act/data/', import.meta.url);
-const ORDER = ['nyad','hustle','phoenix','icarus','windmill','attenborough','overmoon','jung_e','vivo','leo','tick','enola','klaus','sugar','seabeast','6888','dig','mogadishu','mitchells','infinity','prime','orion','matilda','girl20','wallace','chickenrun','social','nimona','august','hidden','ironman'];
+const ORDER = ['nyad','hustle','phoenix','icarus','windmill','attenborough','overmoon','jung_e','vivo','leo','tick','enola','klaus','sugar','seabeast','6888','dig','mogadishu','mitchells','infinity','prime','orion','matilda','girl20','wallace','chickenrun','social','nimona','august','hidden','ironman','finale'];
 const errs = [], list = [];
 for (const k of ORDER) {
   const f = new URL(k + '.json', dir);
