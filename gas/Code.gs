@@ -117,7 +117,7 @@ function auth_(d, g, c, n) {
   const name = safe_(nm_(listed || d.name), 12), movie = String(d.movie || '');
   if (name.length < 2) return { ok: false, error: 'name' };
   const op = isTest_(g, c, n) ? { state: 'open', left: TEST_LEFT } : openState_(movie, new Date(), 0);
-  if (op.state !== 'open') return Object.assign({ ok: false, error: 'closed' }, op);
+  const isOpen = op.state === 'open'; // 등록·로그인은 언제든, 기록 저장(save)만 작성 시간에
   let u = user_(g, c, n);
   if (u && nm_(u.n) !== name) return { ok: false, error: 'othername' };
   if (d.action === 'who') return { ok: true, registered: !!u };
@@ -128,7 +128,7 @@ function auth_(d, g, c, n) {
     const again = !!P.getProperty(k), salt = Utilities.getUuid();
     u = { n: name, s: salt, h: sha_(salt + '|' + pin), t: Date.now() };
     P.setProperty(k, JSON.stringify(u));
-    return { ok: true, created: true, token: token_(g, c, n, u), left: op.left, saved: again ? savedRow_([movie, safe_(d.subject, 20), g, c, n].join('|'), name) : null };
+    return { ok: true, created: true, open: isOpen, op: op, token: token_(g, c, n, u), left: op.left, saved: again ? savedRow_([movie, safe_(d.subject, 20), g, c, n].join('|'), name) : null };
   }
   const C = CacheService.getScriptCache(), fails = Number(C.get('f' + k) || 0);
   if (fails >= PIN_TRIES) return { ok: false, error: 'locked' };
@@ -137,7 +137,7 @@ function auth_(d, g, c, n) {
     return fails + 1 >= PIN_TRIES ? { ok: false, error: 'locked' } : { ok: false, error: d.create ? 'taken' : 'badpin', remain: PIN_TRIES - fails - 1 };
   }
   C.remove('f' + k);
-  return { ok: true, token: token_(g, c, n, u), left: op.left, saved: savedRow_([movie, safe_(d.subject, 20), g, c, n].join('|')) };
+  return { ok: true, open: isOpen, op: op, token: token_(g, c, n, u), left: op.left, saved: savedRow_([movie, safe_(d.subject, 20), g, c, n].join('|')) };
 }
 
 /* ================= 명렬표 · 시험 계정 ================= */
@@ -176,8 +176,8 @@ function ymd_(v) {
 function sched_() {
   const C = CacheService.getScriptCache(), hit = C.get('sched'); if (hit) return JSON.parse(hit);
   const ss = SpreadsheetApp.getActive(), cf = ss.getSheetByName('설정');
-  const hv = cf.getRange('B5:B6').getValues(), h = (v, d) => v === '' || !isFinite(Number(v)) || Number(v) < 0 || Number(v) > 24 ? d : Number(v);
-  const o = { from: h(hv[0][0], 14), to: h(hv[1][0], 24), films: rows_(sheet_(ss, DEC_SHEET, DEC_HEAD, '#1a64b7'), DEC_HEAD.length).map(r => ({ subject: r[0], key: r[2], ymd: ymd_(r[4]) })).filter(x => x.key) };
+  const hv = cf.getRange('B5:B7').getValues(), h = (v, d) => v === '' || !isFinite(Number(v)) || Number(v) < 0 || Number(v) > 24 ? d : Number(v);
+  const o = { all: hv[2][0] === true || /^(1|예|열기|true|o)$/i.test(String(hv[2][0]).trim()), from: h(hv[0][0], 14), to: h(hv[1][0], 24), films: rows_(sheet_(ss, DEC_SHEET, DEC_HEAD, '#1a64b7'), DEC_HEAD.length).map(r => ({ subject: r[0], key: r[2], ymd: ymd_(r[4]) })).filter(x => x.key) };
   C.put('sched', JSON.stringify(o), 60); return o;
 }
 /** state: undecided(결정 전) | before | open | after. 시각은 모두 한국 시간 */
@@ -187,6 +187,7 @@ function openState_(movie, now, graceMin) {
     return { subject: f.subject, m: f.ymd[1], d: f.ymd[2], a: base + s.from * 3600000, b: base + s.to * 3600000 };
   }).sort((x, y) => x.a - y.a);
   if (!list.length) return { state: 'undecided' };
+  if (s.all) return { state: 'open', subject: list[0].subject, date: list[0].m + '/' + list[0].d, from: s.from, to: s.to, wait: 0, left: TEST_LEFT }; // [설정] B7 '열기': 시험용으로 모든 확정 영화를 엶
   const t = now.getTime(), grace = (graceMin || 0) * 60000;
   const f = list.find(x => t < x.b + grace) || list[list.length - 1];
   const state = t < f.a ? 'before' : t < f.b + grace ? 'open' : 'after';

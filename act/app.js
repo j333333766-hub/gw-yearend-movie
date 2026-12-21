@@ -152,18 +152,18 @@ async function start() {
   let op;
   try { op = await ask({ action: 'open', movie: S.key }, () => { app.innerHTML = '<p class="center small mt2">접속이 많아 기다리는 중이에요. 화면을 닫지 마세요…</p>'; }); }
   catch (e) { app.innerHTML = '<div class="err mt2">서버에 연결하지 못했어요. 인터넷을 확인하고 새로 고침해 주세요.</div>'; return; }
-  if (op.state === 'open' || qs.get('test')) return form(op); // ?test=1: 시험 계정(1학년 0반 0번)으로 아무 때나 해 보기(다른 번호는 서버가 막음)
+  if (op.state !== 'undecided' || qs.get('test')) return form(op); // 등록·로그인은 언제든. 작성 시간이 아니면 로그인 뒤 안내
   closed(op);
 }
 /* 작성 시간이 아닐 때. 아직 정해지지 않은 영화는 선생님이 고를 수 있게 기록 없는 미리 보기를 열어 둠 */
-function closed(op) {
+function closed(op, note) {
   const m = S.m, und = op.state === 'undecided'; stopClock(); S.who = null; S.token = '';
   top(m.title, und ? '미리 보기' : '작성 시간이 아니에요');
   const msg = und ? '아직 상영 날짜가 정해지지 않은 영화예요.<br><span class="small">미리 보기로 해 볼 수 있지만 기록은 남지 않아요.</span>'
     : op.state === 'before' ? `이 활동지는 <b>${esc(op.date)} ${hh(op.from)}</b>에 열려요.<br><span class="small">상영 당일 ${hh(op.from)}부터 ${hh(op.to)}까지 쓸 수 있어요.</span>`
     : `작성 시간이 끝났어요.<br><span class="small">이 활동지는 ${esc(op.date)} ${hh(op.from)}부터 ${hh(op.to)}까지 쓸 수 있었어요.</span>`;
   app.innerHTML = art('hero', 'hero') + `<div class="panel peek t-read mt">${filmHead(m)}
-    <div class="guidebox mt2" id="closed" style="text-align:center;font-size:1.1rem">${und ? '🎬' : '⏰'} ${msg}</div>
+    ${note ? `<div class="guidebox mt2" style="text-align:center;font-weight:800">${esc(note)}</div>` : ''}<div class="guidebox mt2" id="closed" style="text-align:center;font-size:1.1rem">${und ? '🎬' : '⏰'} ${msg}</div>
     ${und ? '<button class="btn block mt2" id="pv">미리 보기 ▶</button>' : `<details class="mt2"><summary class="small" style="cursor:pointer">선생님 미리 보기</summary><div class="row mt"><input class="field" id="tc" type="password" placeholder="대시보드 비밀번호" autocomplete="off"><button class="btn" id="pv" style="flex:0 0 auto">열기</button></div></details>`}
     <div id="err"></div><div class="center mt"><a href="./" class="small">← 다른 영화 고르기</a></div></div>`;
   $('#pv').onclick = async () => {
@@ -194,7 +194,7 @@ function form(op) {
       <li>② <b>게임 미션</b> — 끝까지 해결하면 통과</li>
       <li>③ <b>교과 미션</b> — 문제를 풀고 ${fixedSubj && ((m.subject[fixedSubj] || {}).write || {}).parts ? `질문 ${m.subject[fixedSubj].write.parts.length}가지에 내 생각을 ${m.subject[fixedSubj].write.min || 20}자 이상씩 쓰기` : `내 생각을 ${P.writeMin}자 이상 쓰기`}</li>
       <li>④ <b>나의 감상</b> — 별점, 기억에 남는 대사, 소감</li></ol>
-      <div class="small" style="margin-top:6px">네 단계를 다 하면 <b>🏆 통과</b>! <b>오늘 ${hh(op.to)}까지</b> 쓸 수 있고, 중간에 꺼져도 비밀번호를 넣으면 이어서 할 수 있어요.</div></div>
+      <div class="small" style="margin-top:6px">네 단계를 다 하면 <b>🏆 통과</b>! ${op.state === 'open' ? `<b>오늘 ${hh(op.to)}까지</b> 쓸 수 있고` : `<b>${esc(op.date || '')} ${hh(op.from)}~${hh(op.to)}</b>에 쓸 수 있어요(지금은 등록·로그인만 돼요). 그때`}, 중간에 꺼져도 비밀번호를 넣으면 이어서 할 수 있어요.</div></div>
     <div id="w1"><span class="lbl">나는 누구인가요?</span>
     <div class="who">
       <select class="field" id="g" aria-label="학년"><option value="">학년</option>${[1, 2, 3].map(i => `<option ${last.g == i ? 'selected' : ''}>${i}</option>`).join('')}</select>
@@ -255,7 +255,9 @@ function form(op) {
     const j = await call({ action: 'login', create: !reg, movie: S.key, subject: subj, grade: w.g, cls: w.c, no: w.n, name: w.name, pin: p1 });
     if (j.error === 'closed') return closed(j);
     if (!j.ok) { if (j.error === 'unregistered' || j.error === 'taken') step1(); else $('#p1').value = ''; return er(why(j)); }
-    save(STORE + ':who', w); S.who = w; S.subj = subj; S.token = j.token;
+    save(STORE + ':who', w);
+    if (j.open === false) { closed(j.op || op, j.created ? '✅ 등록됐어요! 만든 비밀번호를 꼭 기억하세요.' : '✅ 로그인됐어요.'); return; }
+    S.who = w; S.subj = subj; S.token = j.token;
     const local = j.created ? null : load(pkey(), null); // 비밀번호를 새로 만든 학생은 기기에 남은 남의 기록을 이어받지 않음
     S.p = local || newProgress();
     if (j.saved && (!local || j.saved.xp > local.xp)) S.p = fromServer(j.saved);
