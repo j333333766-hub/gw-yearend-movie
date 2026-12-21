@@ -38,6 +38,9 @@ tr:hover td { background: #fffaf0; cursor: pointer; }
 .mv .rk { font-weight: 900; font-size: 1.3rem; width: 34px; text-align: center; }
 .mv img { width: 40px; height: 60px; object-fit: cover; border-radius: 6px; }
 .mv .st { margin-left: auto; font-weight: 900; color: var(--or-d); }
+.topg { margin-bottom: 18px; } .topg h3 { margin: 6px 0; }
+.wcard { border: 1px solid var(--line-2); border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; background: #fffdf8; }
+.wcard p { margin: 6px 0 0; white-space: pre-wrap; }
 </style>
 </head>
 <body>
@@ -63,7 +66,7 @@ tr:hover td { background: #fffaf0; cursor: pointer; }
       <span class="small" id="upd"></span>
     </div>
     <div class="kpis" id="kpis"></div>
-    <div class="tabs"><button data-t="cls" class="on">반별 통과</button><button data-t="tbl">학생 목록</button><button data-t="best">올해의 영화(별점)</button></div>
+    <div class="tabs"><button data-t="cls" class="on">반별 통과</button><button data-t="tbl">학생 목록</button><button data-t="best">올해의 영화(별점)</button><button data-t="top">🏅 학년별 우수 학생</button></div>
     <div id="view"></div>
     <p class="small mt">통과 = ① 이해 퀴즈 7개 이상 + ② 게임 미션 성공 + ③ 교과 미션(문제·생각 쓰기) + ④ 감상(별점·대사·소감). 이름을 누르면 학생이 쓴 글을 볼 수 있어요. 1분마다 저절로 새로 고칩니다.</p>
   </div>
@@ -74,7 +77,8 @@ tr:hover td { background: #fffaf0; cursor: pointer; }
 <script>
 (function(){
 const $=s=>document.querySelector(s), esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let H=[], R=[], tab='cls', timer=null;
+let H=[], R=[], tab='cls', timer=null, topN=10, TOP={};
+const clen=v=>String(v==null?'':v).replace(/\s/g,'').length;
 const I=n=>H.indexOf(n);
 const demo=new URLSearchParams(location.search).has('demo');
 async function get(code){
@@ -127,12 +131,42 @@ function draw(){
     $('#view').innerHTML=`<div style="overflow:auto;max-height:70vh"><table><tr><th>학년</th><th>반</th><th>번호</th><th>이름</th><th>영화</th><th>교과</th><th>① 퀴즈</th><th>② 게임</th><th>③ 교과</th><th>④ 감상</th><th>통과</th><th>갱신</th></tr>
       ${L.map(r=>`<tr data-i="${R.indexOf(r)}"><td>${r[I('학년')]}</td><td>${r[I('반')]}</td><td>${r[I('번호')]}</td><td class="l"><b>${esc(r[I('이름')])}</b></td><td class="l">${esc(r[I('영화')])}</td><td>${esc(r[I('교과')])}</td>
       <td>${r[I('퀴즈 최고(10)')]===''?'·':r[I('퀴즈 최고(10)')]+'/10'}</td><td>${mk(r[I('게임')])}</td><td>${mk(r[I('교과 미션')])}</td><td>${mk(r[I('별점')])}</td><td>${r[I('통과')]?'<b class="ok">통과</b>':''}</td><td class="small">${esc(r[I('갱신 시각')])}</td></tr>`).join('')}</table></div>`;
+  } else if(tab==='top'){
+    // 학년별 우수 학생 1차 집계: 시험 계정(0반) 제외, 서버에 남은 기록으로 정렬 → 통과 편수 > 퀴즈 합 > 게임 실수(완료 1편당) 적은 순 > 글 분량
+    TOP={}; rs.filter(r=>+r[I('반')]>0).forEach(r=>{const k=r[I('학년')]+'-'+r[I('반')]+'-'+r[I('번호')];
+      const s=TOP[k]=TOP[k]||{k,g:+r[I('학년')],c:+r[I('반')],n:+r[I('번호')],nm:r[I('이름')],pass:0,mv:0,quiz:0,gm:0,mis:0,len:0,rows:[]};
+      s.mv++; s.rows.push(R.indexOf(r)); if(r[I('통과')]==='통과') s.pass++;
+      s.quiz+=+r[I('퀴즈 최고(10)')]||0; if(r[I('게임')]){ s.gm++; s.mis+=+r[I('게임 실수')]||0; }
+      s.len+=clen(r[I('교과 생각 쓰기')])+clen(r[I('소감')])+clen(r[I('기억에 남는 대사')]); });
+    const key=s=>[s.pass,s.quiz,-(s.gm?s.mis/s.gm:99),s.len];
+    const cmp=(a,b)=>{const x=key(a),y=key(b);for(let i=0;i<4;i++){if(x[i]!==y[i])return y[i]-x[i];}return 0;};
+    const gs=$('#fg').value?[+$('#fg').value]:[1,2,3];
+    const all=[]; let html=`<p class="small">학년마다 위에서부터 <b>통과한 영화 수 → 퀴즈 점수 합 → 게임 실수(완료 1편당) 적은 순 → 쓴 글 분량</b> 차례로 줄을 세웁니다. 시험 계정(0반)은 빠집니다. 이름을 누르면 그 학생이 쓴 글을 영화별로 모아 볼 수 있어요. 마지막은 후보들의 글을 읽고 정해 주세요.</p>
+      <div class="filters">후보 <select class="field" id="tn">${[5,10,15,20,30].map(v=>`<option ${v===topN?'selected':''}>${v}</option>`).join('')}</select>명씩 <button class="btn ghost" id="tcsv">⬇ 후보 명단 엑셀(CSV)로 받기</button></div>`;
+    gs.forEach(g=>{const L=Object.values(TOP).filter(s=>s.g===g).sort(cmp); let rk=0;
+      L.forEach((s,i)=>{s.rk=(i&&cmp(L[i-1],s)===0)?L[i-1].rk:i+1;});
+      const T=L.filter(s=>s.rk<=topN); all.push(...T);
+      html+=`<div class="topg"><h3>${g}학년 <span class="small">(참여 ${L.length}명)</span></h3>${T.length?`<div style="overflow:auto"><table><tr><th>순위</th><th>반</th><th>번호</th><th>이름</th><th>통과(편)</th><th>참여(편)</th><th>퀴즈 합</th><th>퀴즈 평균</th><th>게임 실수(1편당)</th><th>글 분량(자)</th></tr>
+        ${T.map(s=>`<tr data-k="${s.k}"><td><b>${['🥇','🥈','🥉'][s.rk-1]||s.rk}</b></td><td>${s.c}</td><td>${s.n}</td><td class="l"><b>${esc(s.nm)}</b></td><td><b class="ok">${s.pass}</b></td><td>${s.mv}</td><td>${s.quiz}</td><td>${s.mv?(s.quiz/s.mv).toFixed(1):'-'}</td><td>${s.gm?(s.mis/s.gm).toFixed(1):'-'}</td><td>${s.len}</td></tr>`).join('')}</table></div>`:'<p class="small">아직 기록이 없어요.</p>'}</div>`;});
+    $('#view').innerHTML=html;
+    $('#tn').onchange=e=>{topN=+e.target.value;draw();};
+    $('#tcsv').onclick=()=>{const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
+      const lines=[['학년','순위','반','번호','이름','통과(편)','참여(편)','퀴즈 합','게임 실수 합','게임 완료(편)','글 분량(자)'].join(',')].concat(all.map(s=>[s.g,s.rk,s.c,s.n,q(s.nm),s.pass,s.mv,s.quiz,s.mis,s.gm,s.len].join(',')));
+      const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/csv'}));a.download='영화감상_우수학생_후보.csv';a.click();};
+    document.querySelectorAll('[data-k]').forEach(e=>e.onclick=()=>student(TOP[e.dataset.k]));
   } else {
     const by={}; rs.filter(r=>+r[I('별점')]>0).forEach(r=>{const k=r[I('영화키')];(by[k]=by[k]||{t:r[I('영화')],s:0,n:0});by[k].s+=+r[I('별점')];by[k].n++;});
     const L=Object.entries(by).map(([k,v])=>({k,t:v.t,avg:v.s/v.n,n:v.n})).sort((a,b)=>b.avg-a.avg||b.n-a.n);
     $('#view').innerHTML=L.length?L.map((m,i)=>`<div class="mv"><span class="rk">${['🥇','🥈','🥉'][i]||i+1}</span><img src="../posters/${esc(m.k)}.jpg" alt=""><b>${esc(m.t)}</b><span class="small">${m.n}명 평가</span><span class="st">⭐ ${m.avg.toFixed(2)}</span></div>`).join('')+'<p class="small">위 칸에서 학년·반을 고르면 「우리 반 올해의 영화」를 볼 수 있어요.</p>':'<p class="center small mt2">아직 별점이 없어요.</p>';
   }
   document.querySelectorAll('[data-i]').forEach(e=>e.onclick=()=>detail(R[+e.dataset.i]));
+}
+function student(s){
+  $('#mdt').textContent=`${s.g}-${s.c} ${s.n}번 ${s.nm} · 통과 ${s.pass}편 / 참여 ${s.mv}편`;
+  const L=s.rows.map(i=>R[i]);
+  $('#mdb').innerHTML=L.map(r=>`<div class="wcard"><b>${r[I('통과')]==='통과'?'🏆 ':''}${esc(r[I('영화')])}</b> <span class="small">(${esc(r[I('교과')])}) · 퀴즈 ${esc(r[I('퀴즈 최고(10)')])||0}/10 · 게임 ${r[I('게임')]?'성공(실수 '+esc(r[I('게임 실수')])+')':'아직'} · ⭐${+r[I('별점')]||0}</span>
+    <p><b>교과 생각 쓰기</b><br>${esc(r[I('교과 생각 쓰기')])||'<span class="small">—</span>'}</p><p><b>대사</b> ${esc(r[I('기억에 남는 대사')])||'—'}</p><p><b>소감</b><br>${esc(r[I('소감')])||'<span class="small">—</span>'}</p></div>`).join('');
+  $('#md').classList.remove('hide');
 }
 function detail(r){
   $('#mdt').textContent=`${r[I('학년')]}-${r[I('반')]} ${r[I('번호')]}번 ${r[I('이름')]} · ${r[I('영화')]}`;
