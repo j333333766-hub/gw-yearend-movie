@@ -72,7 +72,7 @@ function doGet(e) {
   const p = (e && e.parameter) || {};
   if (p.action === 'choose' || p.action === 'chosen') return out_(chooseGet_(p));
   if (p.action === 'open') return out_(Object.assign({ ok: true }, openState_(String(p.m || ''), new Date(), 0)));
-  if (p.action === 'name') { const g = num_(p.g, 1, 3), c = num_(p.c, 0, 20), n = num_(p.n, 0, 50); if (!g || c === '' || n === '') return out_({ ok: false, error: 'who' }); const r = roster_(); return out_({ ok: true, roster: r.size > 0, name: isTest_(g, c, n) ? TEST_NAME : (r.map[g + '-' + c + '-' + n] || '') }); }
+  if (p.action === 'name') { const g = num_(p.grade, 1, 3), c = num_(p.cls, 0, 20), n = num_(p.no, 0, 50); if (!g || c === '' || n === '') return out_({ ok: false, error: 'who' }); const r = roster_(); return out_({ ok: true, roster: r.size > 0, name: r.map[g + '-' + c + '-' + n] || '' }); }
   if (p.action === 'ping') return out_({ ok: true, t: new Date().toISOString() });
   if (p.action === 'list') {
     const code = String(SpreadsheetApp.getActive().getSheetByName('설정').getRange('B1').getValue());
@@ -113,8 +113,7 @@ function auth_(d, g, c, n) {
     const had = !!user_(g, c, n); if (had) P.setProperty(k, '{"reset":1}'); CacheService.getScriptCache().remove('f' + k);
     return { ok: true, had: had };
   }
-  const r = roster_(), listed = isTest_(g, c, n) ? TEST_NAME : r.map[g + '-' + c + '-' + n];
-  if (r.size > 0 && !listed) return { ok: false, error: 'noroster' };
+  const listed = roster_().map[g + '-' + c + '-' + n]; // 명렬표에 있으면 그 이름, 없으면 학생이 쓴 이름
   const name = safe_(nm_(listed || d.name), 12), movie = String(d.movie || '');
   if (name.length < 2) return { ok: false, error: 'name' };
   const op = isTest_(g, c, n) ? { state: 'open', left: TEST_LEFT } : openState_(movie, new Date(), 0);
@@ -142,8 +141,8 @@ function auth_(d, g, c, n) {
 }
 
 /* ================= 명렬표 · 시험 계정 ================= */
-const ROSTER_SHEET = '명렬표', TEST_NAME = '홍길동', TEST_LEFT = 3 * 3600000;
-/** 1학년 0반 0번 = 시험 계정(홍길동). 작성 시간과 상관없이 늘 열림 */
+const ROSTER_SHEET = '명렬표', TEST_LEFT = 3 * 3600000;
+/** 1학년 0반 0번 = 시험 계정(이름은 직접 등록). 작성 시간과 상관없이 늘 열림 */
 function isTest_(g, c, n) { return g === 1 && c === 0 && n === 0; }
 /** [명렬표] 시트(학년·반·번호·이름) → {map:{'1-3-12':'이름'}, size}. 10분 기억, 시트를 고치면 편집기에서 clearRosterCache 실행 */
 function roster_() {

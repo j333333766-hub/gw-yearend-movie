@@ -214,12 +214,12 @@ function form(op) {
     const g = $('#g').value, c = $('#c').value, n = $('#n').value, box = $('#nmbox'); rosterName = '';
     if (!g || c === '' || n === '') { box.textContent = ''; return; }
     box.innerHTML = '<span class="small">이름을 찾는 중…</span>';
-    let j; try { j = await (await fetch(window.GAS_URL + '?action=name&g=' + g + '&c=' + c + '&n=' + n, { cache: 'no-store' })).json(); } catch (e) { j = { ok: false }; }
+    let j; try { j = await (await fetch(window.GAS_URL + '?action=name&grade=' + g + '&cls=' + c + '&no=' + n, { cache: 'no-store' })).json(); } catch (e) { j = { ok: false }; }
     if (g !== $('#g').value || c !== $('#c').value || n !== $('#n').value) return;
     if (!j.ok) { box.innerHTML = '<span class="small">이름을 불러오지 못했어요. 이름을 직접 써 주세요.</span>'; rosterOn = false; $('#name').style.display = ''; return; }
     rosterOn = j.roster || !!j.name;
     if (j.name) { rosterName = j.name; box.innerHTML = `👤 ${esc(j.name)} <span class="small" style="font-weight:400">맞으면 다음을 눌러요</span>`; $('#name').style.display = 'none'; }
-    else if (rosterOn) { box.innerHTML = '<span class="err" style="display:inline-block">명렬표에 없는 번호예요. 학년·반·번호를 다시 확인해 주세요.</span>'; $('#name').style.display = 'none'; }
+    else if (rosterOn) { box.innerHTML = '<span class="small">명렬표에 없는 번호예요. 번호가 맞다면 이름을 직접 써 주세요.</span>'; $('#name').style.display = ''; $('#name').value = ''; }
     else { box.textContent = ''; $('#name').style.display = ''; }
   };
   ['#g', '#c', '#n'].forEach(id => $(id).onchange = lookup); lookup();
@@ -242,7 +242,7 @@ function form(op) {
   go.onclick = async () => {
     if (!w) {
       const v = { g: +$('#g').value, c: $('#c').value === '' ? NaN : +$('#c').value, n: $('#n').value === '' ? NaN : +$('#n').value, name: rosterName || $('#name').value.replace(/\s/g, '') };
-      const bad = !v.g || isNaN(v.c) || isNaN(v.n) ? '학년·반·번호를 골라 주세요.' : rosterOn && !rosterName ? '명렬표에 없는 번호예요. 학년·반·번호를 다시 확인해 주세요.' : v.name.length < 2 ? '이름을 써 주세요.' : !subj ? '교과를 골라 주세요.' : '';
+      const bad = !v.g || isNaN(v.c) || isNaN(v.n) ? '학년·반·번호를 골라 주세요.' : v.name.length < 2 ? '이름을 써 주세요.' : !subj ? '교과를 골라 주세요.' : '';
       if (bad) return er(bad);
       const j = await call({ action: 'who', movie: S.key, grade: v.g, cls: v.c, no: v.n, name: v.name });
       if (j.error === 'closed') return closed(j);
