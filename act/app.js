@@ -102,29 +102,25 @@ async function flush() {
 window.addEventListener('online', flush);
 
 /* ---------- 화면 1: 영화 고르기 ---------- */
-function home(filter) {
-  top('영화 감상 미션', '구월중 학년말 교과연계 프로그램 · 우리 반이 본 영화를 골라요');
-  const subjects = SUBJ_ORDER.filter(s => S.list.some(m => m.subjects.includes(s)));
-  const f = filter || '';
-  const items = S.list.filter(m => !f || m.subjects.includes(f));
-  app.innerHTML = guide('read', '오늘 <b>우리 반이 본 영화</b>를 골라 주세요! 영화를 <b>다 본 뒤에</b> 시작해요.') +
-    `<div class="subj-tabs"><button class="${f ? '' : 'on'}" data-f="">전체</button>${subjects.map(s => `<button class="${f === s ? 'on' : ''}" data-f="${esc(s)}">${esc(s)}</button>`).join('')}</div>
-    <div class="mgrid">${items.map(m => `<a class="mcard" href="?m=${encodeURIComponent(m.key)}"><img src="../posters/${esc(m.key)}.jpg" alt="" loading="lazy"><div class="mt-t">${esc(m.title)}</div><div class="mt-s">${esc(m.subjects.join(' · '))} · ${m.min}분</div></a>`).join('')}</div>`;
-  app.querySelectorAll('.subj-tabs button').forEach(b => b.onclick = () => home(b.dataset.f));
-  showChosen();
-}
-/* 선생님들이 정한 영화(결정된 영화)를 맨 위에 보여 줌 */
+/* 선생님들이 정한 영화(결정된 영화)만 상영 날짜 순으로 보여 줌. 서버에 못 닿으면 전체 목록 */
 let chosenCache = null;
-async function showChosen() {
-  if (!window.GAS_URL) return;
+const KST = () => { const d = new Date(Date.now() + 9 * 3600000); return [d.getUTCMonth() + 1, d.getUTCDate()]; };
+const md = s => { const x = String(s || '').match(/(\d{1,2})\s*[./월]\s*(\d{1,2})/); return x ? [+x[1], +x[2]] : null; };
+const ord = a => a ? (a[0] >= 3 ? a[0] : a[0] + 12) * 100 + a[1] : 9999;
+async function home() {
+  top('영화 감상 미션', '구월중 학년말 교과연계 프로그램 · 우리 반이 본 영화를 골라요');
+  app.innerHTML = '<p class="center small mt2">영화 목록을 불러오는 중…</p>';
+  let list = [];
   try {
     if (!chosenCache) { const j = await (await fetch(window.GAS_URL + '?action=chosen')).json(); chosenCache = (j.ok ? j.decided || [] : []).map(d => d.key ? d : { ...d, key: (S.list.find(m => m.title === d.title) || {}).key || '' }); } // 서버 후보 목록에 없는 영화는 키가 비어 오므로 제목으로 찾는다
-    const list = chosenCache.filter(d => d.key && S.list.some(m => m.key === d.key));
-    if (!list.length || !$('.mgrid')) return;
-    const box = document.createElement('div'); box.className = 'panel t-walk'; box.style.marginBottom = '12px';
-    box.innerHTML = `<b>🏫 우리 학교가 고른 영화</b><div class="pickrow">${list.map(d => `<a class="chipc" href="?m=${encodeURIComponent(d.key)}&s=${encodeURIComponent(d.subject)}">${esc(d.subject)} · ${esc(d.title)}<br><span class="small">${esc(d.grades)}${d.date ? ' · ' + esc(d.date) : ''}</span></a>`).join('')}</div>`;
-    const tabs = $('.subj-tabs'); if (tabs && !$('.pickrow')) tabs.before(box);
+    list = chosenCache.filter(d => d.key && S.list.some(m => m.key === d.key)).sort((a, b) => ord(md(a.date)) - ord(md(b.date)));
   } catch (e) {}
+  const today = KST(), isToday = d => { const x = md(d.date); return x && x[0] === today[0] && x[1] === today[1]; };
+  const card = (m, d) => `<a class="mcard${d && isToday(d) ? ' today' : ''}" href="?m=${encodeURIComponent(m.key)}${d ? '&s=' + encodeURIComponent(d.subject) : ''}">${d && isToday(d) ? '<div class="todaytag">오늘 상영</div>' : ''}<img src="../posters/${esc(m.key)}.jpg" alt="" loading="lazy"><div class="mt-t">${esc(m.title)}</div><div class="mt-s">${d ? `<b>${esc(d.date || '')}</b> · ${esc(d.subject)}` : `${esc(m.subjects.join(' · '))} · ${m.min}분`}</div></a>`;
+  const rows = list.length ? list.map(d => card(S.list.find(m => m.key === d.key), d)) : S.list.map(m => card(m, null));
+  app.innerHTML = guide('read', '오늘 <b>우리 반이 본 영화</b>를 골라 주세요! 영화를 <b>다 본 뒤에</b> 시작해요.') +
+    `<style>.mcard.today{outline:4px solid #f4731c;position:relative}.todaytag{position:absolute;top:6px;left:6px;background:#f4731c;color:#fff;font-weight:800;font-size:.8rem;padding:2px 8px;border-radius:999px;z-index:1}</style>
+    <div class="mgrid">${rows.join('')}</div>`;
 }
 
 /* ---------- 화면 2: 시작(학생 정보) ---------- */
@@ -202,20 +198,35 @@ function form(op) {
     <div id="w1"><span class="lbl">나는 누구인가요?</span>
     <div class="who">
       <select class="field" id="g" aria-label="학년"><option value="">학년</option>${[1, 2, 3].map(i => `<option ${last.g == i ? 'selected' : ''}>${i}</option>`).join('')}</select>
-      <select class="field" id="c" aria-label="반"><option value="">반</option>${Array.from({ length: cls }, (_, i) => `<option ${last.c == i + 1 ? 'selected' : ''}>${i + 1}</option>`).join('')}</select>
-      <select class="field" id="n" aria-label="번호"><option value="">번호</option>${Array.from({ length: 40 }, (_, i) => `<option ${last.n == i + 1 ? 'selected' : ''}>${i + 1}</option>`).join('')}</select>
+      <select class="field" id="c" aria-label="반"><option value="">반</option><option ${last.c === 0 ? 'selected' : ''} value="0">0</option>${Array.from({ length: cls }, (_, i) => `<option ${last.c == i + 1 ? 'selected' : ''}>${i + 1}</option>`).join('')}</select>
+      <select class="field" id="n" aria-label="번호"><option value="">번호</option><option ${last.n === 0 ? 'selected' : ''} value="0">0</option>${Array.from({ length: 40 }, (_, i) => `<option ${last.n == i + 1 ? 'selected' : ''}>${i + 1}</option>`).join('')}</select>
     </div>
-    <input class="field mt" id="name" placeholder="이름" maxlength="10" autocomplete="off" value="${esc(last.name || '')}">
+    <div id="nmbox" class="mt" style="font-size:1.15rem;font-weight:800;min-height:1.6em"></div>
+    <input class="field mt" id="name" placeholder="이름" maxlength="10" autocomplete="off" value="${esc(last.name || '')}" style="display:none">
     ${fixedSubj ? '' : `<span class="lbl">어느 교과 시간에 봤나요?</span><div class="row" id="subjs">${m.subjects.map(s => `<button class="btn ghost" data-s="${esc(s)}">${esc(s)}</button>`).join('')}</div>`}</div>
     <div id="w2"></div>
     <div id="err"></div>
     <button class="btn block orange mt2" id="go" style="font-size:1.15rem;padding:16px">다음 ▶</button>
     <div class="center mt"><a href="./" class="small">← 다른 영화 고르기</a></div></div>`;
-  let subj = fixedSubj, w = null, reg = false;
+  let subj = fixedSubj, w = null, reg = false, rosterName = '', rosterOn = null;
+  /* 학년·반·번호를 고르면 명렬표에서 이름을 찾아 보여 줌(명렬표가 비어 있으면 이름 칸) */
+  const lookup = async () => {
+    const g = $('#g').value, c = $('#c').value, n = $('#n').value, box = $('#nmbox'); rosterName = '';
+    if (!g || c === '' || n === '') { box.textContent = ''; return; }
+    box.innerHTML = '<span class="small">이름을 찾는 중…</span>';
+    let j; try { j = await (await fetch(window.GAS_URL + '?action=name&g=' + g + '&c=' + c + '&n=' + n, { cache: 'no-store' })).json(); } catch (e) { j = { ok: false }; }
+    if (g !== $('#g').value || c !== $('#c').value || n !== $('#n').value) return;
+    if (!j.ok) { box.innerHTML = '<span class="small">이름을 불러오지 못했어요. 이름을 직접 써 주세요.</span>'; rosterOn = false; $('#name').style.display = ''; return; }
+    rosterOn = j.roster || !!j.name;
+    if (j.name) { rosterName = j.name; box.innerHTML = `👤 ${esc(j.name)} <span class="small" style="font-weight:400">맞으면 다음을 눌러요</span>`; $('#name').style.display = 'none'; }
+    else if (rosterOn) { box.innerHTML = '<span class="err" style="display:inline-block">명렬표에 없는 번호예요. 학년·반·번호를 다시 확인해 주세요.</span>'; $('#name').style.display = 'none'; }
+    else { box.textContent = ''; $('#name').style.display = ''; }
+  };
+  ['#g', '#c', '#n'].forEach(id => $(id).onchange = lookup); lookup();
   const go = $('#go'), er = t => { $('#err').innerHTML = t ? `<div class="err">${t}</div>` : ''; };
   const busy = on => { go.disabled = on; if (on) { go.dataset.t = go.textContent; go.textContent = '확인하는 중…'; } else if (go.dataset.t) go.textContent = go.dataset.t; };
   const call = async b => { busy(true); er(''); try { return await ask(b, () => { go.textContent = '접속이 많아 기다리는 중…'; }); } catch (e) { return { ok: false, error: 'net' }; } finally { busy(false); } };
-  const why = j => ({ othername: '이 번호는 다른 이름으로 이미 쓰고 있어요. 학년·반·번호와 이름을 다시 확인하고, 맞다면 선생님께 말씀드리세요.', badpin: `비밀번호가 달라요. ${j.remain}번 더 해 볼 수 있어요. 잊었다면 선생님께 말씀드리세요.`, taken: '이 번호는 방금 비밀번호가 만들어졌어요. 처음부터 다시 해 주세요.', locked: '비밀번호를 5번 틀렸어요. 3분 뒤에 다시 해 주세요.', unregistered: '비밀번호가 초기화됐어요. 처음부터 다시 해 주세요.', pin: '비밀번호는 숫자 4자리예요.', name: '이름을 써 주세요.', net: '서버에 연결하지 못했어요. 잠시 뒤 다시 눌러 주세요.' })[j.error] || '잠시 뒤 다시 해 주세요.';
+  const why = j => ({ othername: '이 번호는 다른 이름으로 이미 쓰고 있어요. 학년·반·번호와 이름을 다시 확인하고, 맞다면 선생님께 말씀드리세요.', badpin: `비밀번호가 달라요. ${j.remain}번 더 해 볼 수 있어요. 잊었다면 선생님께 말씀드리세요.`, taken: '이 번호는 방금 비밀번호가 만들어졌어요. 처음부터 다시 해 주세요.', locked: '비밀번호를 5번 틀렸어요. 3분 뒤에 다시 해 주세요.', unregistered: '비밀번호가 초기화됐어요. 처음부터 다시 해 주세요.', pin: '비밀번호는 숫자 4자리예요.', noroster: '명렬표에 없는 번호예요. 학년·반·번호를 다시 확인해 주세요.', who: '학년·반·번호를 다시 골라 주세요.', name: '이름을 써 주세요.', net: '서버에 연결하지 못했어요. 잠시 뒤 다시 눌러 주세요.' })[j.error] || '잠시 뒤 다시 해 주세요.';
   app.querySelectorAll('#subjs button').forEach(b => b.onclick = () => { subj = b.dataset.s; app.querySelectorAll('#subjs button').forEach(x => x.className = 'btn ' + (x === b ? 'green' : 'ghost')); });
   const step1 = () => { w = null; $('#w1').style.display = ''; $('#w2').innerHTML = ''; go.textContent = '다음 ▶'; er(''); };
   const step2 = () => {
@@ -230,8 +241,8 @@ function form(op) {
   };
   go.onclick = async () => {
     if (!w) {
-      const v = { g: +$('#g').value, c: +$('#c').value, n: +$('#n').value, name: $('#name').value.replace(/\s/g, '') };
-      const bad = !v.g || !v.c || !v.n ? '학년·반·번호를 골라 주세요.' : v.name.length < 2 ? '이름을 써 주세요.' : !subj ? '교과를 골라 주세요.' : '';
+      const v = { g: +$('#g').value, c: $('#c').value === '' ? NaN : +$('#c').value, n: $('#n').value === '' ? NaN : +$('#n').value, name: rosterName || $('#name').value.replace(/\s/g, '') };
+      const bad = !v.g || isNaN(v.c) || isNaN(v.n) ? '학년·반·번호를 골라 주세요.' : rosterOn && !rosterName ? '명렬표에 없는 번호예요. 학년·반·번호를 다시 확인해 주세요.' : v.name.length < 2 ? '이름을 써 주세요.' : !subj ? '교과를 골라 주세요.' : '';
       if (bad) return er(bad);
       const j = await call({ action: 'who', movie: S.key, grade: v.g, cls: v.c, no: v.n, name: v.name });
       if (j.error === 'closed') return closed(j);

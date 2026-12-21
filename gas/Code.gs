@@ -38,13 +38,14 @@ function doPost(e) {
     const d = JSON.parse(e.postData.contents);
     if (d.action === 'pick' || d.action === 'decide' || d.action === 'undecide') return out_(choosePost_(d));
     if (d.action !== 'save' && AUTH_ACTIONS.indexOf(d.action) < 0) return out_({ ok: false, error: 'action' });
-    const g = num_(d.grade, 1, 3), c = num_(d.cls, 1, 20), n = num_(d.no, 1, 50);
+    const g = num_(d.grade, 1, 3), c = num_(d.cls, 0, 20), n = num_(d.no, 0, 50);
+    if ((c === 0 || n === 0) && !isTest_(g, c, n)) return out_({ ok: false, error: 'who' });
     if (AUTH_ACTIONS.indexOf(d.action) >= 0) return out_(auth_(d, g, c, n));
     const movie = safe_(d.movie, 40), subj = safe_(d.subject, 20);
-    if (!g || !c || !n || !movie) return out_({ ok: false, error: 'who' });
+    if (!g || c === '' || n === '' || !movie) return out_({ ok: false, error: 'who' });
     const user = user_(g, c, n);
     if (!user || String(d.token || '') !== token_(g, c, n, user)) return out_({ ok: false, error: 'auth' });
-    const op = openState_(movie, new Date(), SAVE_GRACE_MIN);
+    const op = isTest_(g, c, n) ? { state: 'open' } : openState_(movie, new Date(), SAVE_GRACE_MIN);
     if (op.state !== 'open') return out_({ ok: false, error: 'closed' });
     const key = [movie, subj, g, c, n].join('|');
     const lock = LockService.getScriptLock(); lock.waitLock(20000);
@@ -71,6 +72,7 @@ function doGet(e) {
   const p = (e && e.parameter) || {};
   if (p.action === 'choose' || p.action === 'chosen') return out_(chooseGet_(p));
   if (p.action === 'open') return out_(Object.assign({ ok: true }, openState_(String(p.m || ''), new Date(), 0)));
+  if (p.action === 'name') { const g = num_(p.g, 1, 3), c = num_(p.c, 0, 20), n = num_(p.n, 0, 50); if (!g || c === '' || n === '') return out_({ ok: false, error: 'who' }); const r = roster_(); return out_({ ok: true, roster: r.size > 0, name: isTest_(g, c, n) ? TEST_NAME : (r.map[g + '-' + c + '-' + n] || '') }); }
   if (p.action === 'ping') return out_({ ok: true, t: new Date().toISOString() });
   if (p.action === 'list') {
     const code = String(SpreadsheetApp.getActive().getSheetByName('설정').getRange('B1').getValue());
@@ -104,16 +106,18 @@ function teacherCode_() { return String(SpreadsheetApp.getActive().getSheetByNam
 
 function auth_(d, g, c, n) {
   if (d.action === 'preview') return String(d.code || '') === teacherCode_() ? { ok: true } : { ok: false, error: 'code' };
-  if (!g || !c || !n) return { ok: false, error: 'who' };
+  if (!g || c === '' || n === '' || ((c === 0 || n === 0) && !isTest_(g, c, n))) return { ok: false, error: 'who' };
   const P = PropertiesService.getScriptProperties(), k = ukey_(g, c, n);
   if (d.action === 'resetpin') {
     if (String(d.code || '') !== teacherCode_()) return { ok: false, error: 'code' };
     const had = !!user_(g, c, n); if (had) P.setProperty(k, '{"reset":1}'); CacheService.getScriptCache().remove('f' + k);
     return { ok: true, had: had };
   }
-  const name = safe_(nm_(d.name), 12), movie = String(d.movie || '');
+  const r = roster_(), listed = isTest_(g, c, n) ? TEST_NAME : r.map[g + '-' + c + '-' + n];
+  if (r.size > 0 && !listed) return { ok: false, error: 'noroster' };
+  const name = safe_(nm_(listed || d.name), 12), movie = String(d.movie || '');
   if (name.length < 2) return { ok: false, error: 'name' };
-  const op = openState_(movie, new Date(), 0);
+  const op = isTest_(g, c, n) ? { state: 'open', left: TEST_LEFT } : openState_(movie, new Date(), 0);
   if (op.state !== 'open') return Object.assign({ ok: false, error: 'closed' }, op);
   let u = user_(g, c, n);
   if (u && nm_(u.n) !== name) return { ok: false, error: 'othername' };
@@ -136,6 +140,22 @@ function auth_(d, g, c, n) {
   C.remove('f' + k);
   return { ok: true, token: token_(g, c, n, u), left: op.left, saved: savedRow_([movie, safe_(d.subject, 20), g, c, n].join('|')) };
 }
+
+/* ================= 명렬표 · 시험 계정 ================= */
+const ROSTER_SHEET = '명렬표', TEST_NAME = '홍길동', TEST_LEFT = 3 * 3600000;
+/** 1학년 0반 0번 = 시험 계정(홍길동). 작성 시간과 상관없이 늘 열림 */
+function isTest_(g, c, n) { return g === 1 && c === 0 && n === 0; }
+/** [명렬표] 시트(학년·반·번호·이름) → {map:{'1-3-12':'이름'}, size}. 10분 기억, 시트를 고치면 편집기에서 clearRosterCache 실행 */
+function roster_() {
+  const C = CacheService.getScriptCache(), hit = C.get('roster'); if (hit) return JSON.parse(hit);
+  const sh = SpreadsheetApp.getActive().getSheetByName(ROSTER_SHEET), map = {}; let size = 0;
+  if (sh && sh.getLastRow() > 1) sh.getRange(2, 1, sh.getLastRow() - 1, 4).getValues().forEach(r => {
+    const g = num_(r[0], 1, 3), c = num_(r[1], 1, 20), n = num_(r[2], 1, 50), nm = nm_(r[3]);
+    if (g && c && n && nm) { map[g + '-' + c + '-' + n] = nm; size++; }
+  });
+  const o = { map: map, size: size }; C.put('roster', JSON.stringify(o), 600); return o;
+}
+function clearRosterCache() { CacheService.getScriptCache().remove('roster'); }
 
 /** 다른 기기에서 이어 하도록 [기록]에 남은 진행 상황을 돌려줌 */
 function savedRow_(key, name) {
