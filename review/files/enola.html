@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<!--
+  [AI에게] 이 파일은 학생 웹 활동지의 내용 데이터입니다. 고칠 곳은 아래 id="activity-data" 인 script 태그 안의 JSON뿐입니다.
+  화면은 그 JSON으로 저절로 그려지므로 HTML 본문이나 자바스크립트는 고치지 마세요. JSON 문법(따옴표·쉼표)을 꼭 지키고, 고친 점은 "review_memo"에 적으세요.
+-->
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>[영어] 에놀라 홈즈 활동지 검토</title><style>body{font-family:'Pretendard','맑은 고딕','Malgun Gothic',sans-serif;max-width:860px;margin:0 auto;padding:16px;color:#222;line-height:1.6;background:#fafafa}
+h1{font-size:1.5rem;margin:.2em 0}h2{font-size:1.15rem;margin:0 0 .6em;color:#1a64b7}h3{font-size:1rem;margin:1em 0 .4em}
+section,.box{background:#fff;border:1px solid #e3e3e3;border-radius:12px;padding:14px 16px;margin:14px 0}
+.item{border-top:1px dashed #ddd;padding:8px 0}.qn{font-weight:700}.tag{display:inline-block;font-size:.75rem;background:#eef4fb;color:#1a64b7;border-radius:6px;padding:0 6px;margin-right:4px;vertical-align:1px}
+.opts{margin:4px 0;padding-left:22px}.opts li.ok{color:#00843f;font-weight:700}.ans{color:#00843f;font-weight:700}.ex{color:#666;font-size:.92rem}.small{color:#777;font-size:.85rem;font-weight:400}
+table{border-collapse:collapse;width:100%;margin:6px 0}td,th{border:1px solid #ddd;padding:5px 8px;text-align:left;font-size:.95rem}th{background:#f3f6fa}
+.steps{display:flex;gap:3px;margin:4px 0}.steps i{width:18px;height:18px;border:1px solid #ccc;border-radius:3px}.steps i.x{background:#f4731c}.steps i.b{border:2px solid #555}
+.guide{margin:4px 0;padding-left:20px;color:#555;font-size:.92rem}.how{background:#fff8ec;border-color:#f8c37a}.how ol{padding-left:20px;margin:6px 0}
+.ok-msg{background:#e9f8ef;border:1px solid #8fd3a8;color:#0b6b33;border-radius:10px;padding:10px 14px;font-weight:700}.bad{background:#fdecec;border:1px solid #f0a3a3;color:#a11;border-radius:10px;padding:10px 14px}
+textarea{width:100%;box-sizing:border-box;height:200px;font-size:.9rem}button,.btn{display:inline-block;background:#1a64b7;color:#fff;border:0;border-radius:8px;padding:8px 14px;font-weight:700;cursor:pointer;text-decoration:none;font-size:.95rem}
+.btn.g{background:#00a363}.btn.o{background:#f4731c}.btn.w{background:#fff;color:#1a64b7;border:1px solid #1a64b7}
+@media print{.how,.noprint{display:none}}</style></head><body>
+<div class="small">구월중 2026 학년말 교과연계 프로그램 · 영화 활동지 검토용</div>
+<h1>[영어] 「에놀라 홈즈」 활동지</h1>
+<div class="small">Enola Holmes · 2020 · 123분 · 상영 12. 23.(수) 4~6교시</div>
+<div id="check"></div>
+<div class="box how noprint"><b>✏️ 고치는 방법</b>
+<ol>
+<li><b>AI로 고치기(추천)</b>: 이 파일을 ChatGPT·Gemini·Claude 등에 올리고, 아래 [AI에게 보낼 글]을 복사해 [요청] 칸만 바꿔 보내요.</li>
+<li>AI가 준 HTML 파일을 내려받아 <b>더블클릭해 열어 보세요.</b> 맨 위에 <b>✅ 형식 검사 통과</b>가 보이면 잘 고쳐진 거예요. ⚠가 보이면 그 문장을 AI에게 그대로 보여 주고 다시 고쳐 달라고 해요.</li>
+<li>고친 파일을 <b>아이스톡 쪽지로 조창현에게 회신</b>해 주세요(파일 이름은 바꾸지 않아도 돼요). 받은 뒤 학생 사이트에 반영합니다.</li>
+<li>AI 없이 고칠 점만 알려 주셔도 돼요: 쪽지에 "퀴즈 3번 ○○로 바꿔 주세요"처럼 적어 주세요.</li>
+</ol>
+<b>[AI에게 보낼 글]</b> <button onclick="navigator.clipboard.writeText(document.getElementById('pr').value).then(()=>this.textContent='복사됨 ✔')">복사하기</button>
+<textarea id="pr" readonly>첨부한 HTML 파일은 중학교 1·2학년이 영화 「에놀라 홈즈」를 본 뒤 휴대폰으로 하는 활동지예요. 저는 영어 교사입니다.
+아래 요청대로 고친 뒤, 고친 파일 전체를 HTML 파일로 다시 주세요.
+
+[요청] (여기에 고치고 싶은 점을 써 주세요. 예: ③ 교과 문제 2번을 ○○ 내용으로 바꿔 주세요 / 생각 쓰기 질문을 ○○로 바꿔 주세요)
+
+[지킬 규칙]
+1. 고칠 곳은 &lt;script type=&quot;application/json&quot; id=&quot;activity-data&quot;&gt; 안의 JSON 데이터뿐이에요. 다른 HTML·CSS·자바스크립트는 그대로 두세요.
+2. JSON 형식(키 이름, 따옴표, 쉼표)을 지켜 주세요. 퀴즈(quiz)는 정확히 10문제, 4지선다(mc)는 보기 4개, 정답 번호 a는 0부터 셉니다(첫 번째 보기 = 0).
+3. O/X 정답은 true/false, 숫자 문제(num)의 정답 a는 따옴표 없는 숫자예요.
+4. 중학교 1·2학년이 읽기 쉬운 말로, 영화에 실제로 나오는 내용만 써 주세요. 대사·가사는 아주 짧게만 인용해 주세요.
+5. 고친 점은 JSON의 &quot;review_memo&quot;에 한두 문장으로 적어 주세요.</textarea>
+<div class="small mt">학생 화면으로 직접 해 보기: <a href="https://j333333766-hub.github.io/gw-yearend-movie/act/?m=enola&amp;s=%EC%98%81%EC%96%B4" target="_blank">https://j333333766-hub.github.io/gw-yearend-movie/act/?m=enola</a> (상영일 전에는 '선생님 미리 보기'에 대시보드 비밀번호)</div>
+</div>
+<div class="box"><b>📌 한 줄 소개(영화 카드):</b> 엄마가 사라진 열여섯 살 생일 아침! 에놀라의 암호 쪽지를 풀어 엄마를 찾아라!</div>
+<div id="view"></div>
+<script type="application/json" id="activity-data">
+{
+ "key": "enola",
+ "title": "에놀라 홈즈",
+ "en": "Enola Holmes",
+ "year": 2020,
+ "min": 123,
+ "subjects": [
+  "영어"
+ ],
+ "hook": "엄마가 사라진 열여섯 살 생일 아침! 에놀라의 암호 쪽지를 풀어 엄마를 찾아라!",
+ "quiz": [
+  {
+   "t": "ox",
+   "q": "에놀라는 유명한 탐정 셜록 홈즈의 여동생이에요.",
+   "a": true,
+   "ex": "에놀라는 셜록과 마이크로프트의 막내 여동생이에요. 에놀라 역의 밀리 바비 브라운은 이 영화의 제작에도 참여했어요."
+  },
+  {
+   "t": "mc",
+   "q": "에놀라의 열여섯 번째 생일 아침에 무슨 일이 있었나요?",
+   "o": [
+    "오빠들이 집에 찾아왔다",
+    "엄마가 선물만 남기고 사라졌다",
+    "집에 불이 났다",
+    "학교에 입학했다"
+   ],
+   "a": 1,
+   "ex": "생일 아침, 엄마 유도리아는 몇 가지 선물만 남기고 사라졌어요."
+  },
+  {
+   "t": "ox",
+   "q": "에놀라는 남자아이로 변장하고 집을 떠났어요.",
+   "a": true,
+   "ex": "엄마가 꽃 카드에 숨긴 단서로 돈을 찾은 에놀라는 남자아이로 변장해 신부 학교에 가지 않고 빠져나갔어요."
+  },
+  {
+   "t": "mc",
+   "q": "에놀라가 기차의 여행 가방 속에서 발견한 사람은 누구인가요?",
+   "o": [
+    "튜크스버리 자작",
+    "셜록 홈즈",
+    "레스트레이드 경감",
+    "엄마 유도리아"
+   ],
+   "a": 0,
+   "ex": "튜크스버리는 자기를 쫓는 갈색 중절모의 사나이 린손을 피해 가방 속에 숨어 있었어요."
+  },
+  {
+   "t": "ox",
+   "q": "에놀라는 영화 중간중간 카메라를 바라보며 관객에게 직접 말을 걸어요.",
+   "a": true,
+   "ex": "이런 연출을 ‘제4의 벽 깨기’라고 해요. 관객이 에놀라의 탐정 짝꿍이 된 기분이 들지요."
+  },
+  {
+   "t": "order",
+   "q": "일어난 순서대로 놓아 보세요",
+   "items": [
+    "엄마 유도리아가 사라진다",
+    "꽃 카드의 비밀 메시지로 숨긴 돈을 찾는다",
+    "기차에서 튜크스버리를 만난다",
+    "런던 신문 광고란에 암호 메시지를 남긴다"
+   ],
+   "ex": "엄마의 실종 → 꽃 카드 단서 → 기차에서 만남 → 런던에서 신문 암호, 이 순서예요."
+  },
+  {
+   "t": "ox",
+   "q": "튜크스버리를 해치려고 사람을 보낸 것은 그의 삼촌이었어요.",
+   "a": false,
+   "ex": "에놀라도 처음엔 삼촌을 의심했지만, 진짜로 린손을 고용한 사람은 할머니였어요. 할머니가 쏜 총을 맞고도 튜크스버리는 옷 속에 넣은 갑옷 판 덕분에 살았어요."
+  },
+  {
+   "t": "mc",
+   "q": "할머니가 튜크스버리를 막으려 한 까닭은 무엇인가요?",
+   "o": [
+    "손자의 재산을 빼앗으려고",
+    "손자가 에놀라와 결혼할까 봐",
+    "손자가 집을 팔아 버릴까 봐",
+    "손자가 개혁 법안에 찬성할까 봐"
+   ],
+   "a": 3,
+   "ex": "옛 방식을 지키고 싶던 할머니는 손자가 상원에서 개혁 법안에 찬성표를 던질까 봐 막으려 했어요."
+  },
+  {
+   "t": "order",
+   "q": "이야기 후반을 일어난 순서대로 놓아 보세요",
+   "items": [
+    "레스트레이드 경감에게 잡혀 해리슨 선생의 학교로 간다",
+    "튜크스버리가 학교로 몰래 와 함께 빠져나간다",
+    "튜크스버리 가문의 저택에서 진실을 밝힌다",
+    "하숙집에서 기다리던 엄마를 만난다"
+   ],
+   "ex": "학교에 갇힘 → 함께 탈출 → 저택에서 진실 → 엄마와 만남, 이 순서예요."
+  },
+  {
+   "t": "mc",
+   "q": "영화 마지막에 에놀라가 스스로 정한 자신의 길은 무엇인가요?",
+   "o": [
+    "신부 학교 선생님",
+    "셜록의 조수",
+    "탐정",
+    "정치인"
+   ],
+   "a": 2,
+   "ex": "에놀라는 오빠의 조수가 아니라, 스스로 탐정이자 ‘잃어버린 영혼을 찾는 사람’이 되기로 해요."
+  }
+ ],
+ "game": {
+  "type": "cipher",
+  "title": "홈즈 집안 비밀 자물쇠 탈출",
+  "intro": "에놀라처럼 생각하면 풀 수 있어요! 다섯 개의 영어 자물쇠를 열어 엄마에게 가는 길을 찾아요. 막히면 💡 힌트를 눌러요.",
+  "locks": [
+   {
+    "clue": "🔒 1 · 생일 아침, 텅 빈 집. 에놀라가 자기 이름 ENOLA를 뒤에서부터 거꾸로 읽어요. 어떤 영어 단어가 나올까요?",
+    "answer": "ALONE",
+    "accept": [],
+    "hint": "A부터 시작해 한 글자씩 거꾸로 써 보세요. ‘혼자’라는 뜻이에요.",
+    "ok": "ENOLA ↔ ALONE! 에놀라가 영화 첫머리에 직접 알려 주는 이름의 비밀이에요."
+   },
+   {
+    "clue": "🔒 2 · 엄마가 남긴 카드 속 암호예요. 글자마다 알파벳 순서에서 한 칸씩 앞으로 당기세요(B→A, C→B): G M P X F S",
+    "answer": "FLOWER",
+    "accept": [],
+    "hint": "G 바로 앞은 F, M 바로 앞은 L이에요. 엄마의 카드에 그려진 것을 떠올려 보세요.",
+    "ok": "FLOWER! 꽃 카드의 비밀 메시지가 숨은 돈으로 가는 길을 알려 줬어요."
+   },
+   {
+    "clue": "🔒 3 · 런던으로 떠나기 전, 에놀라가 마음을 다잡아요. 글자를 다시 섞어 에놀라가 찾는 사람을 만드세요: H · T · O · M · E · R",
+    "answer": "MOTHER",
+    "accept": [],
+    "hint": "에놀라가 런던까지 간 까닭이 된 사람, 6글자예요.",
+    "ok": "MOTHER! 에놀라는 엄마를 찾아 혼자 길을 떠났어요."
+   },
+   {
+    "clue": "🔒 4 · A=1, B=2, C=3 … Z=26 규칙으로 숫자를 글자로 바꾸세요: 22 - 15 - 20 - 5. 튜크스버리가 상원에서 개혁 법안에 하려던 일이에요.",
+    "answer": "VOTE",
+    "accept": [],
+    "hint": "22번째 알파벳은 V, 15번째는 O예요.",
+    "ok": "VOTE! 할머니는 손자의 이 한 표를 막으려 했어요."
+   },
+   {
+    "clue": "🔒 5 · 마지막 자물쇠! 단어에서 모음(A, E, I, O, U)을 모두 지웠어요: D _ T _ C T _ V _ . 영화 끝에서 에놀라가 스스로 된 사람이에요.",
+    "answer": "DETECTIVE",
+    "accept": [],
+    "hint": "9글자예요. 빈칸에 차례로 E, E, I, E가 들어가요.",
+    "ok": "DETECTIVE! 에놀라는 이제 오빠 셜록 못지않은 탐정이에요."
+   }
+  ]
+ },
+ "subject": {
+  "영어": {
+   "title": "에놀라의 영어 탐정 노트",
+   "items": [
+    {
+     "t": "mc",
+     "q": "에놀라는 자기 이름을 거꾸로 읽으면 alone이 된다고 말해요. ‘I am not alone.’의 뜻으로 알맞은 것은?",
+     "o": [
+      "나는 혼자예요.",
+      "나는 혼자가 아니에요.",
+      "나는 혼자 갈 거예요.",
+      "나는 누구와 함께인가요?"
+     ],
+     "a": 1,
+     "hint": "not은 ‘~이 아니다’라는 뜻이에요.",
+     "ex": "I am not alone. = 나는 혼자가 아니에요. 혼자 떠난 에놀라 곁에도 결국 튜크스버리라는 친구가 생겼지요."
+    },
+    {
+     "t": "mc",
+     "q": "‘Where is my mother?’를 우리말로 바르게 옮긴 것은?",
+     "o": [
+      "우리 엄마는 누구예요?",
+      "우리 엄마는 언제 오세요?",
+      "우리 엄마는 왜 떠났어요?",
+      "우리 엄마는 어디 계세요?"
+     ],
+     "a": 3,
+     "hint": "where는 ‘어디’를 묻는 말이에요.",
+     "ex": "Where is ~? = ~는 어디에 있나요? 참고로 who=누구, when=언제, why=왜예요."
+    },
+    {
+     "t": "mc",
+     "q": "튜크스버리는 상원에서 새 법에 한 표를 던지려 했어요. ‘vote’의 뜻으로 알맞은 것은?",
+     "o": [
+      "투표하다",
+      "도망치다",
+      "변장하다",
+      "편지를 쓰다"
+     ],
+     "a": 0,
+     "hint": "자물쇠 4번의 정답을 떠올려 보세요.",
+     "ex": "vote = 투표하다. 그 한 표가 많은 사람의 삶을 바꿀 수 있었기에 할머니가 막으려 했지요."
+    },
+    {
+     "t": "ox",
+     "q": "‘She is a detective.’는 ‘그녀는 탐정이에요.’라는 뜻이에요.",
+     "a": true,
+     "hint": "detective는 자물쇠 5번의 정답이에요.",
+     "ex": "detective = 탐정. 에놀라는 영화 끝에서 스스로 탐정이 돼요."
+    },
+    {
+     "t": "mc",
+     "q": "기차에서 에놀라가 가방 속에 숨은 튜크스버리에게 경고할 때 알맞은 영어 문장은?",
+     "o": [
+      "Happy birthday to you!",
+      "Nice to meet you, too.",
+      "Be careful! A man is looking for you.",
+      "I like flowers."
+     ],
+     "a": 2,
+     "hint": "careful은 ‘조심하는’, look for는 ‘~를 찾다’라는 뜻이에요.",
+     "ex": "Be careful! = 조심해! / A man is looking for you. = 어떤 남자가 너를 찾고 있어."
+    }
+   ],
+   "write": {
+    "q": "에놀라에게 영어 쪽지를 보내요! 에놀라를 응원하는 말이나, 나도 혼자서 해낼 수 있는 일을 영어 문장 3개 이상으로 써 보세요. 문장마다 우리말 뜻을 덧붙여도 좋아요.",
+    "guide": [
+     "예시 첫 문장: Dear Enola, you are brave! (에놀라에게, 너는 용감해!)",
+     "I can ~ alone. (나는 혼자서 ~할 수 있어.)",
+     "I like ~ / I want to ~ (나는 ~가 좋아 / 나는 ~하고 싶어)",
+     "마지막은 From ○○(내 이름)로 마무리해 봐요."
+    ],
+    "min": 50
+   }
+  }
+ },
+ "review_subject": "영어",
+ "review_memo": ""
+}
+</script>
+<script>
+
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const GN = { match: '🃏 카드 짝 맞추기', cipher: '🔐 방탈출 자물쇠', sort: '🗂️ 분류하기', chain: '🔗 빈칸 사슬 잇기', adventure: '🧭 주인공이 되어 선택하기', rhythm: '🥁 리듬 따라 치기' };
+function check(d, subj) {
+  const E = [];
+  if (!Array.isArray(d.quiz) || d.quiz.length !== 10) E.push('퀴즈는 정확히 10문제여야 해요 (지금 ' + ((d.quiz || []).length) + '문제)');
+  (d.quiz || []).forEach((q, i) => {
+    const n = '퀴즈 ' + (i + 1) + '번: ';
+    if (!['ox', 'mc', 'order'].includes(q.t)) E.push(n + '종류(t)는 ox, mc, order 중 하나');
+    if (!q.q) E.push(n + '질문(q)이 비었어요');
+    if (q.t === 'ox' && typeof q.a !== 'boolean') E.push(n + 'O/X 정답(a)은 true 또는 false');
+    if (q.t === 'mc' && (!Array.isArray(q.o) || q.o.length !== 4 || !(q.a >= 0 && q.a <= 3))) E.push(n + '보기(o)는 4개, 정답(a)은 0~3 번호');
+    if (q.t === 'order' && (!Array.isArray(q.items) || q.items.length < 3 || new Set(q.items).size !== q.items.length)) E.push(n + '순서 카드(items)는 서로 다른 3개 이상');
+  });
+  const g = d.game || {};
+  const G = {
+    match: () => g.pairs?.length === 6 && new Set(g.pairs.flat()).size === 12 || '짝(pairs)은 정확히 6쌍, 12개 글자가 모두 달라야 해요',
+    cipher: () => g.locks?.length >= 3 && g.locks.every(l => l.clue && l.answer) || '자물쇠(locks)는 3개 이상, 단서(clue)와 정답(answer) 필요',
+    sort: () => g.bins?.length >= 2 && g.bins.length <= 3 && g.items?.length >= 6 && g.items.every(it => it.bin >= 0 && it.bin < g.bins.length) || '칸(bins) 2~3개, 카드(items) 6개 이상, 각 카드의 bin은 칸 번호(0부터)',
+    chain: () => g.slots?.length >= 3 && g.parts?.length === g.slots.length && new Set([...g.parts, ...(g.decoys || [])]).size === g.parts.length + (g.decoys || []).length || '빈칸(slots)과 정답 카드(parts) 수가 같고, 함정(decoys)과 겹치면 안 돼요',
+    adventure: () => g.scenes?.length >= 4 && g.scenes.every(s => s.choices?.filter(c => c.ok).length === 1) || '장면(scenes) 4개 이상, 장면마다 정답(ok:true) 선택지는 딱 1개',
+    rhythm: () => g.patterns?.length >= 1 && g.patterns.every(p => /^[x.]{16}$/.test(p.steps)) || '리듬(steps)은 x와 . 으로 된 16칸',
+  };
+  if (!G[g.type]) E.push('게임 종류(type)를 알 수 없어요: ' + g.type); else { const r = G[g.type](); if (r !== true) E.push('게임: ' + r); }
+  const sm = (d.subject || {})[subj];
+  if (!sm) E.push(subj + ' 교과 미션이 없어요');
+  else {
+    (sm.items || []).forEach((q, i) => { const n = '교과 문제 ' + (i + 1) + '번: ';
+      if (!['ox', 'mc', 'num'].includes(q.t)) E.push(n + '종류(t)는 ox, mc, num 중 하나');
+      if (q.t === 'num' && typeof q.a !== 'number') E.push(n + '숫자 정답(a)은 따옴표 없는 숫자');
+      if (q.t === 'mc' && (!Array.isArray(q.o) || q.o.length < 2 || !(q.a >= 0 && q.a < q.o.length))) E.push(n + '보기(o)와 정답 번호(a) 확인');
+      if (q.t === 'ox' && typeof q.a !== 'boolean') E.push(n + 'O/X 정답(a)은 true 또는 false'); });
+    const w = sm.write || {}; if (!w.q && !(w.parts?.length && w.parts.every(x => x.q))) E.push('생각 쓰기 질문(write)이 없어요');
+  }
+  return E;
+}
+function render(d, subj) {
+  const qz = (d.quiz || []).map((q, i) => {
+    let a = '';
+    if (q.t === 'ox') a = '<div class="ans">정답: ' + (q.a ? '⭕ 맞다' : '❌ 틀리다') + '</div>';
+    else if (q.t === 'mc') a = '<ol class="opts">' + (q.o || []).map((o, k) => '<li class="' + (k === q.a ? 'ok' : '') + '">' + esc(o) + (k === q.a ? ' ✔' : '') + '</li>').join('') + '</ol>';
+    else a = '<div class="small">바른 순서:</div><ol class="opts">' + (q.items || []).map(t => '<li>' + esc(t) + '</li>').join('') + '</ol>';
+    return '<div class="item"><div class="qn">' + (i + 1) + '. <span class="tag">' + ({ ox: 'O/X', mc: '4지선다', order: '순서 맞추기' }[q.t] || q.t) + '</span> ' + esc(q.q) + '</div>' + a + (q.ex ? '<div class="ex">해설: ' + esc(q.ex) + '</div>' : '') + '</div>';
+  }).join('');
+  const g = d.game || {}; let gm = '';
+  if (g.type === 'match') gm = '<table><tr><th>카드 1</th><th>짝 카드</th></tr>' + (g.pairs || []).map(p => '<tr><td>' + esc(p[0]) + '</td><td>' + esc(p[1]) + '</td></tr>').join('') + '</table>';
+  if (g.type === 'cipher') gm = (g.locks || []).map((l, i) => '<div class="item"><div class="qn">🔒 자물쇠 ' + (i + 1) + '</div><div>' + esc(l.clue) + '</div><div class="ans">정답: ' + esc(l.answer) + ((l.accept || []).length ? ' <span class="small">(이것도 정답: ' + l.accept.map(esc).join(', ') + ')</span>' : '') + '</div>' + (l.hint ? '<div class="ex">💡 힌트: ' + esc(l.hint) + '</div>' : '') + (l.ok ? '<div class="ex">열렸을 때: ' + esc(l.ok) + '</div>' : '') + '</div>').join('');
+  if (g.type === 'sort') gm = '<div class="small">칸: ' + (g.bins || []).map((b, k) => k + '=' + esc(b)).join(' · ') + '</div><table><tr><th>카드</th><th>들어갈 칸</th><th>까닭</th></tr>' + (g.items || []).map(it => '<tr><td>' + esc(it.text) + '</td><td>' + esc((g.bins || [])[it.bin]) + '</td><td>' + esc(it.why || '') + '</td></tr>').join('') + '</table>';
+  if (g.type === 'chain') gm = '<table><tr><th>빈칸 이름</th><th>들어갈 카드</th></tr>' + (g.slots || []).map((s, k) => '<tr><td>' + esc(s) + '</td><td>' + esc((g.parts || [])[k]) + '</td></tr>').join('') + '</table><div class="small">함정 카드: ' + (g.decoys || []).map(esc).join(', ') + '</div>';
+  if (g.type === 'adventure') gm = (g.scenes || []).map((s, i) => '<div class="item"><div class="qn">장면 ' + (i + 1) + '</div><div>' + esc(s.text) + '</div><ul class="opts">' + (s.choices || []).map(c => '<li class="' + (c.ok ? 'ok' : '') + '">' + esc(c.t) + (c.ok ? ' ✔' : '') + (c.fb ? '<div class="ex">→ ' + esc(c.fb) + '</div>' : '') + '</li>').join('') + '</ul></div>').join('');
+  if (g.type === 'rhythm') gm = '<div class="small">빠르기 ' + (g.bpm || 90) + ' BPM · 16칸 중 x 칸에서 두드림</div>' + (g.patterns || []).map((p, i) => '<div class="item"><div class="qn">리듬 ' + (i + 1) + ' · ' + esc(p.name) + '</div><div class="steps">' + [...(p.steps || '')].map((c, k) => '<i class="' + (c === 'x' ? 'x' : '') + (k % 4 === 0 ? ' b' : '') + '"></i>').join('') + '</div><div class="small">' + esc(p.about || '') + '</div></div>').join('');
+  const sm = (d.subject || {})[subj] || {};
+  const si = (sm.items || []).map((q, i) => {
+    let a = q.t === 'num' ? '<div class="ans">정답: ' + esc(q.a) + ' ' + esc(q.unit || '') + (q.tol ? ' (±' + q.tol + ' 허용)' : '') + '</div>'
+      : q.t === 'ox' ? '<div class="ans">정답: ' + (q.a ? '⭕' : '❌') + '</div>'
+      : '<ol class="opts">' + (q.o || []).map((o, k) => '<li class="' + (k === q.a ? 'ok' : '') + '">' + esc(o) + (k === q.a ? ' ✔' : '') + '</li>').join('') + '</ol>';
+    return '<div class="item"><div class="qn">' + (i + 1) + '. <span class="tag">' + ({ ox: 'O/X', mc: '선택', num: '숫자 입력' }[q.t] || q.t) + '</span> ' + esc(q.q) + '</div>' + a + (q.hint ? '<div class="ex">💡 틀렸을 때 힌트: ' + esc(q.hint) + '</div>' : '') + (q.ex ? '<div class="ex">풀이: ' + esc(q.ex) + '</div>' : '') + '</div>';
+  }).join('');
+  const w = sm.write || {};
+  const guide = gs => (gs || []).length ? '<ul class="guide">' + gs.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' : '';
+  const wr = w.parts ? (w.q ? '<div>' + esc(w.q) + '</div>' : '') + w.parts.map((p, k) => '<div class="item"><div class="qn">' + (k + 1) + '. ' + esc(p.q) + '</div>' + guide(p.guide) + '</div>').join('') + '<div class="small">질문마다 ' + (w.min || 20) + '자 이상</div>'
+    : '<div class="item"><div class="qn">' + esc(w.q) + '</div>' + guide(w.guide) + '<div class="small">' + (w.min || 50) + '자 이상</div></div>';
+  return '<section><h2>① 영화 이해 퀴즈 <span class="small">10문제 중 7개 이상 맞히면 통과 · 문제 순서와 4지선다 보기는 학생 화면에서 섞여요</span></h2>' + qz + '</section>'
+    + '<section><h2>② 게임 미션 · ' + esc(GN[g.type] || g.type) + '</h2><div class="item"><div class="qn">' + esc(g.title) + '</div><div>' + esc(g.intro || '') + '</div></div>' + gm + '</section>'
+    + '<section><h2>③ ' + esc(subj) + ' 미션 · ' + esc(sm.title || '') + '</h2>' + si + '<h3>✍️ 생각 쓰기</h3>' + wr + '</section>'
+    + '<section><h2>④ 나의 감상 <span class="small">(모든 영화 공통)</span></h2><div class="item">별점 · 기억에 남는 대사나 장면 · 소감 30자 이상</div></section>';
+}
+
+(function () {
+  const box = document.getElementById('check'); let d;
+  try { d = JSON.parse(document.getElementById('activity-data').textContent); }
+  catch (e) { box.innerHTML = '<div class="bad">⚠ 데이터(JSON) 문법 오류: ' + esc(e.message) + '<br>AI에게 "JSON 문법 오류를 고쳐 줘"라고 이 문장과 함께 보내 주세요.</div>'; return; }
+  const subj = d.review_subject || "영어";
+  const E = check(d, subj);
+  box.innerHTML = E.length ? '<div class="bad">⚠ 형식 검사에서 고칠 점 ' + E.length + '개<ul>' + E.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>이 목록을 AI에게 보여 주고 고쳐 달라고 해 주세요.</div>' : '<div class="ok-msg">✅ 형식 검사 통과 — 이대로 학생 사이트에 넣을 수 있어요</div>';
+  const m = document.getElementById('memo'); if (m) m.textContent = d.review_memo;
+  document.getElementById('view').innerHTML = render(d, subj);
+})();
+</script></body></html>

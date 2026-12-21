@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<!--
+  [AI에게] 이 파일은 학생 웹 활동지의 내용 데이터입니다. 고칠 곳은 아래 id="activity-data" 인 script 태그 안의 JSON뿐입니다.
+  화면은 그 JSON으로 저절로 그려지므로 HTML 본문이나 자바스크립트는 고치지 마세요. JSON 문법(따옴표·쉼표)을 꼭 지키고, 고친 점은 "review_memo"에 적으세요.
+-->
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>[교양] 8월의 크리스마스 활동지 검토</title><style>body{font-family:'Pretendard','맑은 고딕','Malgun Gothic',sans-serif;max-width:860px;margin:0 auto;padding:16px;color:#222;line-height:1.6;background:#fafafa}
+h1{font-size:1.5rem;margin:.2em 0}h2{font-size:1.15rem;margin:0 0 .6em;color:#1a64b7}h3{font-size:1rem;margin:1em 0 .4em}
+section,.box{background:#fff;border:1px solid #e3e3e3;border-radius:12px;padding:14px 16px;margin:14px 0}
+.item{border-top:1px dashed #ddd;padding:8px 0}.qn{font-weight:700}.tag{display:inline-block;font-size:.75rem;background:#eef4fb;color:#1a64b7;border-radius:6px;padding:0 6px;margin-right:4px;vertical-align:1px}
+.opts{margin:4px 0;padding-left:22px}.opts li.ok{color:#00843f;font-weight:700}.ans{color:#00843f;font-weight:700}.ex{color:#666;font-size:.92rem}.small{color:#777;font-size:.85rem;font-weight:400}
+table{border-collapse:collapse;width:100%;margin:6px 0}td,th{border:1px solid #ddd;padding:5px 8px;text-align:left;font-size:.95rem}th{background:#f3f6fa}
+.steps{display:flex;gap:3px;margin:4px 0}.steps i{width:18px;height:18px;border:1px solid #ccc;border-radius:3px}.steps i.x{background:#f4731c}.steps i.b{border:2px solid #555}
+.guide{margin:4px 0;padding-left:20px;color:#555;font-size:.92rem}.how{background:#fff8ec;border-color:#f8c37a}.how ol{padding-left:20px;margin:6px 0}
+.ok-msg{background:#e9f8ef;border:1px solid #8fd3a8;color:#0b6b33;border-radius:10px;padding:10px 14px;font-weight:700}.bad{background:#fdecec;border:1px solid #f0a3a3;color:#a11;border-radius:10px;padding:10px 14px}
+textarea{width:100%;box-sizing:border-box;height:200px;font-size:.9rem}button,.btn{display:inline-block;background:#1a64b7;color:#fff;border:0;border-radius:8px;padding:8px 14px;font-weight:700;cursor:pointer;text-decoration:none;font-size:.95rem}
+.btn.g{background:#00a363}.btn.o{background:#f4731c}.btn.w{background:#fff;color:#1a64b7;border:1px solid #1a64b7}
+@media print{.how,.noprint{display:none}}</style></head><body>
+<div class="small">구월중 2026 학년말 교과연계 프로그램 · 영화 활동지 검토용</div>
+<h1>[교양] 「8월의 크리스마스」 활동지</h1>
+<div class="small">Christmas in August · 1998 · 97분 · 상영 1. 6.(수) 4~6교시</div>
+<div id="check"></div>
+<div class="box how noprint"><b>✏️ 고치는 방법</b>
+<ol>
+<li><b>AI로 고치기(추천)</b>: 이 파일을 ChatGPT·Gemini·Claude 등에 올리고, 아래 [AI에게 보낼 글]을 복사해 [요청] 칸만 바꿔 보내요.</li>
+<li>AI가 준 HTML 파일을 내려받아 <b>더블클릭해 열어 보세요.</b> 맨 위에 <b>✅ 형식 검사 통과</b>가 보이면 잘 고쳐진 거예요. ⚠가 보이면 그 문장을 AI에게 그대로 보여 주고 다시 고쳐 달라고 해요.</li>
+<li>고친 파일을 <b>아이스톡 쪽지로 조창현에게 회신</b>해 주세요(파일 이름은 바꾸지 않아도 돼요). 받은 뒤 학생 사이트에 반영합니다.</li>
+<li>AI 없이 고칠 점만 알려 주셔도 돼요: 쪽지에 "퀴즈 3번 ○○로 바꿔 주세요"처럼 적어 주세요.</li>
+</ol>
+<b>[AI에게 보낼 글]</b> <button onclick="navigator.clipboard.writeText(document.getElementById('pr').value).then(()=>this.textContent='복사됨 ✔')">복사하기</button>
+<textarea id="pr" readonly>첨부한 HTML 파일은 중학교 1·2학년이 영화 「8월의 크리스마스」를 본 뒤 휴대폰으로 하는 활동지예요. 저는 교양 교사입니다.
+아래 요청대로 고친 뒤, 고친 파일 전체를 HTML 파일로 다시 주세요.
+
+[요청] (여기에 고치고 싶은 점을 써 주세요. 예: ③ 교과 문제 2번을 ○○ 내용으로 바꿔 주세요 / 생각 쓰기 질문을 ○○로 바꿔 주세요)
+
+[지킬 규칙]
+1. 고칠 곳은 &lt;script type=&quot;application/json&quot; id=&quot;activity-data&quot;&gt; 안의 JSON 데이터뿐이에요. 다른 HTML·CSS·자바스크립트는 그대로 두세요.
+2. JSON 형식(키 이름, 따옴표, 쉼표)을 지켜 주세요. 퀴즈(quiz)는 정확히 10문제, 4지선다(mc)는 보기 4개, 정답 번호 a는 0부터 셉니다(첫 번째 보기 = 0).
+3. O/X 정답은 true/false, 숫자 문제(num)의 정답 a는 따옴표 없는 숫자예요.
+4. 중학교 1·2학년이 읽기 쉬운 말로, 영화에 실제로 나오는 내용만 써 주세요. 대사·가사는 아주 짧게만 인용해 주세요.
+5. 고친 점은 JSON의 &quot;review_memo&quot;에 한두 문장으로 적어 주세요.</textarea>
+<div class="small mt">학생 화면으로 직접 해 보기: <a href="https://j333333766-hub.github.io/gw-yearend-movie/act/?m=august&amp;s=%EA%B5%90%EC%96%91" target="_blank">https://j333333766-hub.github.io/gw-yearend-movie/act/?m=august</a> (상영일 전에는 '선생님 미리 보기'에 대시보드 비밀번호)</div>
+</div>
+<div class="box"><b>📌 한 줄 소개(영화 카드):</b> 찰칵! 작은 도시의 초원사진관. 단속 사진을 들고 온 다림과 사진사 정원, 말하지 못한 마음은 사진 속에 남았어요</div>
+<div id="view"></div>
+<script type="application/json" id="activity-data">
+{
+ "key": "august",
+ "title": "8월의 크리스마스",
+ "en": "Christmas in August",
+ "year": 1998,
+ "min": 97,
+ "subjects": [
+  "교양"
+ ],
+ "hook": "찰칵! 작은 도시의 초원사진관. 단속 사진을 들고 온 다림과 사진사 정원, 말하지 못한 마음은 사진 속에 남았어요",
+ "quiz": [
+  {
+   "t": "ox",
+   "q": "정원은 작은 도시에서 '초원사진관'이라는 사진관을 운영해요.",
+   "a": true,
+   "ex": "30대 청년 정원은 아버지, 여동생 가족과 함께 살며 초원사진관을 꾸려 가요."
+  },
+  {
+   "t": "mc",
+   "q": "다림의 직업은 무엇인가요?",
+   "o": [
+    "주차 단속원",
+    "우체국 집배원",
+    "병원 간호사",
+    "사진관 직원"
+   ],
+   "a": 0,
+   "ex": "다림은 주차 위반 차량을 단속하는 젊은 주차 단속원이에요. 더운 여름날 땀 흘리며 일하던 모습이 기억나지요?"
+  },
+  {
+   "t": "mc",
+   "q": "다림이 사진관에 자주 찾아오게 된 까닭은 무엇인가요?",
+   "o": [
+    "가족사진을 찍으려고",
+    "단속 증거 사진을 빨리 뽑으려고",
+    "사진 찍는 법을 배우려고",
+    "잃어버린 사진기를 찾으려고"
+   ],
+   "a": 1,
+   "ex": "다림은 단속 증거로 쓸 사진을 빨리 뽑아야 해서 사진관을 자주 찾았고, 그러면서 정원과 가까워져요."
+  },
+  {
+   "t": "ox",
+   "q": "정원은 자기가 아프다는 사실을 다림에게 먼저 털어놓고 함께 병원에 다녀요.",
+   "a": false,
+   "ex": "정원은 병을 알게 된 뒤 사진관 문을 닫고 다림과의 연락을 끊어요. 다림은 그 까닭을 모른 채 마음 아파해요."
+  },
+  {
+   "t": "mc",
+   "q": "정원이 아버지를 위해 한 일은 무엇인가요?",
+   "o": [
+    "새 사진관을 지어 드렸다",
+    "기계 다루는 법을 차근차근 알려 드렸다",
+    "아버지와 먼 여행을 떠났다",
+    "사진관을 팔자고 말씀드렸다"
+   ],
+   "a": 1,
+   "ex": "정원은 사진 현상 기계 쓰는 법을 단계별로 적어 두고, 비디오 리모컨 쓰는 법도 몇 번이고 가르쳐 드려요. 자기가 없어도 아버지가 지낼 수 있기를 바란 거예요."
+  },
+  {
+   "t": "mc",
+   "q": "어린 시절 친구들과 술을 마신 날, 정원은 자기가 곧 세상을 떠난다는 사실을 누구에게 말했나요?",
+   "o": [
+    "가장 친한 친구 한 명",
+    "함께 있던 친구들 모두",
+    "아무에게도 말하지 않았다",
+    "친구들 대신 다림에게"
+   ],
+   "a": 0,
+   "ex": "정원은 가장 친한 친구에게만 털어놓아요."
+  },
+  {
+   "t": "ox",
+   "q": "그 친구는 처음에 정원의 말을 믿지 않았어요.",
+   "a": true,
+   "ex": "친구는 믿지 않다가, 경찰서에 끌려간 정원이 무너지는 모습을 보고서야 사실임을 알게 돼요."
+  },
+  {
+   "t": "order",
+   "q": "일어난 순서대로 놓아 보세요",
+   "items": [
+    "다림이 단속 사진을 뽑으러 사진관에 온다",
+    "정원이 자기 병이 깊다는 것을 알게 된다",
+    "정원이 사진관 문을 닫고 다림과 연락을 끊는다",
+    "정원이 다림이 다시 즐겁게 일하는 모습을 몰래 지켜본다"
+   ],
+   "ex": "만남 → 병을 앎 → 연락을 끊음 → 멀리서 다림을 지켜봄 순서예요."
+  },
+  {
+   "t": "mc",
+   "q": "정원이 사진관에서 타이머를 맞춰 혼자 찍은 자기 사진은 나중에 어떻게 쓰였나요?",
+   "o": [
+    "사진관 광고 사진",
+    "다림에게 보낸 선물",
+    "장례식의 영정 사진",
+    "가족 앨범의 표지"
+   ],
+   "a": 2,
+   "ex": "그 사진은 정원의 장례식에 놓이는 영정 사진이 돼요. 사진사였던 정원은 자기의 마지막 사진도 스스로 찍었어요."
+  },
+  {
+   "t": "mc",
+   "q": "정원이 다림에게 병을 숨기고 연락을 끊은 마음으로 가장 알맞은 것은 무엇인가요?",
+   "o": [
+    "다림이 귀찮아져서",
+    "다림이 자기 때문에 더 아프지 않기를 바라서",
+    "다른 도시로 이사 가려고",
+    "사진관 일이 너무 바빠서"
+   ],
+   "a": 1,
+   "ex": "정원은 다림이 다시 밝게 일하는 모습을 보고 자기 뜻대로 되었다며 안심해요. 다림을 아끼는 마음에서 한 선택이에요."
+  }
+ ],
+ "game": {
+  "type": "chain",
+  "title": "초원사진관 일일 사진사! 필름 사진 완성하기",
+  "intro": "오늘은 네가 초원사진관 사진사야! 휴대폰이 없던 시절, 사진 한 장을 손님에게 건네기까지는 여러 단계가 필요했어. 카드를 순서대로 칸에 넣어 봐. 필름 사진에선 절대 하면 안 되는 일이 섞여 있으니 조심!",
+  "slots": [
+   "1단계 촬영",
+   "2단계 필름 현상",
+   "3단계 인화",
+   "4단계 건네기"
+  ],
+  "parts": [
+   "사진기 셔터를 눌러 필름에 빛을 받게 한다",
+   "어두운 곳에서 필름을 약품으로 처리해 상이 나타나게 한다",
+   "현상한 필름에 빛을 비춰 인화지에 사진을 뽑는다",
+   "다 마른 사진을 봉투에 담아 손님에게 건넨다"
+  ],
+  "decoys": [
+   "찍자마자 화면으로 사진을 보고 마음에 안 들면 지운다",
+   "현상 전 필름을 밝은 햇빛 아래에서 꺼내 펼쳐 본다"
+  ]
+ },
+ "subject": {
+  "교양": {
+   "title": "사진에 남긴 마음, 그리고 시 「즐거운 편지」",
+   "items": [
+    {
+     "t": "mc",
+     "q": "필름 사진에서 빛을 받은 필름을 약품으로 처리해 눈에 보이는 상으로 만드는 일을 무엇이라고 하나요?",
+     "o": [
+      "인화",
+      "현상",
+      "보정",
+      "촬영"
+     ],
+     "a": 1,
+     "hint": "게임에서 '2단계'에 넣은 일이에요.",
+     "ex": "필름을 약품으로 처리하는 것이 '현상', 그 필름으로 종이에 사진을 뽑는 것이 '인화'예요. 정원이 아버지께 남긴 것도 현상 기계 사용법이었지요."
+    },
+    {
+     "t": "mc",
+     "q": "영화 마지막 겨울, 다림이 초원사진관 앞에 서서 진열창을 바라봐요. 진열창에 걸려 있던 사진은 누구의 사진이었나요?",
+     "o": [
+      "정원의 아버지",
+      "정원의 여동생",
+      "다림",
+      "정원의 친구"
+     ],
+     "a": 2,
+     "hint": "진열창을 본 다림이 살며시 웃던 장면을 떠올려 보세요.",
+     "ex": "진열창에는 다림의 사진이 걸려 있어요. 정원이 다림을 잊지 않았다는 마음이 사진 한 장에 담겨 있지요."
+    },
+    {
+     "t": "ox",
+     "q": "이 영화는 큰 사건보다 쌀 씻기, 리모컨 쓰는 법 알려 드리기 같은 작은 일상 장면으로 감정을 전해요.",
+     "a": true,
+     "hint": "영화에서 큰 소리로 울거나 싸우는 장면이 많았나요?",
+     "ex": "그래서 지금도 한국과 중국에서 시나리오와 촬영 공부에 자주 쓰여요. 2013년 관객 투표에서는 '다시 보고 싶은 명작' 1위에 올라 다시 극장에 걸렸어요."
+    },
+    {
+     "t": "mc",
+     "q": "감독이 이 영화에 처음 붙인 제목은 황동규 시인의 시와 같은 「즐거운 편지」였대요. 시는 그대를 생각하는 일을 '해가 지고 바람이 부는 일처럼 사소한 일'이라고 해요. '사소한 일'에 담긴 뜻으로 가장 알맞은 것은 무엇인가요?",
+     "o": [
+      "중요하지 않아 곧 잊어버릴 일",
+      "날마다 되풀이되는 변함없는 마음",
+      "누군가 시켜서 억지로 하는 일",
+      "딱 한 번 일어나는 놀라운 사건"
+     ],
+     "a": 1,
+     "hint": "해가 지고 바람이 부는 일은 얼마나 자주 일어나나요?",
+     "ex": "해가 지고 바람이 부는 일은 날마다 일어나요. '사소하다'고 말하지만, 그만큼 늘 변함없이 생각한다는 뜻으로 읽을 수 있어요."
+    },
+    {
+     "t": "mc",
+     "q": "시의 뒷부분에는 '내 기다림의 자세를 생각하는 것'이라는 말이 나와요. 이 말과 가장 잘 어울리는 정원의 모습은 무엇인가요?",
+     "o": [
+      "친구들과 술을 마시며 떠드는 모습",
+      "다림에게 화를 내며 따지는 모습",
+      "손님에게 사진값을 받는 모습",
+      "즐겁게 일하는 다림을 멀리서 지켜보는 모습"
+     ],
+     "a": 3,
+     "hint": "마음을 앞세우지 않고 조용히 간직하는 장면을 떠올려 보세요.",
+     "ex": "정원은 다림에게 마음을 다 말하지 않고 멀리서 지켜봐요. 사랑을 조용히 간직하는 태도가 시의 '기다림의 자세'와 닮았어요."
+    }
+   ],
+   "write": {
+    "q": "「즐거운 편지」를 떠올리며 짧은 편지를 써 보세요. ① 정원이 되어 다림이나 아버지에게 쓰기, ② 다림이 되어 정원에게 쓰기, ③ 내가 고마운 사람(가족, 친구, 선생님, 반려동물 등)에게 쓰기 가운데 하나를 고르면 돼요. 함께한 '사소한' 순간을 하나 넣고, 그 순간이 왜 소중한지도 써 주세요.",
+    "guide": [
+     "이렇게 시작해도 좋아요: \"○○에게. 우리가 함께 ~하던 날을 기억해?\"",
+     "정원과 다림: 사진관에서 함께 보낸 평범한 시간 가운데 무엇이 떠오르나요?",
+     "정원과 아버지: 기계 사용법을 적어 두고 리모컨 쓰는 법을 가르쳐 드렸어요.",
+     "나와 고마운 사람: 날마다 되풀이되어 그냥 지나쳤던 순간(같이 걷던 길, 함께 먹던 밥)은 무엇인가요?",
+     "슬프거나 말하기 어려운 기억은 쓰지 않아도 돼요. 즐겁고 고마운 순간을 골라도 충분해요.",
+     "시 전체는 선생님과 함께 읽거나 책에서 찾아 읽어 보세요."
+    ],
+    "min": 50
+   }
+  }
+ },
+ "review_subject": "교양",
+ "review_memo": ""
+}
+</script>
+<script>
+
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const GN = { match: '🃏 카드 짝 맞추기', cipher: '🔐 방탈출 자물쇠', sort: '🗂️ 분류하기', chain: '🔗 빈칸 사슬 잇기', adventure: '🧭 주인공이 되어 선택하기', rhythm: '🥁 리듬 따라 치기' };
+function check(d, subj) {
+  const E = [];
+  if (!Array.isArray(d.quiz) || d.quiz.length !== 10) E.push('퀴즈는 정확히 10문제여야 해요 (지금 ' + ((d.quiz || []).length) + '문제)');
+  (d.quiz || []).forEach((q, i) => {
+    const n = '퀴즈 ' + (i + 1) + '번: ';
+    if (!['ox', 'mc', 'order'].includes(q.t)) E.push(n + '종류(t)는 ox, mc, order 중 하나');
+    if (!q.q) E.push(n + '질문(q)이 비었어요');
+    if (q.t === 'ox' && typeof q.a !== 'boolean') E.push(n + 'O/X 정답(a)은 true 또는 false');
+    if (q.t === 'mc' && (!Array.isArray(q.o) || q.o.length !== 4 || !(q.a >= 0 && q.a <= 3))) E.push(n + '보기(o)는 4개, 정답(a)은 0~3 번호');
+    if (q.t === 'order' && (!Array.isArray(q.items) || q.items.length < 3 || new Set(q.items).size !== q.items.length)) E.push(n + '순서 카드(items)는 서로 다른 3개 이상');
+  });
+  const g = d.game || {};
+  const G = {
+    match: () => g.pairs?.length === 6 && new Set(g.pairs.flat()).size === 12 || '짝(pairs)은 정확히 6쌍, 12개 글자가 모두 달라야 해요',
+    cipher: () => g.locks?.length >= 3 && g.locks.every(l => l.clue && l.answer) || '자물쇠(locks)는 3개 이상, 단서(clue)와 정답(answer) 필요',
+    sort: () => g.bins?.length >= 2 && g.bins.length <= 3 && g.items?.length >= 6 && g.items.every(it => it.bin >= 0 && it.bin < g.bins.length) || '칸(bins) 2~3개, 카드(items) 6개 이상, 각 카드의 bin은 칸 번호(0부터)',
+    chain: () => g.slots?.length >= 3 && g.parts?.length === g.slots.length && new Set([...g.parts, ...(g.decoys || [])]).size === g.parts.length + (g.decoys || []).length || '빈칸(slots)과 정답 카드(parts) 수가 같고, 함정(decoys)과 겹치면 안 돼요',
+    adventure: () => g.scenes?.length >= 4 && g.scenes.every(s => s.choices?.filter(c => c.ok).length === 1) || '장면(scenes) 4개 이상, 장면마다 정답(ok:true) 선택지는 딱 1개',
+    rhythm: () => g.patterns?.length >= 1 && g.patterns.every(p => /^[x.]{16}$/.test(p.steps)) || '리듬(steps)은 x와 . 으로 된 16칸',
+  };
+  if (!G[g.type]) E.push('게임 종류(type)를 알 수 없어요: ' + g.type); else { const r = G[g.type](); if (r !== true) E.push('게임: ' + r); }
+  const sm = (d.subject || {})[subj];
+  if (!sm) E.push(subj + ' 교과 미션이 없어요');
+  else {
+    (sm.items || []).forEach((q, i) => { const n = '교과 문제 ' + (i + 1) + '번: ';
+      if (!['ox', 'mc', 'num'].includes(q.t)) E.push(n + '종류(t)는 ox, mc, num 중 하나');
+      if (q.t === 'num' && typeof q.a !== 'number') E.push(n + '숫자 정답(a)은 따옴표 없는 숫자');
+      if (q.t === 'mc' && (!Array.isArray(q.o) || q.o.length < 2 || !(q.a >= 0 && q.a < q.o.length))) E.push(n + '보기(o)와 정답 번호(a) 확인');
+      if (q.t === 'ox' && typeof q.a !== 'boolean') E.push(n + 'O/X 정답(a)은 true 또는 false'); });
+    const w = sm.write || {}; if (!w.q && !(w.parts?.length && w.parts.every(x => x.q))) E.push('생각 쓰기 질문(write)이 없어요');
+  }
+  return E;
+}
+function render(d, subj) {
+  const qz = (d.quiz || []).map((q, i) => {
+    let a = '';
+    if (q.t === 'ox') a = '<div class="ans">정답: ' + (q.a ? '⭕ 맞다' : '❌ 틀리다') + '</div>';
+    else if (q.t === 'mc') a = '<ol class="opts">' + (q.o || []).map((o, k) => '<li class="' + (k === q.a ? 'ok' : '') + '">' + esc(o) + (k === q.a ? ' ✔' : '') + '</li>').join('') + '</ol>';
+    else a = '<div class="small">바른 순서:</div><ol class="opts">' + (q.items || []).map(t => '<li>' + esc(t) + '</li>').join('') + '</ol>';
+    return '<div class="item"><div class="qn">' + (i + 1) + '. <span class="tag">' + ({ ox: 'O/X', mc: '4지선다', order: '순서 맞추기' }[q.t] || q.t) + '</span> ' + esc(q.q) + '</div>' + a + (q.ex ? '<div class="ex">해설: ' + esc(q.ex) + '</div>' : '') + '</div>';
+  }).join('');
+  const g = d.game || {}; let gm = '';
+  if (g.type === 'match') gm = '<table><tr><th>카드 1</th><th>짝 카드</th></tr>' + (g.pairs || []).map(p => '<tr><td>' + esc(p[0]) + '</td><td>' + esc(p[1]) + '</td></tr>').join('') + '</table>';
+  if (g.type === 'cipher') gm = (g.locks || []).map((l, i) => '<div class="item"><div class="qn">🔒 자물쇠 ' + (i + 1) + '</div><div>' + esc(l.clue) + '</div><div class="ans">정답: ' + esc(l.answer) + ((l.accept || []).length ? ' <span class="small">(이것도 정답: ' + l.accept.map(esc).join(', ') + ')</span>' : '') + '</div>' + (l.hint ? '<div class="ex">💡 힌트: ' + esc(l.hint) + '</div>' : '') + (l.ok ? '<div class="ex">열렸을 때: ' + esc(l.ok) + '</div>' : '') + '</div>').join('');
+  if (g.type === 'sort') gm = '<div class="small">칸: ' + (g.bins || []).map((b, k) => k + '=' + esc(b)).join(' · ') + '</div><table><tr><th>카드</th><th>들어갈 칸</th><th>까닭</th></tr>' + (g.items || []).map(it => '<tr><td>' + esc(it.text) + '</td><td>' + esc((g.bins || [])[it.bin]) + '</td><td>' + esc(it.why || '') + '</td></tr>').join('') + '</table>';
+  if (g.type === 'chain') gm = '<table><tr><th>빈칸 이름</th><th>들어갈 카드</th></tr>' + (g.slots || []).map((s, k) => '<tr><td>' + esc(s) + '</td><td>' + esc((g.parts || [])[k]) + '</td></tr>').join('') + '</table><div class="small">함정 카드: ' + (g.decoys || []).map(esc).join(', ') + '</div>';
+  if (g.type === 'adventure') gm = (g.scenes || []).map((s, i) => '<div class="item"><div class="qn">장면 ' + (i + 1) + '</div><div>' + esc(s.text) + '</div><ul class="opts">' + (s.choices || []).map(c => '<li class="' + (c.ok ? 'ok' : '') + '">' + esc(c.t) + (c.ok ? ' ✔' : '') + (c.fb ? '<div class="ex">→ ' + esc(c.fb) + '</div>' : '') + '</li>').join('') + '</ul></div>').join('');
+  if (g.type === 'rhythm') gm = '<div class="small">빠르기 ' + (g.bpm || 90) + ' BPM · 16칸 중 x 칸에서 두드림</div>' + (g.patterns || []).map((p, i) => '<div class="item"><div class="qn">리듬 ' + (i + 1) + ' · ' + esc(p.name) + '</div><div class="steps">' + [...(p.steps || '')].map((c, k) => '<i class="' + (c === 'x' ? 'x' : '') + (k % 4 === 0 ? ' b' : '') + '"></i>').join('') + '</div><div class="small">' + esc(p.about || '') + '</div></div>').join('');
+  const sm = (d.subject || {})[subj] || {};
+  const si = (sm.items || []).map((q, i) => {
+    let a = q.t === 'num' ? '<div class="ans">정답: ' + esc(q.a) + ' ' + esc(q.unit || '') + (q.tol ? ' (±' + q.tol + ' 허용)' : '') + '</div>'
+      : q.t === 'ox' ? '<div class="ans">정답: ' + (q.a ? '⭕' : '❌') + '</div>'
+      : '<ol class="opts">' + (q.o || []).map((o, k) => '<li class="' + (k === q.a ? 'ok' : '') + '">' + esc(o) + (k === q.a ? ' ✔' : '') + '</li>').join('') + '</ol>';
+    return '<div class="item"><div class="qn">' + (i + 1) + '. <span class="tag">' + ({ ox: 'O/X', mc: '선택', num: '숫자 입력' }[q.t] || q.t) + '</span> ' + esc(q.q) + '</div>' + a + (q.hint ? '<div class="ex">💡 틀렸을 때 힌트: ' + esc(q.hint) + '</div>' : '') + (q.ex ? '<div class="ex">풀이: ' + esc(q.ex) + '</div>' : '') + '</div>';
+  }).join('');
+  const w = sm.write || {};
+  const guide = gs => (gs || []).length ? '<ul class="guide">' + gs.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' : '';
+  const wr = w.parts ? (w.q ? '<div>' + esc(w.q) + '</div>' : '') + w.parts.map((p, k) => '<div class="item"><div class="qn">' + (k + 1) + '. ' + esc(p.q) + '</div>' + guide(p.guide) + '</div>').join('') + '<div class="small">질문마다 ' + (w.min || 20) + '자 이상</div>'
+    : '<div class="item"><div class="qn">' + esc(w.q) + '</div>' + guide(w.guide) + '<div class="small">' + (w.min || 50) + '자 이상</div></div>';
+  return '<section><h2>① 영화 이해 퀴즈 <span class="small">10문제 중 7개 이상 맞히면 통과 · 문제 순서와 4지선다 보기는 학생 화면에서 섞여요</span></h2>' + qz + '</section>'
+    + '<section><h2>② 게임 미션 · ' + esc(GN[g.type] || g.type) + '</h2><div class="item"><div class="qn">' + esc(g.title) + '</div><div>' + esc(g.intro || '') + '</div></div>' + gm + '</section>'
+    + '<section><h2>③ ' + esc(subj) + ' 미션 · ' + esc(sm.title || '') + '</h2>' + si + '<h3>✍️ 생각 쓰기</h3>' + wr + '</section>'
+    + '<section><h2>④ 나의 감상 <span class="small">(모든 영화 공통)</span></h2><div class="item">별점 · 기억에 남는 대사나 장면 · 소감 30자 이상</div></section>';
+}
+
+(function () {
+  const box = document.getElementById('check'); let d;
+  try { d = JSON.parse(document.getElementById('activity-data').textContent); }
+  catch (e) { box.innerHTML = '<div class="bad">⚠ 데이터(JSON) 문법 오류: ' + esc(e.message) + '<br>AI에게 "JSON 문법 오류를 고쳐 줘"라고 이 문장과 함께 보내 주세요.</div>'; return; }
+  const subj = d.review_subject || "교양";
+  const E = check(d, subj);
+  box.innerHTML = E.length ? '<div class="bad">⚠ 형식 검사에서 고칠 점 ' + E.length + '개<ul>' + E.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>이 목록을 AI에게 보여 주고 고쳐 달라고 해 주세요.</div>' : '<div class="ok-msg">✅ 형식 검사 통과 — 이대로 학생 사이트에 넣을 수 있어요</div>';
+  const m = document.getElementById('memo'); if (m) m.textContent = d.review_memo;
+  document.getElementById('view').innerHTML = render(d, subj);
+})();
+</script></body></html>

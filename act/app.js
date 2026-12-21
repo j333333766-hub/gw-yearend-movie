@@ -295,7 +295,7 @@ function checkPass() {
 
 /* ---------- ① 이해 퀴즈 ---------- */
 function quiz() {
-  const qs10 = S.m.quiz.map(q => q.t === 'mc' ? Object.assign({}, q, { order: shuffle(q.o.map((_, i) => i)) }) : q);
+  const qs10 = shuffle(S.m.quiz).map(q => q.t === 'mc' ? Object.assign({}, q, { order: shuffle(q.o.map((_, i) => i)) }) : q);
   const res = []; let i = 0;
   S.p.quiz.tries++; persist();
   top(S.m.title, '① 영화 이해 퀴즈 · ' + P.quiz + '개 이상 맞히면 통과');

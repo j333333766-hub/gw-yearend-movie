@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<!--
+  [AI에게] 이 파일은 학생 웹 활동지의 내용 데이터입니다. 고칠 곳은 아래 id="activity-data" 인 script 태그 안의 JSON뿐입니다.
+  화면은 그 JSON으로 저절로 그려지므로 HTML 본문이나 자바스크립트는 고치지 마세요. JSON 문법(따옴표·쉼표)을 꼭 지키고, 고친 점은 "review_memo"에 적으세요.
+-->
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>[수학] 히든 피겨스 활동지 검토</title><style>body{font-family:'Pretendard','맑은 고딕','Malgun Gothic',sans-serif;max-width:860px;margin:0 auto;padding:16px;color:#222;line-height:1.6;background:#fafafa}
+h1{font-size:1.5rem;margin:.2em 0}h2{font-size:1.15rem;margin:0 0 .6em;color:#1a64b7}h3{font-size:1rem;margin:1em 0 .4em}
+section,.box{background:#fff;border:1px solid #e3e3e3;border-radius:12px;padding:14px 16px;margin:14px 0}
+.item{border-top:1px dashed #ddd;padding:8px 0}.qn{font-weight:700}.tag{display:inline-block;font-size:.75rem;background:#eef4fb;color:#1a64b7;border-radius:6px;padding:0 6px;margin-right:4px;vertical-align:1px}
+.opts{margin:4px 0;padding-left:22px}.opts li.ok{color:#00843f;font-weight:700}.ans{color:#00843f;font-weight:700}.ex{color:#666;font-size:.92rem}.small{color:#777;font-size:.85rem;font-weight:400}
+table{border-collapse:collapse;width:100%;margin:6px 0}td,th{border:1px solid #ddd;padding:5px 8px;text-align:left;font-size:.95rem}th{background:#f3f6fa}
+.steps{display:flex;gap:3px;margin:4px 0}.steps i{width:18px;height:18px;border:1px solid #ccc;border-radius:3px}.steps i.x{background:#f4731c}.steps i.b{border:2px solid #555}
+.guide{margin:4px 0;padding-left:20px;color:#555;font-size:.92rem}.how{background:#fff8ec;border-color:#f8c37a}.how ol{padding-left:20px;margin:6px 0}
+.ok-msg{background:#e9f8ef;border:1px solid #8fd3a8;color:#0b6b33;border-radius:10px;padding:10px 14px;font-weight:700}.bad{background:#fdecec;border:1px solid #f0a3a3;color:#a11;border-radius:10px;padding:10px 14px}
+textarea{width:100%;box-sizing:border-box;height:200px;font-size:.9rem}button,.btn{display:inline-block;background:#1a64b7;color:#fff;border:0;border-radius:8px;padding:8px 14px;font-weight:700;cursor:pointer;text-decoration:none;font-size:.95rem}
+.btn.g{background:#00a363}.btn.o{background:#f4731c}.btn.w{background:#fff;color:#1a64b7;border:1px solid #1a64b7}
+@media print{.how,.noprint{display:none}}</style></head><body>
+<div class="small">구월중 2026 학년말 교과연계 프로그램 · 영화 활동지 검토용</div>
+<h1>[수학] 「히든 피겨스」 활동지</h1>
+<div class="small">Hidden Figures · 2016 · 127분 · 상영 12. 29.(화) · 1학년만 4~6교시</div>
+<div id="check"></div>
+<div class="box how noprint"><b>✏️ 고치는 방법</b>
+<ol>
+<li><b>AI로 고치기(추천)</b>: 이 파일을 ChatGPT·Gemini·Claude 등에 올리고, 아래 [AI에게 보낼 글]을 복사해 [요청] 칸만 바꿔 보내요.</li>
+<li>AI가 준 HTML 파일을 내려받아 <b>더블클릭해 열어 보세요.</b> 맨 위에 <b>✅ 형식 검사 통과</b>가 보이면 잘 고쳐진 거예요. ⚠가 보이면 그 문장을 AI에게 그대로 보여 주고 다시 고쳐 달라고 해요.</li>
+<li>고친 파일을 <b>아이스톡 쪽지로 조창현에게 회신</b>해 주세요(파일 이름은 바꾸지 않아도 돼요). 받은 뒤 학생 사이트에 반영합니다.</li>
+<li>AI 없이 고칠 점만 알려 주셔도 돼요: 쪽지에 "퀴즈 3번 ○○로 바꿔 주세요"처럼 적어 주세요.</li>
+</ol>
+<b>[AI에게 보낼 글]</b> <button onclick="navigator.clipboard.writeText(document.getElementById('pr').value).then(()=>this.textContent='복사됨 ✔')">복사하기</button>
+<textarea id="pr" readonly>첨부한 HTML 파일은 중학교 1·2학년이 영화 「히든 피겨스」를 본 뒤 휴대폰으로 하는 활동지예요. 저는 수학 교사입니다.
+아래 요청대로 고친 뒤, 고친 파일 전체를 HTML 파일로 다시 주세요.
+
+[요청] (여기에 고치고 싶은 점을 써 주세요. 예: ③ 교과 문제 2번을 ○○ 내용으로 바꿔 주세요 / 생각 쓰기 질문을 ○○로 바꿔 주세요)
+
+[지킬 규칙]
+1. 고칠 곳은 &lt;script type=&quot;application/json&quot; id=&quot;activity-data&quot;&gt; 안의 JSON 데이터뿐이에요. 다른 HTML·CSS·자바스크립트는 그대로 두세요.
+2. JSON 형식(키 이름, 따옴표, 쉼표)을 지켜 주세요. 퀴즈(quiz)는 정확히 10문제, 4지선다(mc)는 보기 4개, 정답 번호 a는 0부터 셉니다(첫 번째 보기 = 0).
+3. O/X 정답은 true/false, 숫자 문제(num)의 정답 a는 따옴표 없는 숫자예요.
+4. 중학교 1·2학년이 읽기 쉬운 말로, 영화에 실제로 나오는 내용만 써 주세요. 대사·가사는 아주 짧게만 인용해 주세요.
+5. 고친 점은 JSON의 &quot;review_memo&quot;에 한두 문장으로 적어 주세요.</textarea>
+<div class="small mt">학생 화면으로 직접 해 보기: <a href="https://j333333766-hub.github.io/gw-yearend-movie/act/?m=hidden&amp;s=%EC%88%98%ED%95%99" target="_blank">https://j333333766-hub.github.io/gw-yearend-movie/act/?m=hidden</a> (상영일 전에는 '선생님 미리 보기'에 대시보드 비밀번호)</div>
+</div>
+<div class="box"><b>📌 한 줄 소개(영화 카드):</b> 1961년 NASA, 로켓보다 먼저 계산이 날아올라야 했다! 연필과 칠판으로 우주선을 집에 데려온 숨은 수학자 세 사람을 만나요.</div>
+<div id="view"></div>
+<script type="application/json" id="activity-data">
+{
+ "key": "hidden",
+ "title": "히든 피겨스",
+ "en": "Hidden Figures",
+ "year": 2016,
+ "min": 127,
+ "subjects": [
+  "수학"
+ ],
+ "hook": "1961년 NASA, 로켓보다 먼저 계산이 날아올라야 했다! 연필과 칠판으로 우주선을 집에 데려온 숨은 수학자 세 사람을 만나요.",
+ "quiz": [
+  {
+   "t": "mc",
+   "q": "캐서린, 도로시, 메리가 NASA 랭글리 연구소에서 맡은 일은 무엇인가요?",
+   "o": [
+    "우주비행사 훈련",
+    "손으로 계산하는 '계산원(computer)'",
+    "로켓 조립",
+    "연구소 식당 운영"
+   ],
+   "a": 1,
+   "ex": "세 사람은 계산이 어디에 쓰이는지도 듣지 못한 채 계산만 하는 '계산원(computer)'으로 일했어요."
+  },
+  {
+   "t": "mc",
+   "q": "캐서린이 우주 임무 팀(해리슨의 팀)에 뽑힌 까닭은 무엇인가요?",
+   "o": [
+    "달리기 실력",
+    "해석기하학 실력",
+    "로켓 조립 경험",
+    "외국어 실력"
+   ],
+   "a": 1,
+   "ex": "해석기하학은 좌표와 식으로 도형을 다루는 수학이에요. 캐서린은 그 팀의 첫 흑인 여성이 되었어요. 뒷이야기: 팀장 알 해리슨은 여러 사람을 합쳐 만든 가상 인물이에요."
+  },
+  {
+   "t": "ox",
+   "q": "영화에서 캐서린은 일하는 건물에 쓸 수 있는 화장실이 없어서, 약 800 m(반 마일) 떨어진 '유색인' 화장실까지 다녀와야 했어요.",
+   "a": true,
+   "ex": "사정을 안 해리슨은 '유색인' 표지판을 부숴 버려요. 뒷이야기: 실제로 화장실 때문에 곤란을 겪은 사람은 메리였고, 캐서린은 그냥 백인용 화장실을 썼다고 해요."
+  },
+  {
+   "t": "mc",
+   "q": "메리가 NASA 엔지니어가 되려고 법정에서 판사에게 허락받은 일은 무엇인가요?",
+   "o": [
+    "백인만 다니던 고등학교의 야간 수업 듣기",
+    "다른 연구소로 옮기기",
+    "우주선 안에 직접 타 보기",
+    "월급 올려 받기"
+   ],
+   "a": 0,
+   "ex": "엔지니어가 되려면 수업을 더 들어야 했는데, 그 수업은 백인만 다니는 고등학교에 있었어요. 메리는 '첫 번째'가 되는 일의 의미를 말하며 판사를 설득해요. 뒷이야기: 실제 메리는 법정이 아니라 시에 요청해 허락받았어요."
+  },
+  {
+   "t": "mc",
+   "q": "도로시가 NASA에 들어온 전자 컴퓨터 'IBM 7090'에 대비해 스스로 공부한 것은 무엇인가요?",
+   "o": [
+    "타자 치기",
+    "프로그래밍 언어 포트란(FORTRAN)",
+    "자동차 운전",
+    "전기 배선 수리"
+   ],
+   "a": 1,
+   "ex": "도로시는 도서관에서 포트란 책을 구해 혼자 익히고, 동료 계산원들에게도 가르쳐요. 기계가 일자리를 가져갈 때, 기계를 다루는 법을 먼저 배운 거예요."
+  },
+  {
+   "t": "ox",
+   "q": "도로시는 프로그래밍 부서 책임자 자리를 제안받자 혼자만 그 부서로 옮겼어요.",
+   "a": false,
+   "ex": "도로시는 함께 공부한 동료 30명도 같이 옮겨 준다면 맡겠다고 해요. 함께 성장하는 길을 고른 거예요."
+  },
+  {
+   "t": "mc",
+   "q": "수석 엔지니어 스태퍼드가 캐서린에게 보고서에서 하라고 한 일은 무엇인가요?",
+   "o": [
+    "계산을 처음부터 다시 하라",
+    "보고서에서 캐서린의 이름을 빼라",
+    "보고서를 다른 말로 번역하라",
+    "보고서를 몰래 버려라"
+   ],
+   "a": 1,
+   "ex": "스태퍼드는 '계산원은 저자가 될 수 없다'며 이름을 빼게 했어요. 영화 끝에서 캐서린은 공동 저자로 인정받아요."
+  },
+  {
+   "t": "order",
+   "q": "일어난 순서대로 놓아 보세요",
+   "items": [
+    "캐서린이 우주 임무 팀에 배치된다",
+    "해리슨이 '유색인' 화장실 표지판을 부순다",
+    "캐서린이 IBM 컴퓨터의 착륙 좌표를 다시 확인한다",
+    "존 글렌의 우주선 프렌드십 7호가 무사히 내려온다"
+   ],
+   "ex": "팀 배치 → 화장실 차별 철폐 → 발사 날 좌표 확인 → 무사 귀환 순서예요."
+  },
+  {
+   "t": "mc",
+   "q": "발사 날, IBM 컴퓨터 계산이 맞지 않자 우주비행사 존 글렌이 '그 사람에게 숫자를 확인하게 해 달라'고 콕 집은 사람은 누구인가요?",
+   "o": [
+    "스태퍼드",
+    "캐서린",
+    "도로시",
+    "해리슨"
+   ],
+   "a": 1,
+   "ex": "캐서린은 착륙 좌표를 다시 계산해 관제실까지 들고 가요. 뒷이야기: 실제로도 글렌은 캐서린에게 컴퓨터 계산 확인을 부탁했다고 해요."
+  },
+  {
+   "t": "mc",
+   "q": "비행 중 열 방패가 헐거울 수 있다는 경고가 뜨자, 영화 속 관제 센터는 어떻게 했나요?",
+   "o": [
+    "계획대로 7바퀴를 다 돌았다",
+    "7바퀴 대신 3바퀴만 돌고 일찍 내려오게 했다",
+    "우주선을 우주에 그대로 두었다",
+    "다른 우주선을 보내 구조했다"
+   ],
+   "a": 1,
+   "ex": "영화에서는 3바퀴 뒤에 일찍 내려오게 하고, 프렌드십 7호는 무사히 내려와요. 뒷이야기: 실제 비행은 처음부터 3바퀴 계획이었다고 해요."
+  }
+ ],
+ "game": {
+  "type": "cipher",
+  "title": "발사 관제실 비밀번호를 찾아라",
+  "intro": "1962년 2월, 프렌드십 7호 발사 날! IBM 계산이 이상하다는 소식과 함께 관제실 문이 잠겼어요. 캐서린처럼 손으로 계산하고 한 번 더 확인해서 자물쇠 4개를 열어요.",
+  "locks": [
+   {
+    "clue": "🔒 1. 반 마일의 길\n캐서린의 책상에서 '유색인' 화장실까지는 약 800 m예요. 1분에 80 m씩 걷는다면, 한 번 다녀오는(갔다가 돌아오는) 데 몇 분이 걸릴까요? (숫자만)",
+    "hint": "다녀오면 800 m의 2배를 걸어요. 걸린 시간 = 걸은 거리 ÷ 1분에 걷는 거리",
+    "answer": "20",
+    "accept": [
+     "20분"
+    ],
+    "ok": "1600 m ÷ 80 = 20분! 하루에 여러 번이면…? 해리슨이 왜 표지판을 부쉈는지 알겠죠?"
+   },
+   {
+    "clue": "🔒 2. 카운트다운\n발사 순간을 0초라고 하면, 카운트다운을 시작한 때는 −10초예요. 지금은 발사하고 +25초가 된 순간! 카운트다운을 시작하고 모두 몇 초가 지났을까요? (숫자만)",
+    "hint": "(+25) − (−10)을 계산해요. 수직선에서 −10부터 +25까지 몇 칸인지 세어 봐도 돼요.",
+    "answer": "35",
+    "accept": [
+     "35초"
+    ],
+    "ok": "35초! 음수를 빼는 계산은 수직선 위의 거리로 생각하면 쉬워요."
+   },
+   {
+    "clue": "🔒 3. 착륙 지점이 다르다!\n좌표평면에서 IBM 컴퓨터가 계산한 착륙 지점은 (3, −2), 캐서린이 손으로 다시 계산한 지점은 (−1, −2)예요. 두 점은 몇 칸 떨어져 있을까요? (숫자만)",
+    "hint": "두 점의 y좌표가 같아요. x좌표 3과 −1 사이가 몇 칸인지 세어 봐요.",
+    "answer": "4",
+    "accept": [
+     "4칸"
+    ],
+    "ok": "4칸! 작은 차이 같아도 바다 위에서는 구조선이 엉뚱한 곳에서 기다릴 수 있어요."
+   },
+   {
+    "clue": "🔒 4. 마지막 확인\n프렌드십 7호는 지구를 3바퀴 돌았어요. 한 바퀴 도는 데 걸린 시간을 x분이라 하고, 궤도에 오르고 내려오는 데 25분이 더 걸렸다고 어림하면 비행은 모두 약 295분이에요. 3x + 25 = 295일 때 x는? (숫자만)",
+    "hint": "양변에서 25를 빼면 3x = 270, 그다음 양변을 3으로 나눠요.",
+    "answer": "90",
+    "accept": [
+     "90분"
+    ],
+    "ok": "x = 90! 실제로는 한 바퀴에 약 88분, 비행 전체는 약 4시간 55분이었어요. 관제실 문이 열렸어요. 발사!"
+   }
+  ]
+ },
+ "subject": {
+  "수학": {
+   "title": "캐서린처럼 계산하고, 한 번 더 확인하기",
+   "items": [
+    {
+     "t": "ox",
+     "q": "영화 속에서 '컴퓨터(computer)'는 기계만이 아니라, 손으로 계산하는 사람을 부르는 말로도 쓰였어요.",
+     "a": true,
+     "hint": "캐서린, 도로시, 메리가 처음에 어떤 이름으로 불렸는지 떠올려 봐요.",
+     "ex": "전자 컴퓨터가 널리 쓰이기 전에는 계산을 맡은 사람을 'computer(계산원)'라고 불렀어요."
+    },
+    {
+     "t": "mc",
+     "q": "좌표평면에서 점 A(−2, 3)에서 오른쪽으로 5칸, 아래로 4칸 움직인 점의 좌표는 무엇인가요?",
+     "o": [
+      "(3, 7)",
+      "(−7, −1)",
+      "(3, −1)",
+      "(−7, 7)"
+     ],
+     "a": 2,
+     "hint": "오른쪽은 x좌표에 더하고, 아래쪽은 y좌표에서 빼요.",
+     "ex": "x좌표는 −2 + 5 = 3, y좌표는 3 − 4 = −1이에요. 그래서 (3, −1)이에요."
+    },
+    {
+     "t": "num",
+     "q": "도로시와 함께 프로그래밍 부서로 옮긴 계산원은 30명이에요. 이들을 오전반과 오후반으로 나누었더니 오후반이 오전반보다 6명 많았다고 해 봐요(문제를 위해 꾸민 이야기예요). 오전반을 x명이라 하면 x + (x + 6) = 30이에요. 오전반은 몇 명일까요?",
+     "a": 12,
+     "tol": 0,
+     "unit": "명",
+     "hint": "x + (x + 6) = 2x + 6이에요. 2x + 6 = 30을 풀어요.",
+     "ex": "2x + 6 = 30 → 2x = 24 → x = 12. 확인: 오전반 12명 + 오후반 18명 = 30명 ✔"
+    },
+    {
+     "t": "mc",
+     "q": "캐서린은 답을 구하면 꼭 다시 확인했어요. 방정식 3x − 7 = 11의 해를 구하고, 직접 대입해서 확인해 보세요. 해는 무엇인가요?",
+     "o": [
+      "x = 2",
+      "x = 18",
+      "x = 4",
+      "x = 6"
+     ],
+     "a": 3,
+     "hint": "양변에 7을 더한 뒤 3으로 나눠요. 그다음 x 자리에 넣어 11이 나오는지 확인해요.",
+     "ex": "3x = 18 → x = 6. 확인: 3 × 6 − 7 = 11 ✔ (x = 4를 넣으면 5가 나와서 틀려요.)"
+    }
+   ],
+   "write": {
+    "q": "캐서린은 컴퓨터가 낸 착륙 좌표를 손으로 다시 확인했고, 덕분에 우주비행사가 무사히 돌아왔어요. ① 계산을 '한 번 더 확인하는 것'이 왜 중요한지 내 경험과 이어서 쓰고, ② 캐서린·도로시·메리 가운데 가장 인상 깊은 사람과 그 까닭을 써 보세요.",
+    "guide": [
+     "예시 첫 문장: '나는 시험에서 검산을 하지 않아 아는 문제를 틀린 적이 있다.'",
+     "계산이 조금만 틀렸다면 글렌에게 어떤 일이 생길 수 있었을까요?",
+     "예시 첫 문장: '내가 가장 인상 깊었던 사람은 도로시다. 왜냐하면…'",
+     "차별 속에서도 실력과 용기로 길을 연 장면을 떠올려 보세요."
+    ],
+    "min": 50
+   }
+  }
+ },
+ "review_subject": "수학",
+ "review_memo": ""
+}
+</script>
+<script>
+
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const GN = { match: '🃏 카드 짝 맞추기', cipher: '🔐 방탈출 자물쇠', sort: '🗂️ 분류하기', chain: '🔗 빈칸 사슬 잇기', adventure: '🧭 주인공이 되어 선택하기', rhythm: '🥁 리듬 따라 치기' };
+function check(d, subj) {
+  const E = [];
+  if (!Array.isArray(d.quiz) || d.quiz.length !== 10) E.push('퀴즈는 정확히 10문제여야 해요 (지금 ' + ((d.quiz || []).length) + '문제)');
+  (d.quiz || []).forEach((q, i) => {
+    const n = '퀴즈 ' + (i + 1) + '번: ';
+    if (!['ox', 'mc', 'order'].includes(q.t)) E.push(n + '종류(t)는 ox, mc, order 중 하나');
+    if (!q.q) E.push(n + '질문(q)이 비었어요');
+    if (q.t === 'ox' && typeof q.a !== 'boolean') E.push(n + 'O/X 정답(a)은 true 또는 false');
+    if (q.t === 'mc' && (!Array.isArray(q.o) || q.o.length !== 4 || !(q.a >= 0 && q.a <= 3))) E.push(n + '보기(o)는 4개, 정답(a)은 0~3 번호');
+    if (q.t === 'order' && (!Array.isArray(q.items) || q.items.length < 3 || new Set(q.items).size !== q.items.length)) E.push(n + '순서 카드(items)는 서로 다른 3개 이상');
+  });
+  const g = d.game || {};
+  const G = {
+    match: () => g.pairs?.length === 6 && new Set(g.pairs.flat()).size === 12 || '짝(pairs)은 정확히 6쌍, 12개 글자가 모두 달라야 해요',
+    cipher: () => g.locks?.length >= 3 && g.locks.every(l => l.clue && l.answer) || '자물쇠(locks)는 3개 이상, 단서(clue)와 정답(answer) 필요',
+    sort: () => g.bins?.length >= 2 && g.bins.length <= 3 && g.items?.length >= 6 && g.items.every(it => it.bin >= 0 && it.bin < g.bins.length) || '칸(bins) 2~3개, 카드(items) 6개 이상, 각 카드의 bin은 칸 번호(0부터)',
+    chain: () => g.slots?.length >= 3 && g.parts?.length === g.slots.length && new Set([...g.parts, ...(g.decoys || [])]).size === g.parts.length + (g.decoys || []).length || '빈칸(slots)과 정답 카드(parts) 수가 같고, 함정(decoys)과 겹치면 안 돼요',
+    adventure: () => g.scenes?.length >= 4 && g.scenes.every(s => s.choices?.filter(c => c.ok).length === 1) || '장면(scenes) 4개 이상, 장면마다 정답(ok:true) 선택지는 딱 1개',
+    rhythm: () => g.patterns?.length >= 1 && g.patterns.every(p => /^[x.]{16}$/.test(p.steps)) || '리듬(steps)은 x와 . 으로 된 16칸',
+  };
+  if (!G[g.type]) E.push('게임 종류(type)를 알 수 없어요: ' + g.type); else { const r = G[g.type](); if (r !== true) E.push('게임: ' + r); }
+  const sm = (d.subject || {})[subj];
+  if (!sm) E.push(subj + ' 교과 미션이 없어요');
+  else {
+    (sm.items || []).forEach((q, i) => { const n = '교과 문제 ' + (i + 1) + '번: ';
+      if (!['ox', 'mc', 'num'].includes(q.t)) E.push(n + '종류(t)는 ox, mc, num 중 하나');
+      if (q.t === 'num' && typeof q.a !== 'number') E.push(n + '숫자 정답(a)은 따옴표 없는 숫자');
+      if (q.t === 'mc' && (!Array.isArray(q.o) || q.o.length < 2 || !(q.a >= 0 && q.a < q.o.length))) E.push(n + '보기(o)와 정답 번호(a) 확인');
+      if (q.t === 'ox' && typeof q.a !== 'boolean') E.push(n + 'O/X 정답(a)은 true 또는 false'); });
+    const w = sm.write || {}; if (!w.q && !(w.parts?.length && w.parts.every(x => x.q))) E.push('생각 쓰기 질문(write)이 없어요');
+  }
+  return E;
+}
+function render(d, subj) {
+  const qz = (d.quiz || []).map((q, i) => {
+    let a = '';
+    if (q.t === 'ox') a = '<div class="ans">정답: ' + (q.a ? '⭕ 맞다' : '❌ 틀리다') + '</div>';
+    else if (q.t === 'mc') a = '<ol class="opts">' + (q.o || []).map((o, k) => '<li class="' + (k === q.a ? 'ok' : '') + '">' + esc(o) + (k === q.a ? ' ✔' : '') + '</li>').join('') + '</ol>';
+    else a = '<div class="small">바른 순서:</div><ol class="opts">' + (q.items || []).map(t => '<li>' + esc(t) + '</li>').join('') + '</ol>';
+    return '<div class="item"><div class="qn">' + (i + 1) + '. <span class="tag">' + ({ ox: 'O/X', mc: '4지선다', order: '순서 맞추기' }[q.t] || q.t) + '</span> ' + esc(q.q) + '</div>' + a + (q.ex ? '<div class="ex">해설: ' + esc(q.ex) + '</div>' : '') + '</div>';
+  }).join('');
+  const g = d.game || {}; let gm = '';
+  if (g.type === 'match') gm = '<table><tr><th>카드 1</th><th>짝 카드</th></tr>' + (g.pairs || []).map(p => '<tr><td>' + esc(p[0]) + '</td><td>' + esc(p[1]) + '</td></tr>').join('') + '</table>';
+  if (g.type === 'cipher') gm = (g.locks || []).map((l, i) => '<div class="item"><div class="qn">🔒 자물쇠 ' + (i + 1) + '</div><div>' + esc(l.clue) + '</div><div class="ans">정답: ' + esc(l.answer) + ((l.accept || []).length ? ' <span class="small">(이것도 정답: ' + l.accept.map(esc).join(', ') + ')</span>' : '') + '</div>' + (l.hint ? '<div class="ex">💡 힌트: ' + esc(l.hint) + '</div>' : '') + (l.ok ? '<div class="ex">열렸을 때: ' + esc(l.ok) + '</div>' : '') + '</div>').join('');
+  if (g.type === 'sort') gm = '<div class="small">칸: ' + (g.bins || []).map((b, k) => k + '=' + esc(b)).join(' · ') + '</div><table><tr><th>카드</th><th>들어갈 칸</th><th>까닭</th></tr>' + (g.items || []).map(it => '<tr><td>' + esc(it.text) + '</td><td>' + esc((g.bins || [])[it.bin]) + '</td><td>' + esc(it.why || '') + '</td></tr>').join('') + '</table>';
+  if (g.type === 'chain') gm = '<table><tr><th>빈칸 이름</th><th>들어갈 카드</th></tr>' + (g.slots || []).map((s, k) => '<tr><td>' + esc(s) + '</td><td>' + esc((g.parts || [])[k]) + '</td></tr>').join('') + '</table><div class="small">함정 카드: ' + (g.decoys || []).map(esc).join(', ') + '</div>';
+  if (g.type === 'adventure') gm = (g.scenes || []).map((s, i) => '<div class="item"><div class="qn">장면 ' + (i + 1) + '</div><div>' + esc(s.text) + '</div><ul class="opts">' + (s.choices || []).map(c => '<li class="' + (c.ok ? 'ok' : '') + '">' + esc(c.t) + (c.ok ? ' ✔' : '') + (c.fb ? '<div class="ex">→ ' + esc(c.fb) + '</div>' : '') + '</li>').join('') + '</ul></div>').join('');
+  if (g.type === 'rhythm') gm = '<div class="small">빠르기 ' + (g.bpm || 90) + ' BPM · 16칸 중 x 칸에서 두드림</div>' + (g.patterns || []).map((p, i) => '<div class="item"><div class="qn">리듬 ' + (i + 1) + ' · ' + esc(p.name) + '</div><div class="steps">' + [...(p.steps || '')].map((c, k) => '<i class="' + (c === 'x' ? 'x' : '') + (k % 4 === 0 ? ' b' : '') + '"></i>').join('') + '</div><div class="small">' + esc(p.about || '') + '</div></div>').join('');
+  const sm = (d.subject || {})[subj] || {};
+  const si = (sm.items || []).map((q, i) => {
+    let a = q.t === 'num' ? '<div class="ans">정답: ' + esc(q.a) + ' ' + esc(q.unit || '') + (q.tol ? ' (±' + q.tol + ' 허용)' : '') + '</div>'
+      : q.t === 'ox' ? '<div class="ans">정답: ' + (q.a ? '⭕' : '❌') + '</div>'
+      : '<ol class="opts">' + (q.o || []).map((o, k) => '<li class="' + (k === q.a ? 'ok' : '') + '">' + esc(o) + (k === q.a ? ' ✔' : '') + '</li>').join('') + '</ol>';
+    return '<div class="item"><div class="qn">' + (i + 1) + '. <span class="tag">' + ({ ox: 'O/X', mc: '선택', num: '숫자 입력' }[q.t] || q.t) + '</span> ' + esc(q.q) + '</div>' + a + (q.hint ? '<div class="ex">💡 틀렸을 때 힌트: ' + esc(q.hint) + '</div>' : '') + (q.ex ? '<div class="ex">풀이: ' + esc(q.ex) + '</div>' : '') + '</div>';
+  }).join('');
+  const w = sm.write || {};
+  const guide = gs => (gs || []).length ? '<ul class="guide">' + gs.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' : '';
+  const wr = w.parts ? (w.q ? '<div>' + esc(w.q) + '</div>' : '') + w.parts.map((p, k) => '<div class="item"><div class="qn">' + (k + 1) + '. ' + esc(p.q) + '</div>' + guide(p.guide) + '</div>').join('') + '<div class="small">질문마다 ' + (w.min || 20) + '자 이상</div>'
+    : '<div class="item"><div class="qn">' + esc(w.q) + '</div>' + guide(w.guide) + '<div class="small">' + (w.min || 50) + '자 이상</div></div>';
+  return '<section><h2>① 영화 이해 퀴즈 <span class="small">10문제 중 7개 이상 맞히면 통과 · 문제 순서와 4지선다 보기는 학생 화면에서 섞여요</span></h2>' + qz + '</section>'
+    + '<section><h2>② 게임 미션 · ' + esc(GN[g.type] || g.type) + '</h2><div class="item"><div class="qn">' + esc(g.title) + '</div><div>' + esc(g.intro || '') + '</div></div>' + gm + '</section>'
+    + '<section><h2>③ ' + esc(subj) + ' 미션 · ' + esc(sm.title || '') + '</h2>' + si + '<h3>✍️ 생각 쓰기</h3>' + wr + '</section>'
+    + '<section><h2>④ 나의 감상 <span class="small">(모든 영화 공통)</span></h2><div class="item">별점 · 기억에 남는 대사나 장면 · 소감 30자 이상</div></section>';
+}
+
+(function () {
+  const box = document.getElementById('check'); let d;
+  try { d = JSON.parse(document.getElementById('activity-data').textContent); }
+  catch (e) { box.innerHTML = '<div class="bad">⚠ 데이터(JSON) 문법 오류: ' + esc(e.message) + '<br>AI에게 "JSON 문법 오류를 고쳐 줘"라고 이 문장과 함께 보내 주세요.</div>'; return; }
+  const subj = d.review_subject || "수학";
+  const E = check(d, subj);
+  box.innerHTML = E.length ? '<div class="bad">⚠ 형식 검사에서 고칠 점 ' + E.length + '개<ul>' + E.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>이 목록을 AI에게 보여 주고 고쳐 달라고 해 주세요.</div>' : '<div class="ok-msg">✅ 형식 검사 통과 — 이대로 학생 사이트에 넣을 수 있어요</div>';
+  const m = document.getElementById('memo'); if (m) m.textContent = d.review_memo;
+  document.getElementById('view').innerHTML = render(d, subj);
+})();
+</script></body></html>

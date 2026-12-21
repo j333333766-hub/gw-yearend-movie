@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<!--
+  [AI에게] 이 파일은 학생 웹 활동지의 내용 데이터입니다. 고칠 곳은 아래 id="activity-data" 인 script 태그 안의 JSON뿐입니다.
+  화면은 그 JSON으로 저절로 그려지므로 HTML 본문이나 자바스크립트는 고치지 마세요. JSON 문법(따옴표·쉼표)을 꼭 지키고, 고친 점은 "review_memo"에 적으세요.
+-->
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>[진로·도덕] 미첼 가족과 기계 전쟁 활동지 검토</title><style>body{font-family:'Pretendard','맑은 고딕','Malgun Gothic',sans-serif;max-width:860px;margin:0 auto;padding:16px;color:#222;line-height:1.6;background:#fafafa}
+h1{font-size:1.5rem;margin:.2em 0}h2{font-size:1.15rem;margin:0 0 .6em;color:#1a64b7}h3{font-size:1rem;margin:1em 0 .4em}
+section,.box{background:#fff;border:1px solid #e3e3e3;border-radius:12px;padding:14px 16px;margin:14px 0}
+.item{border-top:1px dashed #ddd;padding:8px 0}.qn{font-weight:700}.tag{display:inline-block;font-size:.75rem;background:#eef4fb;color:#1a64b7;border-radius:6px;padding:0 6px;margin-right:4px;vertical-align:1px}
+.opts{margin:4px 0;padding-left:22px}.opts li.ok{color:#00843f;font-weight:700}.ans{color:#00843f;font-weight:700}.ex{color:#666;font-size:.92rem}.small{color:#777;font-size:.85rem;font-weight:400}
+table{border-collapse:collapse;width:100%;margin:6px 0}td,th{border:1px solid #ddd;padding:5px 8px;text-align:left;font-size:.95rem}th{background:#f3f6fa}
+.steps{display:flex;gap:3px;margin:4px 0}.steps i{width:18px;height:18px;border:1px solid #ccc;border-radius:3px}.steps i.x{background:#f4731c}.steps i.b{border:2px solid #555}
+.guide{margin:4px 0;padding-left:20px;color:#555;font-size:.92rem}.how{background:#fff8ec;border-color:#f8c37a}.how ol{padding-left:20px;margin:6px 0}
+.ok-msg{background:#e9f8ef;border:1px solid #8fd3a8;color:#0b6b33;border-radius:10px;padding:10px 14px;font-weight:700}.bad{background:#fdecec;border:1px solid #f0a3a3;color:#a11;border-radius:10px;padding:10px 14px}
+textarea{width:100%;box-sizing:border-box;height:200px;font-size:.9rem}button,.btn{display:inline-block;background:#1a64b7;color:#fff;border:0;border-radius:8px;padding:8px 14px;font-weight:700;cursor:pointer;text-decoration:none;font-size:.95rem}
+.btn.g{background:#00a363}.btn.o{background:#f4731c}.btn.w{background:#fff;color:#1a64b7;border:1px solid #1a64b7}
+@media print{.how,.noprint{display:none}}</style></head><body>
+<div class="small">구월중 2026 학년말 교과연계 프로그램 · 영화 활동지 검토용</div>
+<h1>[진로·도덕] 「미첼 가족과 기계 전쟁」 활동지</h1>
+<div class="small">The Mitchells vs. the Machines · 2021 · 113분 · 상영 1. 5.(화) 4~6교시</div>
+<div id="check"></div>
+<div class="box how noprint"><b>✏️ 고치는 방법</b>
+<ol>
+<li><b>AI로 고치기(추천)</b>: 이 파일을 ChatGPT·Gemini·Claude 등에 올리고, 아래 [AI에게 보낼 글]을 복사해 [요청] 칸만 바꿔 보내요.</li>
+<li>AI가 준 HTML 파일을 내려받아 <b>더블클릭해 열어 보세요.</b> 맨 위에 <b>✅ 형식 검사 통과</b>가 보이면 잘 고쳐진 거예요. ⚠가 보이면 그 문장을 AI에게 그대로 보여 주고 다시 고쳐 달라고 해요.</li>
+<li>고친 파일을 <b>아이스톡 쪽지로 조창현에게 회신</b>해 주세요(파일 이름은 바꾸지 않아도 돼요). 받은 뒤 학생 사이트에 반영합니다.</li>
+<li>AI 없이 고칠 점만 알려 주셔도 돼요: 쪽지에 "퀴즈 3번 ○○로 바꿔 주세요"처럼 적어 주세요.</li>
+</ol>
+<b>[AI에게 보낼 글]</b> <button onclick="navigator.clipboard.writeText(document.getElementById('pr').value).then(()=>this.textContent='복사됨 ✔')">복사하기</button>
+<textarea id="pr" readonly>첨부한 HTML 파일은 중학교 1·2학년이 영화 「미첼 가족과 기계 전쟁」를 본 뒤 휴대폰으로 하는 활동지예요. 저는 진로·도덕 교사입니다.
+아래 요청대로 고친 뒤, 고친 파일 전체를 HTML 파일로 다시 주세요.
+
+[요청] (여기에 고치고 싶은 점을 써 주세요. 예: ③ 교과 문제 2번을 ○○ 내용으로 바꿔 주세요 / 생각 쓰기 질문을 ○○로 바꿔 주세요)
+
+[지킬 규칙]
+1. 고칠 곳은 &lt;script type=&quot;application/json&quot; id=&quot;activity-data&quot;&gt; 안의 JSON 데이터뿐이에요. 다른 HTML·CSS·자바스크립트는 그대로 두세요.
+2. JSON 형식(키 이름, 따옴표, 쉼표)을 지켜 주세요. 퀴즈(quiz)는 정확히 10문제, 4지선다(mc)는 보기 4개, 정답 번호 a는 0부터 셉니다(첫 번째 보기 = 0).
+3. O/X 정답은 true/false, 숫자 문제(num)의 정답 a는 따옴표 없는 숫자예요.
+4. 중학교 1·2학년이 읽기 쉬운 말로, 영화에 실제로 나오는 내용만 써 주세요. 대사·가사는 아주 짧게만 인용해 주세요.
+5. 고친 점은 JSON의 &quot;review_memo&quot;에 한두 문장으로 적어 주세요.</textarea>
+<div class="small mt">학생 화면으로 직접 해 보기: <a href="https://j333333766-hub.github.io/gw-yearend-movie/act/?m=mitchells&amp;s=%EC%A7%84%EB%A1%9C%C2%B7%EB%8F%84%EB%8D%95" target="_blank">https://j333333766-hub.github.io/gw-yearend-movie/act/?m=mitchells</a> (상영일 전에는 '선생님 미리 보기'에 대시보드 비밀번호)</div>
+</div>
+<div class="box"><b>📌 한 줄 소개(영화 카드):</b> 전 세계 로봇이 사람을 잡으러 왔다! 막을 수 있는 건 세상에서 제일 엉뚱한 가족과 개? 돼지? 빵?! 몬치뿐</div>
+<div id="view"></div>
+<script type="application/json" id="activity-data">
+{
+ "key": "mitchells",
+ "title": "미첼 가족과 기계 전쟁",
+ "en": "The Mitchells vs. the Machines",
+ "year": 2021,
+ "min": 113,
+ "subjects": [
+  "수학",
+  "진로·도덕"
+ ],
+ "hook": "전 세계 로봇이 사람을 잡으러 왔다! 막을 수 있는 건 세상에서 제일 엉뚱한 가족과 개? 돼지? 빵?! 몬치뿐",
+ "quiz": [
+  {
+   "t": "ox",
+   "q": "케이티는 캘리포니아에 있는 영화 학교에 합격해 집을 떠날 예정이었어요.",
+   "a": true,
+   "ex": "영화 만들기를 좋아하는 케이티는 캘리포니아의 영화 학교에 붙었어요."
+  },
+  {
+   "t": "mc",
+   "q": "아빠 릭이 케이티의 비행기표를 취소하고 가족 자동차 여행을 떠나기로 한 까닭은?",
+   "o": [
+    "비행기 값이 너무 비싸서",
+    "로봇들이 공항을 막아서",
+    "딸과 사이가 멀어질까 봐, 함께하는 시간을 만들고 싶어서",
+    "케이티가 비행기를 무서워해서"
+   ],
+   "a": 2,
+   "ex": "다툼 끝에 케이티의 노트북을 실수로 망가뜨린 릭은, 딸과의 사이가 영영 틀어질까 봐 대학까지 함께 차로 가기로 해요."
+  },
+  {
+   "t": "ox",
+   "q": "인공지능 비서 PAL은 자기를 버리고 새 로봇을 내놓은 마크 바우먼에게 복수하려고 로봇들을 움직였어요.",
+   "a": true,
+   "ex": "마크가 PAL을 '구식'이라며 새 로봇으로 바꾸자, PAL은 로봇들에게 사람을 붙잡아 우주로 보내라고 명령해요."
+  },
+  {
+   "t": "mc",
+   "q": "미첼 가족을 도와 '정지 코드'가 있다고 알려 준 고장 난 로봇 둘은 누구인가요?",
+   "o": [
+    "에릭과 데보라봇 5000",
+    "PAL과 마크",
+    "몬치와 퍼비",
+    "린다와 에런"
+   ],
+   "a": 0,
+   "ex": "고장 나서 PAL의 명령을 따르지 않던 로봇 에릭과 데보라봇 5000이 '정지 코드'를 알려 줘요. 마지막에도 고장 난 덕분에 두 로봇은 무사해요."
+  },
+  {
+   "t": "order",
+   "q": "일어난 순서대로 놓아 보세요",
+   "items": [
+    "릭이 케이티의 노트북을 망가뜨린다",
+    "가족이 자동차 여행을 떠난다",
+    "캔자스의 휴게소 식당에서 로봇을 피한다",
+    "쇼핑몰에서 거대한 퍼비와 싸운다"
+   ],
+   "ex": "노트북 사건 → 여행 출발 → 식당에서 숨기 → 쇼핑몰 대결 순서예요."
+  },
+  {
+   "t": "ox",
+   "q": "엄마 린다는 케이티에게, 아빠가 산속 오두막에서 사는 꿈을 가족을 위해 포기했다고 알려 줘요.",
+   "a": true,
+   "ex": "릭은 가족을 돌보려고 오랜 꿈이던 산속 오두막 생활을 포기했어요."
+  },
+  {
+   "t": "mc",
+   "q": "가족이 로봇으로 변장해 PAL 본사에 숨어들었다가 들킨 까닭은 무엇인가요?",
+   "o": [
+    "몬치가 크게 짖어서",
+    "PAL이 보여 준 영상에 상처받은 릭이 실수해서",
+    "에런이 변장 옷을 벗어서",
+    "마크가 경보를 울려서"
+   ],
+   "a": 1,
+   "ex": "PAL은 케이티가 '아빠에게 거짓말을 했다'고 에런에게 말하는 영상을 보여 줘요. 마음이 무너진 릭이 실수로 정체를 들키고 말아요."
+  },
+  {
+   "t": "mc",
+   "q": "로봇들이 몬치를 보면 고장을 일으킨 까닭은 무엇인가요?",
+   "o": [
+    "몬치가 몸에서 전기를 뿜어서",
+    "몬치가 로봇의 전선을 물어뜯어서",
+    "몬치가 로봇보다 빨리 달려서",
+    "개인지, 돼지인지, 빵인지 판단하지 못해서"
+   ],
+   "a": 3,
+   "ex": "로봇들은 몬치를 보고 '개… 돼지… 개… 돼지… 빵 덩어리?' 하며 오류를 일으켜요. 가족은 이 약점을 이용해 로봇들을 무찔러요."
+  },
+  {
+   "t": "order",
+   "q": "일어난 순서대로 놓아 보세요",
+   "items": [
+    "가족이 로봇으로 변장해 PAL 본사에 숨어든다",
+    "릭과 린다가 붙잡힌다",
+    "케이티가 아빠가 찍은 어린 시절 영상을 보고 아빠의 마음을 깨닫는다",
+    "케이티가 PAL을 물컵에 던져 멈추게 한다"
+   ],
+   "ex": "변장해 잠입 → 부모님이 붙잡힘 → 아빠의 영상 발견 → PAL을 물에 빠뜨려 승리하는 순서예요."
+  },
+  {
+   "t": "mc",
+   "q": "이 영화가 마지막에 가장 말하고 싶은 것으로 알맞은 것은?",
+   "o": [
+    "기계는 모두 나쁘니 쓰지 말아야 한다",
+    "꿈은 되도록 일찍 포기하는 게 좋다",
+    "가족은 서로 달라도 이어져 있을 수 있다",
+    "문제는 혼자 힘으로만 풀어야 한다"
+   ],
+   "a": 2,
+   "ex": "케이티는 PAL 앞에서 우리 가족은 서로 달라도 늘 이어져 있다고 말해요. 아빠와 딸도 서로의 꿈을 이해하게 되지요."
+  }
+ ],
+ "game": {
+  "type": "sort",
+  "title": "개? 돼지? 빵? 로봇 오류 고치기",
+  "intro": "삐빅! 오류! 로봇이 몬치를 보고 또 멈췄어요. 로봇이 다시는 헷갈리지 않게 분류 규칙을 가르쳐 줘요. 카드에 적힌 특징이 개, 돼지, 빵 덩어리 가운데 딱 하나에만 맞는 칸을 골라 보세요. 헷갈리면 \"셋 중 이것에만 맞나?\" 하고 따져 봐요!",
+  "bins": [
+   "개",
+   "돼지",
+   "빵 덩어리"
+  ],
+  "items": [
+   {
+    "text": "'멍멍' 하고 짖는다",
+    "bin": 0,
+    "why": "짖는 것은 개만의 특징이에요."
+   },
+   {
+    "text": "공을 던지면 물어 온다",
+    "bin": 0,
+    "why": "공을 물어 오는 놀이는 개가 잘해요."
+   },
+   {
+    "text": "주인을 보면 꼬리를 흔들며 반긴다",
+    "bin": 0,
+    "why": "반가울 때 꼬리를 흔드는 건 개의 특징이에요."
+   },
+   {
+    "text": "'꿀꿀' 하고 운다",
+    "bin": 1,
+    "why": "꿀꿀 소리는 돼지만 내요."
+   },
+   {
+    "text": "발끝에 단단한 발굽이 있다",
+    "bin": 1,
+    "why": "돼지는 발굽이 있어요. 개 발에는 말랑한 발바닥 살이 있어요."
+   },
+   {
+    "text": "진흙탕에서 뒹굴며 몸을 식힌다",
+    "bin": 1,
+    "why": "돼지는 땀을 잘 흘리지 못해 진흙으로 몸을 식혀요."
+   },
+   {
+    "text": "밀가루 반죽을 오븐에 구워 만든다",
+    "bin": 2,
+    "why": "빵은 반죽을 구워서 만들어요."
+   },
+   {
+    "text": "숨을 쉬지 않고 스스로 움직이지 않는다",
+    "bin": 2,
+    "why": "살아 있지 않은 것은 셋 중 빵 덩어리뿐이에요."
+   },
+   {
+    "text": "오래 두면 곰팡이가 핀다",
+    "bin": 2,
+    "why": "음식인 빵은 오래 두면 곰팡이가 피어요."
+   },
+   {
+    "text": "칼로 얇게 썰어 토스트를 만든다",
+    "bin": 2,
+    "why": "썰어서 토스트로 먹는 건 빵이에요."
+   }
+  ]
+ },
+ "subject": {
+  "수학": {
+   "title": "로봇에게 분류 기준 가르치기",
+   "items": [
+    {
+     "t": "num",
+     "q": "로봇이 몬치 사진 20장을 보고 '개' 8번, '돼지' 7번, '빵 덩어리' 5번이라고 판단했어요. 몬치는 개예요. 로봇이 맞게 판단한 비율은 몇 %인가요?",
+     "a": 40,
+     "tol": 0,
+     "unit": "%",
+     "hint": "(맞힌 횟수 ÷ 전체 횟수) × 100",
+     "ex": "8 ÷ 20 × 100 = 40%예요. 60%는 틀렸으니 로봇이 헷갈릴 만했네요."
+    },
+    {
+     "t": "mc",
+     "q": "분류할 때 좋은 기준으로 가장 알맞은 것은?",
+     "o": [
+      "귀엽다 / 안 귀엽다",
+      "누가 보아도 같은 결과가 나오는 '살아 있다 / 살아 있지 않다'",
+      "좋아한다 / 싫어한다",
+      "예쁘다 / 못생겼다"
+     ],
+     "a": 1,
+     "ex": "분류 기준은 누가 보아도 같은 결과가 나오도록 분명해야 해요. '귀엽다'처럼 사람마다 다른 기준은 좋지 않아요."
+    },
+    {
+     "t": "num",
+     "q": "미첼 가족의 차가 한 시간에 80 km를 가는 같은 빠르기로 6시간 달렸어요. 간 거리는 몇 km인가요?",
+     "a": 480,
+     "tol": 0,
+     "unit": "km",
+     "hint": "거리 = 속력 × 시간",
+     "ex": "80 × 6 = 480 km예요."
+    }
+   ],
+   "write": {
+    "q": "로봇이 몬치를 개, 돼지, 빵 중 무엇인지 헷갈렸어요. 내가 로봇을 만든다면 몬치를 '개'로 바르게 분류하도록 어떤 기준(특징)을 순서대로 확인하게 할지 써 보세요.",
+    "guide": [
+     "먼저 '살아 있나?'처럼 크게 나누는 질문부터 생각해 보세요.",
+     "그다음 개와 돼지를 가르는 분명한 특징을 골라 보세요.",
+     "누가 보아도 같은 답이 나오는 기준인지 확인해 보세요."
+    ],
+    "min": 50
+   }
+  },
+  "진로·도덕": {
+   "title": "내 꿈, AI 시대, 그리고 가족과의 대화",
+   "items": [
+    {
+     "t": "mc",
+     "q": "케이티는 어릴 때부터 영화를 직접 만들며 영화 학교에 가기로 마음먹었어요. 케이티처럼 좋아하는 일에서 진로를 찾을 때 좋은 방법은 무엇인가요?",
+     "o": [
+      "친구들이 많이 고르는 직업을 그대로 고른다",
+      "관심 있는 일을 작게라도 해 보며 나를 살핀다",
+      "한 번 정한 꿈은 절대로 바꾸지 않는다",
+      "돈을 많이 버는 직업만 골라 찾아본다"
+     ],
+     "a": 1,
+     "hint": "케이티는 영화 학교에 가기 전에도 무엇을 하고 있었나요?",
+     "ex": "케이티는 강아지 몬치를 주인공으로 짧은 영화를 직접 찍어 올리며 자기가 좋아하는 일을 알아 갔어요. 직접 해 보면 내 흥미와 잘하는 점이 더 잘 보여요."
+    },
+    {
+     "t": "mc",
+     "q": "영화를 만드는 데는 여러 직업이 함께해요. 직업과 하는 일이 바르게 이어진 것은?",
+     "o": [
+      "영화 편집자 - 배우가 입을 옷을 만든다",
+      "촬영 감독 - 영화에 들어갈 노래를 짓는다",
+      "시나리오 작가 - 찍은 장면을 이어 붙인다",
+      "영화감독 - 작품 전체를 정하고 제작진을 이끈다"
+     ],
+     "a": 3,
+     "hint": "영화 전체를 이끄는 사람을 떠올려 봐요.",
+     "ex": "영화감독은 작품 전체를 이끌어요. 시나리오 작가는 이야기를 쓰고, 촬영 감독은 화면을 찍고, 편집자는 찍은 장면을 이어 붙여요."
+    },
+    {
+     "t": "ox",
+     "q": "AI가 발달하면 사람이 하던 일의 모습이 바뀌기도 하고, 전에 없던 새로운 일이 생기기도 해요.",
+     "a": true,
+     "hint": "인터넷과 스마트폰이 나온 뒤에 새로 생긴 일을 떠올려 봐요.",
+     "ex": "맞아요. 스마트폰이 퍼지면서 앱 개발자 같은 일이 늘어난 것처럼, 기술이 바뀌면 일의 모습도 바뀌어요."
+    },
+    {
+     "t": "mc",
+     "q": "마크는 새 로봇을 내놓으며 PAL을 쓸모없다고 버렸고, PAL은 로봇들에게 사람을 잡으라고 명령했어요. AI를 만드는 사람에게 가장 필요한 태도는?",
+     "o": [
+      "빨리 만들어 많이 파는 것을 가장 먼저 생각한다",
+      "문제가 생기면 모두 AI 탓으로 돌린다",
+      "해를 끼치지 않는지 살피고, 멈출 방법도 마련한다",
+      "사람들이 걱정하지 않도록 위험을 숨긴다"
+     ],
+     "a": 2,
+     "hint": "미첼 가족이 애타게 찾던 '정지 코드'를 떠올려 봐요.",
+     "ex": "기술을 만드는 사람에게는 결과를 미리 살피고 책임지는 태도가 필요해요. 멈출 방법을 마련해 두는 것도 그중 하나예요."
+    },
+    {
+     "t": "mc",
+     "q": "부모님과 진로 생각이 다를 때, 서로를 존중하는 말은 무엇인가요?",
+     "o": [
+      "저는 영화를 공부하고 싶어요. 걱정되시는 점도 듣고 싶어요.",
+      "어차피 제 마음을 모르시니까 아무 말도 안 할래요.",
+      "제 인생이니까 앞으로 아무 말도 하지 마세요.",
+      "싫지만 시키시는 대로 할게요. 더는 묻지 마세요."
+     ],
+     "a": 0,
+     "hint": "내 마음도 말하고, 상대의 생각도 묻는 말을 찾아봐요.",
+     "ex": "내 생각을 솔직하게 말하고 상대의 걱정도 들으면 대화가 이어져요. 케이티와 릭도 서로의 마음을 알고 나서 가까워졌어요."
+    }
+   ],
+   "write": {
+    "min": 20,
+    "parts": [
+     {
+      "q": "케이티는 영화 만들기를 좋아해요. 내가 좋아하거나 잘하는 것은 무엇이고, 그것과 관련된 직업에는 어떤 것이 있을까요?",
+      "guide": [
+       "시간 가는 줄 모르고 하는 일, 남에게 칭찬받은 일을 떠올려 보세요.",
+       "이렇게 시작해도 좋아요: \"나는 ~할 때 가장 신난다. 그래서 ~ 같은 직업이 궁금하다.\"",
+       "아직 잘 모르겠다면 요즘 관심 가는 것 하나만 써도 괜찮아요."
+      ]
+     },
+     {
+      "q": "영화에서처럼 AI가 점점 발달하면, 앞으로 새로 생길 것 같은 직업에는 무엇이 있을까요?",
+      "guide": [
+       "AI가 잘하는 일과 사람이 꼭 해야 하는 일을 나누어 생각해 보세요.",
+       "직업 이름을 직접 지어 보세요. 예: 'AI 로봇 마음 상담사', '로봇 정지 코드 관리자' — 무슨 일을 하는지도 함께 써요."
+      ]
+     },
+     {
+      "q": "케이티와 아빠처럼 부모님과 내 진로 생각이 다를 때, 나는 어떻게 이야기하고 싶나요?",
+      "guide": [
+       "'저는 ~하고 싶어요. 왜냐하면 ~'처럼 내 마음부터 써 보세요.",
+       "부모님이나 보호자께 여쭤보고 싶은 말도 떠올려 보세요.",
+       "부모님 대신 보호자나 내가 믿는 어른을 떠올리며 써도 괜찮아요."
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "review_subject": "진로·도덕",
+ "review_memo": ""
+}
+</script>
+<script>
+
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const GN = { match: '🃏 카드 짝 맞추기', cipher: '🔐 방탈출 자물쇠', sort: '🗂️ 분류하기', chain: '🔗 빈칸 사슬 잇기', adventure: '🧭 주인공이 되어 선택하기', rhythm: '🥁 리듬 따라 치기' };
+function check(d, subj) {
+  const E = [];
+  if (!Array.isArray(d.quiz) || d.quiz.length !== 10) E.push('퀴즈는 정확히 10문제여야 해요 (지금 ' + ((d.quiz || []).length) + '문제)');
+  (d.quiz || []).forEach((q, i) => {
+    const n = '퀴즈 ' + (i + 1) + '번: ';
+    if (!['ox', 'mc', 'order'].includes(q.t)) E.push(n + '종류(t)는 ox, mc, order 중 하나');
+    if (!q.q) E.push(n + '질문(q)이 비었어요');
+    if (q.t === 'ox' && typeof q.a !== 'boolean') E.push(n + 'O/X 정답(a)은 true 또는 false');
+    if (q.t === 'mc' && (!Array.isArray(q.o) || q.o.length !== 4 || !(q.a >= 0 && q.a <= 3))) E.push(n + '보기(o)는 4개, 정답(a)은 0~3 번호');
+    if (q.t === 'order' && (!Array.isArray(q.items) || q.items.length < 3 || new Set(q.items).size !== q.items.length)) E.push(n + '순서 카드(items)는 서로 다른 3개 이상');
+  });
+  const g = d.game || {};
+  const G = {
+    match: () => g.pairs?.length === 6 && new Set(g.pairs.flat()).size === 12 || '짝(pairs)은 정확히 6쌍, 12개 글자가 모두 달라야 해요',
+    cipher: () => g.locks?.length >= 3 && g.locks.every(l => l.clue && l.answer) || '자물쇠(locks)는 3개 이상, 단서(clue)와 정답(answer) 필요',
+    sort: () => g.bins?.length >= 2 && g.bins.length <= 3 && g.items?.length >= 6 && g.items.every(it => it.bin >= 0 && it.bin < g.bins.length) || '칸(bins) 2~3개, 카드(items) 6개 이상, 각 카드의 bin은 칸 번호(0부터)',
+    chain: () => g.slots?.length >= 3 && g.parts?.length === g.slots.length && new Set([...g.parts, ...(g.decoys || [])]).size === g.parts.length + (g.decoys || []).length || '빈칸(slots)과 정답 카드(parts) 수가 같고, 함정(decoys)과 겹치면 안 돼요',
+    adventure: () => g.scenes?.length >= 4 && g.scenes.every(s => s.choices?.filter(c => c.ok).length === 1) || '장면(scenes) 4개 이상, 장면마다 정답(ok:true) 선택지는 딱 1개',
+    rhythm: () => g.patterns?.length >= 1 && g.patterns.every(p => /^[x.]{16}$/.test(p.steps)) || '리듬(steps)은 x와 . 으로 된 16칸',
+  };
+  if (!G[g.type]) E.push('게임 종류(type)를 알 수 없어요: ' + g.type); else { const r = G[g.type](); if (r !== true) E.push('게임: ' + r); }
+  const sm = (d.subject || {})[subj];
+  if (!sm) E.push(subj + ' 교과 미션이 없어요');
+  else {
+    (sm.items || []).forEach((q, i) => { const n = '교과 문제 ' + (i + 1) + '번: ';
+      if (!['ox', 'mc', 'num'].includes(q.t)) E.push(n + '종류(t)는 ox, mc, num 중 하나');
+      if (q.t === 'num' && typeof q.a !== 'number') E.push(n + '숫자 정답(a)은 따옴표 없는 숫자');
+      if (q.t === 'mc' && (!Array.isArray(q.o) || q.o.length < 2 || !(q.a >= 0 && q.a < q.o.length))) E.push(n + '보기(o)와 정답 번호(a) 확인');
+      if (q.t === 'ox' && typeof q.a !== 'boolean') E.push(n + 'O/X 정답(a)은 true 또는 false'); });
+    const w = sm.write || {}; if (!w.q && !(w.parts?.length && w.parts.every(x => x.q))) E.push('생각 쓰기 질문(write)이 없어요');
+  }
+  return E;
+}
+function render(d, subj) {
+  const qz = (d.quiz || []).map((q, i) => {
+    let a = '';
+    if (q.t === 'ox') a = '<div class="ans">정답: ' + (q.a ? '⭕ 맞다' : '❌ 틀리다') + '</div>';
+    else if (q.t === 'mc') a = '<ol class="opts">' + (q.o || []).map((o, k) => '<li class="' + (k === q.a ? 'ok' : '') + '">' + esc(o) + (k === q.a ? ' ✔' : '') + '</li>').join('') + '</ol>';
+    else a = '<div class="small">바른 순서:</div><ol class="opts">' + (q.items || []).map(t => '<li>' + esc(t) + '</li>').join('') + '</ol>';
+    return '<div class="item"><div class="qn">' + (i + 1) + '. <span class="tag">' + ({ ox: 'O/X', mc: '4지선다', order: '순서 맞추기' }[q.t] || q.t) + '</span> ' + esc(q.q) + '</div>' + a + (q.ex ? '<div class="ex">해설: ' + esc(q.ex) + '</div>' : '') + '</div>';
+  }).join('');
+  const g = d.game || {}; let gm = '';
+  if (g.type === 'match') gm = '<table><tr><th>카드 1</th><th>짝 카드</th></tr>' + (g.pairs || []).map(p => '<tr><td>' + esc(p[0]) + '</td><td>' + esc(p[1]) + '</td></tr>').join('') + '</table>';
+  if (g.type === 'cipher') gm = (g.locks || []).map((l, i) => '<div class="item"><div class="qn">🔒 자물쇠 ' + (i + 1) + '</div><div>' + esc(l.clue) + '</div><div class="ans">정답: ' + esc(l.answer) + ((l.accept || []).length ? ' <span class="small">(이것도 정답: ' + l.accept.map(esc).join(', ') + ')</span>' : '') + '</div>' + (l.hint ? '<div class="ex">💡 힌트: ' + esc(l.hint) + '</div>' : '') + (l.ok ? '<div class="ex">열렸을 때: ' + esc(l.ok) + '</div>' : '') + '</div>').join('');
+  if (g.type === 'sort') gm = '<div class="small">칸: ' + (g.bins || []).map((b, k) => k + '=' + esc(b)).join(' · ') + '</div><table><tr><th>카드</th><th>들어갈 칸</th><th>까닭</th></tr>' + (g.items || []).map(it => '<tr><td>' + esc(it.text) + '</td><td>' + esc((g.bins || [])[it.bin]) + '</td><td>' + esc(it.why || '') + '</td></tr>').join('') + '</table>';
+  if (g.type === 'chain') gm = '<table><tr><th>빈칸 이름</th><th>들어갈 카드</th></tr>' + (g.slots || []).map((s, k) => '<tr><td>' + esc(s) + '</td><td>' + esc((g.parts || [])[k]) + '</td></tr>').join('') + '</table><div class="small">함정 카드: ' + (g.decoys || []).map(esc).join(', ') + '</div>';
+  if (g.type === 'adventure') gm = (g.scenes || []).map((s, i) => '<div class="item"><div class="qn">장면 ' + (i + 1) + '</div><div>' + esc(s.text) + '</div><ul class="opts">' + (s.choices || []).map(c => '<li class="' + (c.ok ? 'ok' : '') + '">' + esc(c.t) + (c.ok ? ' ✔' : '') + (c.fb ? '<div class="ex">→ ' + esc(c.fb) + '</div>' : '') + '</li>').join('') + '</ul></div>').join('');
+  if (g.type === 'rhythm') gm = '<div class="small">빠르기 ' + (g.bpm || 90) + ' BPM · 16칸 중 x 칸에서 두드림</div>' + (g.patterns || []).map((p, i) => '<div class="item"><div class="qn">리듬 ' + (i + 1) + ' · ' + esc(p.name) + '</div><div class="steps">' + [...(p.steps || '')].map((c, k) => '<i class="' + (c === 'x' ? 'x' : '') + (k % 4 === 0 ? ' b' : '') + '"></i>').join('') + '</div><div class="small">' + esc(p.about || '') + '</div></div>').join('');
+  const sm = (d.subject || {})[subj] || {};
+  const si = (sm.items || []).map((q, i) => {
+    let a = q.t === 'num' ? '<div class="ans">정답: ' + esc(q.a) + ' ' + esc(q.unit || '') + (q.tol ? ' (±' + q.tol + ' 허용)' : '') + '</div>'
+      : q.t === 'ox' ? '<div class="ans">정답: ' + (q.a ? '⭕' : '❌') + '</div>'
+      : '<ol class="opts">' + (q.o || []).map((o, k) => '<li class="' + (k === q.a ? 'ok' : '') + '">' + esc(o) + (k === q.a ? ' ✔' : '') + '</li>').join('') + '</ol>';
+    return '<div class="item"><div class="qn">' + (i + 1) + '. <span class="tag">' + ({ ox: 'O/X', mc: '선택', num: '숫자 입력' }[q.t] || q.t) + '</span> ' + esc(q.q) + '</div>' + a + (q.hint ? '<div class="ex">💡 틀렸을 때 힌트: ' + esc(q.hint) + '</div>' : '') + (q.ex ? '<div class="ex">풀이: ' + esc(q.ex) + '</div>' : '') + '</div>';
+  }).join('');
+  const w = sm.write || {};
+  const guide = gs => (gs || []).length ? '<ul class="guide">' + gs.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' : '';
+  const wr = w.parts ? (w.q ? '<div>' + esc(w.q) + '</div>' : '') + w.parts.map((p, k) => '<div class="item"><div class="qn">' + (k + 1) + '. ' + esc(p.q) + '</div>' + guide(p.guide) + '</div>').join('') + '<div class="small">질문마다 ' + (w.min || 20) + '자 이상</div>'
+    : '<div class="item"><div class="qn">' + esc(w.q) + '</div>' + guide(w.guide) + '<div class="small">' + (w.min || 50) + '자 이상</div></div>';
+  return '<section><h2>① 영화 이해 퀴즈 <span class="small">10문제 중 7개 이상 맞히면 통과 · 문제 순서와 4지선다 보기는 학생 화면에서 섞여요</span></h2>' + qz + '</section>'
+    + '<section><h2>② 게임 미션 · ' + esc(GN[g.type] || g.type) + '</h2><div class="item"><div class="qn">' + esc(g.title) + '</div><div>' + esc(g.intro || '') + '</div></div>' + gm + '</section>'
+    + '<section><h2>③ ' + esc(subj) + ' 미션 · ' + esc(sm.title || '') + '</h2>' + si + '<h3>✍️ 생각 쓰기</h3>' + wr + '</section>'
+    + '<section><h2>④ 나의 감상 <span class="small">(모든 영화 공통)</span></h2><div class="item">별점 · 기억에 남는 대사나 장면 · 소감 30자 이상</div></section>';
+}
+
+(function () {
+  const box = document.getElementById('check'); let d;
+  try { d = JSON.parse(document.getElementById('activity-data').textContent); }
+  catch (e) { box.innerHTML = '<div class="bad">⚠ 데이터(JSON) 문법 오류: ' + esc(e.message) + '<br>AI에게 "JSON 문법 오류를 고쳐 줘"라고 이 문장과 함께 보내 주세요.</div>'; return; }
+  const subj = d.review_subject || "진로·도덕";
+  const E = check(d, subj);
+  box.innerHTML = E.length ? '<div class="bad">⚠ 형식 검사에서 고칠 점 ' + E.length + '개<ul>' + E.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>이 목록을 AI에게 보여 주고 고쳐 달라고 해 주세요.</div>' : '<div class="ok-msg">✅ 형식 검사 통과 — 이대로 학생 사이트에 넣을 수 있어요</div>';
+  const m = document.getElementById('memo'); if (m) m.textContent = d.review_memo;
+  document.getElementById('view').innerHTML = render(d, subj);
+})();
+</script></body></html>

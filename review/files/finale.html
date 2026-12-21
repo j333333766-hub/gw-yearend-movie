@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<!--
+  [AI에게] 이 파일은 학생 웹 활동지의 내용 데이터입니다. 고칠 곳은 아래 id="activity-data" 인 script 태그 안의 JSON뿐입니다.
+  화면은 그 JSON으로 저절로 그려지므로 HTML 본문이나 자바스크립트는 고치지 마세요. JSON 문법(따옴표·쉼표)을 꼭 지키고, 고친 점은 "review_memo"에 적으세요.
+-->
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>[사회·역사] 오퍼레이션 피날레 활동지 검토</title><style>body{font-family:'Pretendard','맑은 고딕','Malgun Gothic',sans-serif;max-width:860px;margin:0 auto;padding:16px;color:#222;line-height:1.6;background:#fafafa}
+h1{font-size:1.5rem;margin:.2em 0}h2{font-size:1.15rem;margin:0 0 .6em;color:#1a64b7}h3{font-size:1rem;margin:1em 0 .4em}
+section,.box{background:#fff;border:1px solid #e3e3e3;border-radius:12px;padding:14px 16px;margin:14px 0}
+.item{border-top:1px dashed #ddd;padding:8px 0}.qn{font-weight:700}.tag{display:inline-block;font-size:.75rem;background:#eef4fb;color:#1a64b7;border-radius:6px;padding:0 6px;margin-right:4px;vertical-align:1px}
+.opts{margin:4px 0;padding-left:22px}.opts li.ok{color:#00843f;font-weight:700}.ans{color:#00843f;font-weight:700}.ex{color:#666;font-size:.92rem}.small{color:#777;font-size:.85rem;font-weight:400}
+table{border-collapse:collapse;width:100%;margin:6px 0}td,th{border:1px solid #ddd;padding:5px 8px;text-align:left;font-size:.95rem}th{background:#f3f6fa}
+.steps{display:flex;gap:3px;margin:4px 0}.steps i{width:18px;height:18px;border:1px solid #ccc;border-radius:3px}.steps i.x{background:#f4731c}.steps i.b{border:2px solid #555}
+.guide{margin:4px 0;padding-left:20px;color:#555;font-size:.92rem}.how{background:#fff8ec;border-color:#f8c37a}.how ol{padding-left:20px;margin:6px 0}
+.ok-msg{background:#e9f8ef;border:1px solid #8fd3a8;color:#0b6b33;border-radius:10px;padding:10px 14px;font-weight:700}.bad{background:#fdecec;border:1px solid #f0a3a3;color:#a11;border-radius:10px;padding:10px 14px}
+textarea{width:100%;box-sizing:border-box;height:200px;font-size:.9rem}button,.btn{display:inline-block;background:#1a64b7;color:#fff;border:0;border-radius:8px;padding:8px 14px;font-weight:700;cursor:pointer;text-decoration:none;font-size:.95rem}
+.btn.g{background:#00a363}.btn.o{background:#f4731c}.btn.w{background:#fff;color:#1a64b7;border:1px solid #1a64b7}
+@media print{.how,.noprint{display:none}}</style></head><body>
+<div class="small">구월중 2026 학년말 교과연계 프로그램 · 영화 활동지 검토용</div>
+<h1>[사회·역사] 「오퍼레이션 피날레」 활동지</h1>
+<div class="small">Operation Finale · 2018 · 123분 · 상영 12. 31.(목) 4~6교시</div>
+<div id="check"></div>
+<div class="box how noprint"><b>✏️ 고치는 방법</b>
+<ol>
+<li><b>AI로 고치기(추천)</b>: 이 파일을 ChatGPT·Gemini·Claude 등에 올리고, 아래 [AI에게 보낼 글]을 복사해 [요청] 칸만 바꿔 보내요.</li>
+<li>AI가 준 HTML 파일을 내려받아 <b>더블클릭해 열어 보세요.</b> 맨 위에 <b>✅ 형식 검사 통과</b>가 보이면 잘 고쳐진 거예요. ⚠가 보이면 그 문장을 AI에게 그대로 보여 주고 다시 고쳐 달라고 해요.</li>
+<li>고친 파일을 <b>아이스톡 쪽지로 조창현에게 회신</b>해 주세요(파일 이름은 바꾸지 않아도 돼요). 받은 뒤 학생 사이트에 반영합니다.</li>
+<li>AI 없이 고칠 점만 알려 주셔도 돼요: 쪽지에 "퀴즈 3번 ○○로 바꿔 주세요"처럼 적어 주세요.</li>
+</ol>
+<b>[AI에게 보낼 글]</b> <button onclick="navigator.clipboard.writeText(document.getElementById('pr').value).then(()=>this.textContent='복사됨 ✔')">복사하기</button>
+<textarea id="pr" readonly>첨부한 HTML 파일은 중학교 1·2학년이 영화 「오퍼레이션 피날레」를 본 뒤 휴대폰으로 하는 활동지예요. 저는 사회·역사 교사입니다.
+아래 요청대로 고친 뒤, 고친 파일 전체를 HTML 파일로 다시 주세요.
+
+[요청] (여기에 고치고 싶은 점을 써 주세요. 예: ③ 교과 문제 2번을 ○○ 내용으로 바꿔 주세요 / 생각 쓰기 질문을 ○○로 바꿔 주세요)
+
+[지킬 규칙]
+1. 고칠 곳은 &lt;script type=&quot;application/json&quot; id=&quot;activity-data&quot;&gt; 안의 JSON 데이터뿐이에요. 다른 HTML·CSS·자바스크립트는 그대로 두세요.
+2. JSON 형식(키 이름, 따옴표, 쉼표)을 지켜 주세요. 퀴즈(quiz)는 정확히 10문제, 4지선다(mc)는 보기 4개, 정답 번호 a는 0부터 셉니다(첫 번째 보기 = 0).
+3. O/X 정답은 true/false, 숫자 문제(num)의 정답 a는 따옴표 없는 숫자예요.
+4. 중학교 1·2학년이 읽기 쉬운 말로, 영화에 실제로 나오는 내용만 써 주세요. 대사·가사는 아주 짧게만 인용해 주세요.
+5. 고친 점은 JSON의 &quot;review_memo&quot;에 한두 문장으로 적어 주세요.</textarea>
+<div class="small mt">학생 화면으로 직접 해 보기: <a href="https://j333333766-hub.github.io/gw-yearend-movie/act/?m=finale&amp;s=%EC%82%AC%ED%9A%8C%C2%B7%EC%97%AD%EC%82%AC" target="_blank">https://j333333766-hub.github.io/gw-yearend-movie/act/?m=finale</a> (상영일 전에는 '선생님 미리 보기'에 대시보드 비밀번호)</div>
+</div>
+<div class="box"><b>📌 한 줄 소개(영화 카드):</b> 1960년 부에노스아이레스, 가짜 이름 뒤에 숨은 전쟁 범죄자를 찾아라! 그를 법정에 세우는 일은 왜 그렇게 중요했을까요?</div>
+<div id="view"></div>
+<script type="application/json" id="activity-data">
+{
+ "key": "finale",
+ "title": "오퍼레이션 피날레",
+ "en": "Operation Finale",
+ "year": 2018,
+ "min": 123,
+ "subjects": [
+  "사회·역사"
+ ],
+ "hook": "1960년 부에노스아이레스, 가짜 이름 뒤에 숨은 전쟁 범죄자를 찾아라! 그를 법정에 세우는 일은 왜 그렇게 중요했을까요?",
+ "quiz": [
+  {
+   "t": "ox",
+   "q": "아이히만은 아르헨티나에서 '리카르도 클레멘트'라는 가짜 이름으로 살고 있었어요.",
+   "a": true,
+   "ex": "전쟁이 끝난 뒤 이름을 바꾸고 부에노스아이레스에 숨어 살았어요."
+  },
+  {
+   "t": "mc",
+   "q": "실비아의 아버지 로타르가 클라우스를 수상하게 여긴 까닭은 무엇인가요?",
+   "o": [
+    "클라우스가 약속 시간에 자꾸 늦어서",
+    "클라우스가 유대인을 나쁘게 말해서",
+    "클라우스가 이스라엘 말을 잘해서",
+    "클라우스가 경찰이라고 말해서"
+   ],
+   "a": 1,
+   "ex": "유대인이었던 로타르는 클라우스가 유대인을 나쁘게 말하고 아버지가 전쟁에서 죽었다고 하자 의심을 품었어요. 그래서 그 이름을 이스라엘 정보기관 모사드에 알려요."
+  },
+  {
+   "t": "ox",
+   "q": "실비아는 클라우스를 따라간 모임에서 사람들이 나치 구호를 외치자 자리를 떠났어요.",
+   "a": true,
+   "ex": "그 모임은 나치를 되살리려는 사람들의 모임이었어요. 아이히만도 그곳에 있었어요."
+  },
+  {
+   "t": "mc",
+   "q": "요원들이 '클레멘트'가 아이히만이라고 확신하게 된 실마리는 무엇인가요?",
+   "o": [
+    "아이히만이 이웃에게 본명을 말해서",
+    "집 문패에 본명이 적혀 있어서",
+    "아이히만이 신문에 사진을 실어서",
+    "클라우스가 '삼촌'이라던 남자를 무심코 '아버지'라고 불러서"
+   ],
+   "a": 3,
+   "ex": "숨기려던 관계가 말실수 한마디로 드러났고, 요원은 그의 사진을 몰래 찍었어요."
+  },
+  {
+   "t": "order",
+   "q": "일어난 순서대로 놓아 보세요",
+   "items": [
+    "실비아가 클라우스와 사귀기 시작한다",
+    "요원이 아이히만의 사진을 찍는다",
+    "요원들이 집 근처에서 아이히만을 붙잡는다",
+    "요원들이 아이히만을 비행기에 태워 떠난다"
+   ],
+   "ex": "만남 → 신분 확인 → 붙잡음 → 이송 순서예요."
+  },
+  {
+   "t": "mc",
+   "q": "요원들은 아이히만을 몰래 데리고 나가려고 어떤 사람들로 꾸몄나요?",
+   "o": [
+    "영화 촬영팀",
+    "축구 선수단",
+    "항공사 승무원",
+    "병원 의사들"
+   ],
+   "a": 2,
+   "ex": "이스라엘 항공사 엘알의 승무원으로 꾸미고 비행기에 태우려 했어요."
+  },
+  {
+   "t": "ox",
+   "q": "돌아갈 비행기가 예정보다 일찍 도착해서 요원들은 곧바로 떠날 수 있었어요.",
+   "a": false,
+   "ex": "비행기가 열흘 늦어져서, 요원들은 숨은 집에서 아이히만과 함께 기다려야 했어요."
+  },
+  {
+   "t": "mc",
+   "q": "비행기에 태우려면 아이히만에게서 꼭 받아야 했던 것은 무엇인가요?",
+   "o": [
+    "스스로 이스라엘에 가겠다는 서명",
+    "숨겨 둔 돈의 위치",
+    "다른 요원의 이름",
+    "아르헨티나 대통령의 편지"
+   ],
+   "a": 0,
+   "ex": "항공사는 아이히만이 스스로 가겠다고 서명하지 않으면 태우지 않겠다고 했어요."
+  },
+  {
+   "t": "mc",
+   "q": "피터가 아이히만의 서명을 받아 낸 방법으로 알맞은 것은?",
+   "o": [
+    "재판 없이 풀어 주겠다고 약속해서",
+    "누이 프루마를 잃은 자기 이야기를 들려주어서",
+    "큰돈을 주겠다고 해서",
+    "클라우스를 붙잡아 와서"
+   ],
+   "a": 1,
+   "ex": "심문으로는 열리지 않던 대화가, 피터가 누이와 조카들을 잃은 아픔을 털어놓으면서 열렸어요."
+  },
+  {
+   "t": "order",
+   "q": "일어난 순서대로 놓아 보세요",
+   "items": [
+    "아이히만이 이스라엘에 가겠다고 서명한다",
+    "피터가 비행 허가 서류를 관제탑에 가져다준다",
+    "비행기가 피터를 남겨 두고 떠난다",
+    "아이히만의 재판이 세계에 중계된다"
+   ],
+   "ex": "서명 → 허가 서류 전달 → 이륙 → 재판 순서예요. 피터는 동료들이 떠나도록 자기는 뒤에 남았어요."
+  }
+ ],
+ "game": {
+  "type": "cipher",
+  "title": "예루살렘 재판 기록 보관소",
+  "intro": "1961년 예루살렘, 전 세계가 TV로 지켜본 재판의 기록 상자가 잠겨 있어요. 이번 단서는 영화가 아니라 실제 역사 기록이에요. 자물쇠 4개를 열고 이 재판이 무엇을 남겼는지 확인해 보세요.",
+  "locks": [
+   {
+    "clue": "기록 1: 가짜 이름의 10년\n아이히만은 1950년에 '리카르도 클레멘트'라는 가짜 이름으로 아르헨티나에 들어갔어요. 그리고 꼭 10년 뒤 집 근처에서 붙잡혔어요.\n붙잡힌 해는 몇 년인가요? (숫자만)",
+    "hint": "1950 + 10을 계산해요.",
+    "answer": "1960",
+    "accept": [
+     "1960년"
+    ],
+    "ok": "1960년 5월 11일, 부에노스아이레스의 집 근처에서 붙잡혔어요."
+   },
+   {
+    "clue": "기록 2: 시간이 지나도\n제2차 세계대전은 1945년에 끝났어요.\n전쟁이 끝나고 몇 년이 지나서 아이히만이 붙잡혔나요? (숫자만)",
+    "hint": "기록 1의 답에서 1945를 빼요.",
+    "answer": "15",
+    "accept": [
+     "15년"
+    ],
+    "ok": "15년이 지났어도 책임을 묻는 일은 끝나지 않았어요."
+   },
+   {
+    "clue": "기록 3: 뒤섞인 날짜 카드\n① 1962년 5월 31일 - 사형 집행\n② 1961년 4월 11일 - 예루살렘에서 재판 시작\n③ 1960년 5월 11일 - 붙잡힘\n④ 1961년 12월 15일 - 사형 선고\n일어난 순서대로 번호 네 개를 이어 쓰면? (예: 1234)",
+    "hint": "연도를 먼저 보고, 연도가 같으면 달을 비교해요.",
+    "answer": "3241",
+    "accept": [
+     "3 2 4 1",
+     "3-2-4-1",
+     "3,2,4,1",
+     "③②④①"
+    ],
+    "ok": "붙잡힘 → 재판 → 선고 → 집행. 재판 시작부터 선고까지 여덟 달이 걸렸어요."
+   },
+   {
+    "clue": "기록 4: 법정의 목소리\n검사는 100명이 넘는 사람을 법정에 불렀어요. 그 가운데 많은 사람이 홀로코스트에서 살아남은 생존자였어요. 직접 보고 겪은 일을 법정에서 말하는 것을 무엇이라고 할까요? (두 글자, 첫소리 ㅈㅇ)",
+    "hint": "재판에서 '증인'이 하는 일이에요.",
+    "answer": "증언",
+    "accept": [
+     "증언하기"
+    ],
+    "ok": "생존자들의 증언이 TV로 세계에 전해지면서, 많은 사람이 홀로코스트를 처음으로 생생하게 알게 되었어요."
+   }
+  ]
+ },
+ "subject": {
+  "사회·역사": {
+   "title": "기억하고, 책임을 묻는다는 것",
+   "items": [
+    {
+     "t": "mc",
+     "q": "홀로코스트의 뜻으로 알맞은 것은 무엇인가요?",
+     "o": [
+      "전쟁이 끝난 뒤 나라를 다시 세운 일",
+      "독일이 다른 나라와 맺은 평화 조약",
+      "전쟁 중에 일어난 식량 부족",
+      "나치 독일이 유대인을 비롯한 많은 사람을 조직적으로 학살한 일"
+     ],
+     "a": 3,
+     "hint": "영화에서 피터가 누이와 조카들을 잃은 일을 떠올려 봐요.",
+     "ex": "나치 독일은 제2차 세계대전 때 약 600만 명의 유대인을 학살했어요. 집시로 불리던 로마인, 장애인 등도 희생되었어요."
+    },
+    {
+     "t": "ox",
+     "q": "재판부는 아이히만이 명령을 따랐을 뿐이므로 책임이 없다고 판단했어요.",
+     "a": false,
+     "hint": "재판의 결과가 어떠했는지 떠올려 봐요.",
+     "ex": "재판부는 그가 단순히 명령만 따른 것이 아니라 학살에서 중요한 일을 맡았다고 보고, 유죄를 선고했어요."
+    },
+    {
+     "t": "mc",
+     "q": "아이히만이 붙잡혀 간 뒤, 아르헨티나가 유엔에 항의한 까닭은 무엇인가요?",
+     "o": [
+      "이스라엘이 재판을 너무 늦게 열어서",
+      "다른 나라 요원들이 허락 없이 자기 나라 땅에서 사람을 데려가 주권을 침해해서",
+      "비행기 요금을 받지 못해서",
+      "아이히만이 유명한 정치인이어서"
+     ],
+     "a": 1,
+     "hint": "나라의 일을 스스로 결정할 권리를 '주권'이라고 해요.",
+     "ex": "유엔 안전 보장 이사회도 아르헨티나의 주권이 침해되었다고 인정했어요. 정의를 이루려는 일에서도 방법이 옳은지 함께 따져 보아야 해요."
+    },
+    {
+     "t": "mc",
+     "q": "이 재판이 역사에서 중요한 까닭으로 가장 알맞은 것은?",
+     "o": [
+      "생존자들의 증언이 세계에 알려지고 기록으로 남아서",
+      "세계에서 가장 짧은 재판이어서",
+      "재판 뒤로 전쟁이 모두 사라져서",
+      "영화로 만들려고 연 재판이어서"
+     ],
+     "a": 0,
+     "hint": "영화 끝부분에서 재판을 누가 지켜보았나요?",
+     "ex": "재판은 촬영되어 여러 나라에 방송되었어요. 생존자들이 직접 겪은 일을 말해, 많은 사람이 홀로코스트를 자세히 알게 되었어요."
+    },
+    {
+     "t": "mc",
+     "q": "재판을 지켜본 한나 아렌트는 '악의 평범성'이라는 말을 했어요. 이 말이 주는 가르침으로 알맞은 것은?",
+     "o": [
+      "평범한 사람은 절대 나쁜 일을 하지 않는다",
+      "나쁜 일은 모두 잊는 것이 좋다",
+      "스스로 생각하고 판단하지 않으면, 평범해 보이는 사람도 큰 잘못에 함께할 수 있다",
+      "명령은 언제나 따라야 한다"
+     ],
+     "a": 2,
+     "hint": "'명령을 따랐을 뿐'이라는 말에서 무엇이 빠져 있을까요?",
+     "ex": "아렌트는 '생각하지 않음'의 위험을 말했어요. 다만 아이히만이 나치의 생각을 굳게 믿고 적극적으로 나섰다고 보는 학자도 많아요."
+    }
+   ],
+   "write": {
+    "q": "아이히만은 \"나는 명령을 따랐을 뿐\"이라고 말했어요. 이 말이 책임을 피하는 까닭이 될 수 있을까요? 내 생각을 까닭과 함께 쓰고, 이런 역사를 기억해야 하는 까닭도 써 보세요.",
+    "guide": [
+     "예시 첫 문장: '나는 명령을 따랐다는 말로 책임을 피할 수 없다고 생각한다. 왜냐하면…'",
+     "명령이 잘못되었다는 것을 알았을 때 할 수 있는 일은 무엇일까요?",
+     "전쟁이 끝나고 15년이 지난 뒤에도 재판을 연 까닭을 떠올려 보세요.",
+     "우리 역사에서 꼭 기억해야 할 일과 이어서 생각해 보아도 좋아요."
+    ],
+    "min": 50
+   }
+  }
+ },
+ "review_subject": "사회·역사",
+ "review_memo": ""
+}
+</script>
+<script>
+
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const GN = { match: '🃏 카드 짝 맞추기', cipher: '🔐 방탈출 자물쇠', sort: '🗂️ 분류하기', chain: '🔗 빈칸 사슬 잇기', adventure: '🧭 주인공이 되어 선택하기', rhythm: '🥁 리듬 따라 치기' };
+function check(d, subj) {
+  const E = [];
+  if (!Array.isArray(d.quiz) || d.quiz.length !== 10) E.push('퀴즈는 정확히 10문제여야 해요 (지금 ' + ((d.quiz || []).length) + '문제)');
+  (d.quiz || []).forEach((q, i) => {
+    const n = '퀴즈 ' + (i + 1) + '번: ';
+    if (!['ox', 'mc', 'order'].includes(q.t)) E.push(n + '종류(t)는 ox, mc, order 중 하나');
+    if (!q.q) E.push(n + '질문(q)이 비었어요');
+    if (q.t === 'ox' && typeof q.a !== 'boolean') E.push(n + 'O/X 정답(a)은 true 또는 false');
+    if (q.t === 'mc' && (!Array.isArray(q.o) || q.o.length !== 4 || !(q.a >= 0 && q.a <= 3))) E.push(n + '보기(o)는 4개, 정답(a)은 0~3 번호');
+    if (q.t === 'order' && (!Array.isArray(q.items) || q.items.length < 3 || new Set(q.items).size !== q.items.length)) E.push(n + '순서 카드(items)는 서로 다른 3개 이상');
+  });
+  const g = d.game || {};
+  const G = {
+    match: () => g.pairs?.length === 6 && new Set(g.pairs.flat()).size === 12 || '짝(pairs)은 정확히 6쌍, 12개 글자가 모두 달라야 해요',
+    cipher: () => g.locks?.length >= 3 && g.locks.every(l => l.clue && l.answer) || '자물쇠(locks)는 3개 이상, 단서(clue)와 정답(answer) 필요',
+    sort: () => g.bins?.length >= 2 && g.bins.length <= 3 && g.items?.length >= 6 && g.items.every(it => it.bin >= 0 && it.bin < g.bins.length) || '칸(bins) 2~3개, 카드(items) 6개 이상, 각 카드의 bin은 칸 번호(0부터)',
+    chain: () => g.slots?.length >= 3 && g.parts?.length === g.slots.length && new Set([...g.parts, ...(g.decoys || [])]).size === g.parts.length + (g.decoys || []).length || '빈칸(slots)과 정답 카드(parts) 수가 같고, 함정(decoys)과 겹치면 안 돼요',
+    adventure: () => g.scenes?.length >= 4 && g.scenes.every(s => s.choices?.filter(c => c.ok).length === 1) || '장면(scenes) 4개 이상, 장면마다 정답(ok:true) 선택지는 딱 1개',
+    rhythm: () => g.patterns?.length >= 1 && g.patterns.every(p => /^[x.]{16}$/.test(p.steps)) || '리듬(steps)은 x와 . 으로 된 16칸',
+  };
+  if (!G[g.type]) E.push('게임 종류(type)를 알 수 없어요: ' + g.type); else { const r = G[g.type](); if (r !== true) E.push('게임: ' + r); }
+  const sm = (d.subject || {})[subj];
+  if (!sm) E.push(subj + ' 교과 미션이 없어요');
+  else {
+    (sm.items || []).forEach((q, i) => { const n = '교과 문제 ' + (i + 1) + '번: ';
+      if (!['ox', 'mc', 'num'].includes(q.t)) E.push(n + '종류(t)는 ox, mc, num 중 하나');
+      if (q.t === 'num' && typeof q.a !== 'number') E.push(n + '숫자 정답(a)은 따옴표 없는 숫자');
+      if (q.t === 'mc' && (!Array.isArray(q.o) || q.o.length < 2 || !(q.a >= 0 && q.a < q.o.length))) E.push(n + '보기(o)와 정답 번호(a) 확인');
+      if (q.t === 'ox' && typeof q.a !== 'boolean') E.push(n + 'O/X 정답(a)은 true 또는 false'); });
+    const w = sm.write || {}; if (!w.q && !(w.parts?.length && w.parts.every(x => x.q))) E.push('생각 쓰기 질문(write)이 없어요');
+  }
+  return E;
+}
+function render(d, subj) {
+  const qz = (d.quiz || []).map((q, i) => {
+    let a = '';
+    if (q.t === 'ox') a = '<div class="ans">정답: ' + (q.a ? '⭕ 맞다' : '❌ 틀리다') + '</div>';
+    else if (q.t === 'mc') a = '<ol class="opts">' + (q.o || []).map((o, k) => '<li class="' + (k === q.a ? 'ok' : '') + '">' + esc(o) + (k === q.a ? ' ✔' : '') + '</li>').join('') + '</ol>';
+    else a = '<div class="small">바른 순서:</div><ol class="opts">' + (q.items || []).map(t => '<li>' + esc(t) + '</li>').join('') + '</ol>';
+    return '<div class="item"><div class="qn">' + (i + 1) + '. <span class="tag">' + ({ ox: 'O/X', mc: '4지선다', order: '순서 맞추기' }[q.t] || q.t) + '</span> ' + esc(q.q) + '</div>' + a + (q.ex ? '<div class="ex">해설: ' + esc(q.ex) + '</div>' : '') + '</div>';
+  }).join('');
+  const g = d.game || {}; let gm = '';
+  if (g.type === 'match') gm = '<table><tr><th>카드 1</th><th>짝 카드</th></tr>' + (g.pairs || []).map(p => '<tr><td>' + esc(p[0]) + '</td><td>' + esc(p[1]) + '</td></tr>').join('') + '</table>';
+  if (g.type === 'cipher') gm = (g.locks || []).map((l, i) => '<div class="item"><div class="qn">🔒 자물쇠 ' + (i + 1) + '</div><div>' + esc(l.clue) + '</div><div class="ans">정답: ' + esc(l.answer) + ((l.accept || []).length ? ' <span class="small">(이것도 정답: ' + l.accept.map(esc).join(', ') + ')</span>' : '') + '</div>' + (l.hint ? '<div class="ex">💡 힌트: ' + esc(l.hint) + '</div>' : '') + (l.ok ? '<div class="ex">열렸을 때: ' + esc(l.ok) + '</div>' : '') + '</div>').join('');
+  if (g.type === 'sort') gm = '<div class="small">칸: ' + (g.bins || []).map((b, k) => k + '=' + esc(b)).join(' · ') + '</div><table><tr><th>카드</th><th>들어갈 칸</th><th>까닭</th></tr>' + (g.items || []).map(it => '<tr><td>' + esc(it.text) + '</td><td>' + esc((g.bins || [])[it.bin]) + '</td><td>' + esc(it.why || '') + '</td></tr>').join('') + '</table>';
+  if (g.type === 'chain') gm = '<table><tr><th>빈칸 이름</th><th>들어갈 카드</th></tr>' + (g.slots || []).map((s, k) => '<tr><td>' + esc(s) + '</td><td>' + esc((g.parts || [])[k]) + '</td></tr>').join('') + '</table><div class="small">함정 카드: ' + (g.decoys || []).map(esc).join(', ') + '</div>';
+  if (g.type === 'adventure') gm = (g.scenes || []).map((s, i) => '<div class="item"><div class="qn">장면 ' + (i + 1) + '</div><div>' + esc(s.text) + '</div><ul class="opts">' + (s.choices || []).map(c => '<li class="' + (c.ok ? 'ok' : '') + '">' + esc(c.t) + (c.ok ? ' ✔' : '') + (c.fb ? '<div class="ex">→ ' + esc(c.fb) + '</div>' : '') + '</li>').join('') + '</ul></div>').join('');
+  if (g.type === 'rhythm') gm = '<div class="small">빠르기 ' + (g.bpm || 90) + ' BPM · 16칸 중 x 칸에서 두드림</div>' + (g.patterns || []).map((p, i) => '<div class="item"><div class="qn">리듬 ' + (i + 1) + ' · ' + esc(p.name) + '</div><div class="steps">' + [...(p.steps || '')].map((c, k) => '<i class="' + (c === 'x' ? 'x' : '') + (k % 4 === 0 ? ' b' : '') + '"></i>').join('') + '</div><div class="small">' + esc(p.about || '') + '</div></div>').join('');
+  const sm = (d.subject || {})[subj] || {};
+  const si = (sm.items || []).map((q, i) => {
+    let a = q.t === 'num' ? '<div class="ans">정답: ' + esc(q.a) + ' ' + esc(q.unit || '') + (q.tol ? ' (±' + q.tol + ' 허용)' : '') + '</div>'
+      : q.t === 'ox' ? '<div class="ans">정답: ' + (q.a ? '⭕' : '❌') + '</div>'
+      : '<ol class="opts">' + (q.o || []).map((o, k) => '<li class="' + (k === q.a ? 'ok' : '') + '">' + esc(o) + (k === q.a ? ' ✔' : '') + '</li>').join('') + '</ol>';
+    return '<div class="item"><div class="qn">' + (i + 1) + '. <span class="tag">' + ({ ox: 'O/X', mc: '선택', num: '숫자 입력' }[q.t] || q.t) + '</span> ' + esc(q.q) + '</div>' + a + (q.hint ? '<div class="ex">💡 틀렸을 때 힌트: ' + esc(q.hint) + '</div>' : '') + (q.ex ? '<div class="ex">풀이: ' + esc(q.ex) + '</div>' : '') + '</div>';
+  }).join('');
+  const w = sm.write || {};
+  const guide = gs => (gs || []).length ? '<ul class="guide">' + gs.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' : '';
+  const wr = w.parts ? (w.q ? '<div>' + esc(w.q) + '</div>' : '') + w.parts.map((p, k) => '<div class="item"><div class="qn">' + (k + 1) + '. ' + esc(p.q) + '</div>' + guide(p.guide) + '</div>').join('') + '<div class="small">질문마다 ' + (w.min || 20) + '자 이상</div>'
+    : '<div class="item"><div class="qn">' + esc(w.q) + '</div>' + guide(w.guide) + '<div class="small">' + (w.min || 50) + '자 이상</div></div>';
+  return '<section><h2>① 영화 이해 퀴즈 <span class="small">10문제 중 7개 이상 맞히면 통과 · 문제 순서와 4지선다 보기는 학생 화면에서 섞여요</span></h2>' + qz + '</section>'
+    + '<section><h2>② 게임 미션 · ' + esc(GN[g.type] || g.type) + '</h2><div class="item"><div class="qn">' + esc(g.title) + '</div><div>' + esc(g.intro || '') + '</div></div>' + gm + '</section>'
+    + '<section><h2>③ ' + esc(subj) + ' 미션 · ' + esc(sm.title || '') + '</h2>' + si + '<h3>✍️ 생각 쓰기</h3>' + wr + '</section>'
+    + '<section><h2>④ 나의 감상 <span class="small">(모든 영화 공통)</span></h2><div class="item">별점 · 기억에 남는 대사나 장면 · 소감 30자 이상</div></section>';
+}
+
+(function () {
+  const box = document.getElementById('check'); let d;
+  try { d = JSON.parse(document.getElementById('activity-data').textContent); }
+  catch (e) { box.innerHTML = '<div class="bad">⚠ 데이터(JSON) 문법 오류: ' + esc(e.message) + '<br>AI에게 "JSON 문법 오류를 고쳐 줘"라고 이 문장과 함께 보내 주세요.</div>'; return; }
+  const subj = d.review_subject || "사회·역사";
+  const E = check(d, subj);
+  box.innerHTML = E.length ? '<div class="bad">⚠ 형식 검사에서 고칠 점 ' + E.length + '개<ul>' + E.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>이 목록을 AI에게 보여 주고 고쳐 달라고 해 주세요.</div>' : '<div class="ok-msg">✅ 형식 검사 통과 — 이대로 학생 사이트에 넣을 수 있어요</div>';
+  const m = document.getElementById('memo'); if (m) m.textContent = d.review_memo;
+  document.getElementById('view').innerHTML = render(d, subj);
+})();
+</script></body></html>

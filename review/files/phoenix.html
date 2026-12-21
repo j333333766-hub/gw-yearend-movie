@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<!--
+  [AI에게] 이 파일은 학생 웹 활동지의 내용 데이터입니다. 고칠 곳은 아래 id="activity-data" 인 script 태그 안의 JSON뿐입니다.
+  화면은 그 JSON으로 저절로 그려지므로 HTML 본문이나 자바스크립트는 고치지 마세요. JSON 문법(따옴표·쉼표)을 꼭 지키고, 고친 점은 "review_memo"에 적으세요.
+-->
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>[체육] 불사조, 비상하다 활동지 검토</title><style>body{font-family:'Pretendard','맑은 고딕','Malgun Gothic',sans-serif;max-width:860px;margin:0 auto;padding:16px;color:#222;line-height:1.6;background:#fafafa}
+h1{font-size:1.5rem;margin:.2em 0}h2{font-size:1.15rem;margin:0 0 .6em;color:#1a64b7}h3{font-size:1rem;margin:1em 0 .4em}
+section,.box{background:#fff;border:1px solid #e3e3e3;border-radius:12px;padding:14px 16px;margin:14px 0}
+.item{border-top:1px dashed #ddd;padding:8px 0}.qn{font-weight:700}.tag{display:inline-block;font-size:.75rem;background:#eef4fb;color:#1a64b7;border-radius:6px;padding:0 6px;margin-right:4px;vertical-align:1px}
+.opts{margin:4px 0;padding-left:22px}.opts li.ok{color:#00843f;font-weight:700}.ans{color:#00843f;font-weight:700}.ex{color:#666;font-size:.92rem}.small{color:#777;font-size:.85rem;font-weight:400}
+table{border-collapse:collapse;width:100%;margin:6px 0}td,th{border:1px solid #ddd;padding:5px 8px;text-align:left;font-size:.95rem}th{background:#f3f6fa}
+.steps{display:flex;gap:3px;margin:4px 0}.steps i{width:18px;height:18px;border:1px solid #ccc;border-radius:3px}.steps i.x{background:#f4731c}.steps i.b{border:2px solid #555}
+.guide{margin:4px 0;padding-left:20px;color:#555;font-size:.92rem}.how{background:#fff8ec;border-color:#f8c37a}.how ol{padding-left:20px;margin:6px 0}
+.ok-msg{background:#e9f8ef;border:1px solid #8fd3a8;color:#0b6b33;border-radius:10px;padding:10px 14px;font-weight:700}.bad{background:#fdecec;border:1px solid #f0a3a3;color:#a11;border-radius:10px;padding:10px 14px}
+textarea{width:100%;box-sizing:border-box;height:200px;font-size:.9rem}button,.btn{display:inline-block;background:#1a64b7;color:#fff;border:0;border-radius:8px;padding:8px 14px;font-weight:700;cursor:pointer;text-decoration:none;font-size:.95rem}
+.btn.g{background:#00a363}.btn.o{background:#f4731c}.btn.w{background:#fff;color:#1a64b7;border:1px solid #1a64b7}
+@media print{.how,.noprint{display:none}}</style></head><body>
+<div class="small">구월중 2026 학년말 교과연계 프로그램 · 영화 활동지 검토용</div>
+<h1>[체육] 「불사조, 비상하다(라이징 피닉스)」 활동지</h1>
+<div class="small">Rising Phoenix · 2020 · 106분 · 상영 12. 22.(화) 4~6교시</div>
+<div id="check"></div>
+<div class="box how noprint"><b>✏️ 고치는 방법</b>
+<ol>
+<li><b>AI로 고치기(추천)</b>: 이 파일을 ChatGPT·Gemini·Claude 등에 올리고, 아래 [AI에게 보낼 글]을 복사해 [요청] 칸만 바꿔 보내요.</li>
+<li>AI가 준 HTML 파일을 내려받아 <b>더블클릭해 열어 보세요.</b> 맨 위에 <b>✅ 형식 검사 통과</b>가 보이면 잘 고쳐진 거예요. ⚠가 보이면 그 문장을 AI에게 그대로 보여 주고 다시 고쳐 달라고 해요.</li>
+<li>고친 파일을 <b>아이스톡 쪽지로 조창현에게 회신</b>해 주세요(파일 이름은 바꾸지 않아도 돼요). 받은 뒤 학생 사이트에 반영합니다.</li>
+<li>AI 없이 고칠 점만 알려 주셔도 돼요: 쪽지에 "퀴즈 3번 ○○로 바꿔 주세요"처럼 적어 주세요.</li>
+</ol>
+<b>[AI에게 보낼 글]</b> <button onclick="navigator.clipboard.writeText(document.getElementById('pr').value).then(()=>this.textContent='복사됨 ✔')">복사하기</button>
+<textarea id="pr" readonly>첨부한 HTML 파일은 중학교 1·2학년이 영화 「불사조, 비상하다」를 본 뒤 휴대폰으로 하는 활동지예요. 저는 체육 교사입니다.
+아래 요청대로 고친 뒤, 고친 파일 전체를 HTML 파일로 다시 주세요.
+
+[요청] (여기에 고치고 싶은 점을 써 주세요. 예: ③ 교과 문제 2번을 ○○ 내용으로 바꿔 주세요 / 생각 쓰기 질문을 ○○로 바꿔 주세요)
+
+[지킬 규칙]
+1. 고칠 곳은 &lt;script type=&quot;application/json&quot; id=&quot;activity-data&quot;&gt; 안의 JSON 데이터뿐이에요. 다른 HTML·CSS·자바스크립트는 그대로 두세요.
+2. JSON 형식(키 이름, 따옴표, 쉼표)을 지켜 주세요. 퀴즈(quiz)는 정확히 10문제, 4지선다(mc)는 보기 4개, 정답 번호 a는 0부터 셉니다(첫 번째 보기 = 0).
+3. O/X 정답은 true/false, 숫자 문제(num)의 정답 a는 따옴표 없는 숫자예요.
+4. 중학교 1·2학년이 읽기 쉬운 말로, 영화에 실제로 나오는 내용만 써 주세요. 대사·가사는 아주 짧게만 인용해 주세요.
+5. 고친 점은 JSON의 &quot;review_memo&quot;에 한두 문장으로 적어 주세요.</textarea>
+<div class="small mt">학생 화면으로 직접 해 보기: <a href="https://j333333766-hub.github.io/gw-yearend-movie/act/?m=phoenix&amp;s=%EC%B2%B4%EC%9C%A1" target="_blank">https://j333333766-hub.github.io/gw-yearend-movie/act/?m=phoenix</a> (상영일 전에는 '선생님 미리 보기'에 대시보드 비밀번호)</div>
+</div>
+<div class="box"><b>📌 한 줄 소개(영화 카드):</b> 팔다리를 잃고도 다시 검을 잡은 소녀의 별명은 ‘불사조’! 아홉 명의 패럴림픽 슈퍼히어로를 만나요</div>
+<div id="view"></div>
+<script type="application/json" id="activity-data">
+{
+ "key": "phoenix",
+ "title": "불사조, 비상하다(라이징 피닉스)",
+ "en": "Rising Phoenix",
+ "year": 2020,
+ "min": 106,
+ "subjects": [
+  "체육",
+  "진로·도덕"
+ ],
+ "hook": "팔다리를 잃고도 다시 검을 잡은 소녀의 별명은 ‘불사조’! 아홉 명의 패럴림픽 슈퍼히어로를 만나요",
+ "quiz": [
+  {
+   "t": "ox",
+   "q": "영화 제목 ‘라이징 피닉스(날아오르는 불사조)’는 베베 비오 선수의 어릴 적 별명에서 따왔어요.",
+   "a": true,
+   "ex": "맞아요. 베베 비오는 어릴 때 ‘라이징 피닉스’라고 불렸어요. 영화의 처음과 끝도 베베 비오가 열고 닫아요."
+  },
+  {
+   "t": "mc",
+   "q": "베베 비오가 11살에 팔과 다리를 잃게 된 까닭은 무엇인가요?",
+   "o": [
+    "교통사고",
+    "화재",
+    "수막염이라는 병",
+    "운동하다 다친 부상"
+   ],
+   "a": 2,
+   "ex": "11살에 수막염에 걸려 팔과 다리를 잃었어요. 그래도 가장 좋아하던 펜싱으로 돌아왔어요."
+  },
+  {
+   "t": "ox",
+   "q": "이 영화는 한 선수의 이야기만 다루는 다큐멘터리예요.",
+   "a": false,
+   "ex": "일곱 나라, 아홉 명의 패럴림픽 선수 이야기를 함께 담았어요."
+  },
+  {
+   "t": "ox",
+   "q": "영국 육상 선수 조니 피콕도 어릴 때 수막염으로 다리 하나를 잃었어요.",
+   "a": true,
+   "ex": "다섯 살 때 수막염으로 오른쪽 다리를 잃었어요. 그 뒤 의족을 달고 2012 런던 패럴림픽 100m에서 금메달을 땄어요."
+  },
+  {
+   "t": "mc",
+   "q": "다친 환자들에게 운동 경기를 하게 해 ‘패럴림픽의 아버지’라 불리는 의사는 누구인가요?",
+   "o": [
+    "해리 왕자",
+    "루트비히 구트만",
+    "쿠베르탱",
+    "필립 크레이븐"
+   ],
+   "a": 1,
+   "ex": "나치를 피해 영국으로 건너간 유대인 의사예요. 영화에는 그의 딸 에바 뢰플러도 나와 아버지 이야기를 들려줘요."
+  },
+  {
+   "t": "mc",
+   "q": "영화에 나오는 해리 왕자가 만든 대회는 무엇인가요?",
+   "o": [
+    "인빅터스 게임",
+    "스페셜 올림픽",
+    "월드컵",
+    "아시안 게임"
+   ],
+   "a": 0,
+   "ex": "해리 왕자는 다친 군인들을 위한 스포츠 대회인 인빅터스 게임을 만들었어요."
+  },
+  {
+   "t": "order",
+   "q": "영화 속 패럴림픽의 역사를 순서대로 놓아 보세요",
+   "items": [
+    "구트만 박사가 나치를 피해 영국으로 건너옴",
+    "영국 스토크맨더빌 병원에서 척수를 다친 환자들의 경기가 열림",
+    "로마에서 첫 패럴림픽이 열림",
+    "런던 패럴림픽이 큰 인기를 끎"
+   ],
+   "ex": "1948년 병원의 작은 경기 → 1960년 로마 첫 대회 → 2012년 런던의 성공으로 자라났어요."
+  },
+  {
+   "t": "order",
+   "q": "베베 비오의 이야기를 순서대로 놓아 보세요",
+   "items": [
+    "어릴 때 펜싱을 무척 좋아함",
+    "11살에 수막염에 걸려 팔과 다리를 잃음",
+    "휠체어에 앉아 다시 검을 잡음",
+    "리우 패럴림픽에서 금메달을 땀"
+   ],
+   "ex": "영화 마지막 장면이 바로 리우 패럴림픽에서 베베 비오가 금메달을 따는 경기예요."
+  },
+  {
+   "t": "mc",
+   "q": "‘팔 없는 궁수’ 맷 스터츠먼은 어떻게 활을 쏘나요?",
+   "o": [
+    "발과 어깨를 써서 쏜다",
+    "입으로만 활을 문다",
+    "로봇 팔을 달고 쏜다",
+    "코치가 시위를 대신 당겨 준다"
+   ],
+   "a": 0,
+   "ex": "발로 활을 잡고, 어깨에 건 장치로 시위를 당겨요. 아주 먼 과녁을 맞혀 기네스 세계 기록도 세웠어요."
+  },
+  {
+   "t": "mc",
+   "q": "영화 후반, 2016 리우 패럴림픽을 앞두고 생긴 큰 위기는 무엇이었나요?",
+   "o": [
+    "대회를 열 돈이 모자라 취소될 뻔했다",
+    "선수들이 모두 경기를 거부했다",
+    "경기장에 큰불이 났다",
+    "폭설로 경기가 미뤄졌다"
+   ],
+   "a": 0,
+   "ex": "대회 몇 주 전까지 돈이 모자라 열리지 못할 뻔했어요. 사람들이 힘을 모아 대회는 무사히 열렸어요."
+  }
+ ],
+ "game": {
+  "type": "match",
+  "title": "슈퍼히어로 선수 카드 짝 찾기",
+  "intro": "영화 속 슈퍼히어로 선수 여섯 명이 카드 뒤에 숨었어요! 선수 이름과 그 선수의 ‘나라 · 종목’ 카드를 짝지어요. 같은 나라 카드가 두 장씩 있으니 함정 조심!",
+  "pairs": [
+   [
+    "베베 비오",
+    "이탈리아 · 휠체어 펜싱"
+   ],
+   [
+    "조니 피콕",
+    "영국 · 의족 단거리"
+   ],
+   [
+    "맷 스터츠먼",
+    "미국 · 양궁"
+   ],
+   [
+    "타티아나 맥패든",
+    "미국 · 휠체어 육상"
+   ],
+   [
+    "엘리 콜",
+    "호주 · 수영"
+   ],
+   [
+    "라일리 배트",
+    "호주 · 휠체어 럭비"
+   ]
+  ]
+ },
+ "subject": {
+  "체육": {
+   "title": "패럴림픽 종목 탐험대",
+   "items": [
+    {
+     "t": "mc",
+     "q": "시각장애 선수들이 눈을 가리고, 방울이 든 공의 소리를 듣고 막고 던지는 패럴림픽 종목은?",
+     "o": [
+      "보치아",
+      "골볼",
+      "좌식 배구",
+      "휠체어 럭비"
+     ],
+     "a": 1,
+     "hint": "공 속에서 소리가 나는 종목을 떠올려 봐요.",
+     "ex": "골볼은 공 속 방울 소리로 공의 위치를 알아내요. 그래서 경기 중에는 관중도 조용히 해야 해요."
+    },
+    {
+     "t": "mc",
+     "q": "패럴림픽에서는 장애의 종류와 정도가 비슷한 선수끼리 겨루도록 선수를 나눠요. 이것을 무엇이라고 하나요?",
+     "o": [
+      "체급 나누기",
+      "시드 배정",
+      "예선 경기",
+      "등급 분류"
+     ],
+     "a": 3,
+     "hint": "공정한 경기를 위해 ‘등급’을 나눠요.",
+     "ex": "등급 분류예요. 예를 들어 조니 피콕은 T44 등급 100m에서 금메달을 땄어요."
+    },
+    {
+     "t": "ox",
+     "q": "휠체어 럭비는 휠체어끼리 부딪치는 것이 허용되는 종목이에요.",
+     "a": true,
+     "hint": "영화 속 라일리 배트의 경기 장면을 떠올려 봐요.",
+     "ex": "맞아요. 충돌이 워낙 거세서 ‘머더볼’이라는 별명도 있어요."
+    },
+    {
+     "t": "ox",
+     "q": "오늘날 패럴림픽은 올림픽이 끝난 뒤 같은 도시에서 열려요.",
+     "a": true,
+     "ex": "1988 서울 대회부터 올림픽과 같은 도시, 같은 경기장에서 이어서 여는 전통이 생겼어요."
+    },
+    {
+     "t": "num",
+     "q": "조니 피콕은 2012 런던 패럴림픽 100m에서 10.90초에 들어와 금메달을 땄어요. 1초에 평균 몇 m를 달린 셈일까요? (소수 첫째 자리까지 반올림)",
+     "a": 9.2,
+     "tol": 0.05,
+     "unit": "m",
+     "hint": "속력 = 거리 ÷ 시간. 100 ÷ 10.9를 계산해 봐요.",
+     "ex": "100 ÷ 10.90 ≈ 9.17 → 약 9.2 m예요. 1초마다 교실 한쪽 끝에서 다른 끝까지 간 셈이에요!"
+    }
+   ],
+   "write": {
+    "q": "영화 속 선수들은 장비(의족, 휠체어, 발로 쏘는 활 등)와 훈련으로 자기 몸에 맞는 방법을 찾았어요. 가장 기억에 남는 선수의 훈련이나 경기 장면을 하나 고르고, 그 선수에게서 배운 점을 내 운동 생활과 이어서 써 보세요.",
+    "guide": [
+     "선수 이름과 종목, 기억나는 장면을 먼저 써요",
+     "그 선수가 어려움을 어떻게 이겨 냈는지 써요",
+     "체육 시간이나 평소 운동에서 해 볼 일 한 가지를 적어요",
+     "예시 첫 문장: 나는 발로 활을 쏘던 맷 스터츠먼이 가장 기억에 남는다."
+    ],
+    "min": 50
+   }
+  },
+  "진로·도덕": {
+   "title": "편견을 깨는 생각 연습",
+   "items": [
+    {
+     "t": "ox",
+     "q": "장애가 있는 선수를 ‘불쌍한 사람’으로만 바라보는 것은 편견일 수 있어요.",
+     "a": true,
+     "ex": "한 가지 모습으로만 사람을 판단하는 것이 편견이에요. 선수들은 실력으로 그 생각을 바꾸고 있어요."
+    },
+    {
+     "t": "mc",
+     "q": "나이, 장애와 상관없이 누구나 쉽게 쓸 수 있도록 처음부터 물건과 공간을 설계하는 것을 무엇이라고 하나요?",
+     "o": [
+      "유니버설 디자인",
+      "인테리어 디자인",
+      "패션 디자인",
+      "로고 디자인"
+     ],
+     "a": 0,
+     "ex": "유니버설 디자인은 ‘모두를 위한 디자인’이에요. 예: 문턱 없는 출입구, 큰 글씨 안내판."
+    }
+   ],
+   "write": {
+    "q": "우리 학교나 동네에서 장애가 있는 사람이 불편할 만한 곳을 하나 찾고, 모두가 함께 쓰기 좋게 바꿀 방법을 제안해 보세요.",
+    "guide": [
+     "어디가 불편할지 장소를 하나 골라 보세요(계단, 화장실, 운동장 등)",
+     "누가, 왜 불편할지 써 보세요",
+     "어떻게 바꾸면 좋을지 구체적으로 써 보세요"
+    ],
+    "min": 50
+   }
+  }
+ },
+ "review_subject": "체육",
+ "review_memo": ""
+}
+</script>
+<script>
+
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const GN = { match: '🃏 카드 짝 맞추기', cipher: '🔐 방탈출 자물쇠', sort: '🗂️ 분류하기', chain: '🔗 빈칸 사슬 잇기', adventure: '🧭 주인공이 되어 선택하기', rhythm: '🥁 리듬 따라 치기' };
+function check(d, subj) {
+  const E = [];
+  if (!Array.isArray(d.quiz) || d.quiz.length !== 10) E.push('퀴즈는 정확히 10문제여야 해요 (지금 ' + ((d.quiz || []).length) + '문제)');
+  (d.quiz || []).forEach((q, i) => {
+    const n = '퀴즈 ' + (i + 1) + '번: ';
+    if (!['ox', 'mc', 'order'].includes(q.t)) E.push(n + '종류(t)는 ox, mc, order 중 하나');
+    if (!q.q) E.push(n + '질문(q)이 비었어요');
+    if (q.t === 'ox' && typeof q.a !== 'boolean') E.push(n + 'O/X 정답(a)은 true 또는 false');
+    if (q.t === 'mc' && (!Array.isArray(q.o) || q.o.length !== 4 || !(q.a >= 0 && q.a <= 3))) E.push(n + '보기(o)는 4개, 정답(a)은 0~3 번호');
+    if (q.t === 'order' && (!Array.isArray(q.items) || q.items.length < 3 || new Set(q.items).size !== q.items.length)) E.push(n + '순서 카드(items)는 서로 다른 3개 이상');
+  });
+  const g = d.game || {};
+  const G = {
+    match: () => g.pairs?.length === 6 && new Set(g.pairs.flat()).size === 12 || '짝(pairs)은 정확히 6쌍, 12개 글자가 모두 달라야 해요',
+    cipher: () => g.locks?.length >= 3 && g.locks.every(l => l.clue && l.answer) || '자물쇠(locks)는 3개 이상, 단서(clue)와 정답(answer) 필요',
+    sort: () => g.bins?.length >= 2 && g.bins.length <= 3 && g.items?.length >= 6 && g.items.every(it => it.bin >= 0 && it.bin < g.bins.length) || '칸(bins) 2~3개, 카드(items) 6개 이상, 각 카드의 bin은 칸 번호(0부터)',
+    chain: () => g.slots?.length >= 3 && g.parts?.length === g.slots.length && new Set([...g.parts, ...(g.decoys || [])]).size === g.parts.length + (g.decoys || []).length || '빈칸(slots)과 정답 카드(parts) 수가 같고, 함정(decoys)과 겹치면 안 돼요',
+    adventure: () => g.scenes?.length >= 4 && g.scenes.every(s => s.choices?.filter(c => c.ok).length === 1) || '장면(scenes) 4개 이상, 장면마다 정답(ok:true) 선택지는 딱 1개',
+    rhythm: () => g.patterns?.length >= 1 && g.patterns.every(p => /^[x.]{16}$/.test(p.steps)) || '리듬(steps)은 x와 . 으로 된 16칸',
+  };
+  if (!G[g.type]) E.push('게임 종류(type)를 알 수 없어요: ' + g.type); else { const r = G[g.type](); if (r !== true) E.push('게임: ' + r); }
+  const sm = (d.subject || {})[subj];
+  if (!sm) E.push(subj + ' 교과 미션이 없어요');
+  else {
+    (sm.items || []).forEach((q, i) => { const n = '교과 문제 ' + (i + 1) + '번: ';
+      if (!['ox', 'mc', 'num'].includes(q.t)) E.push(n + '종류(t)는 ox, mc, num 중 하나');
+      if (q.t === 'num' && typeof q.a !== 'number') E.push(n + '숫자 정답(a)은 따옴표 없는 숫자');
+      if (q.t === 'mc' && (!Array.isArray(q.o) || q.o.length < 2 || !(q.a >= 0 && q.a < q.o.length))) E.push(n + '보기(o)와 정답 번호(a) 확인');
+      if (q.t === 'ox' && typeof q.a !== 'boolean') E.push(n + 'O/X 정답(a)은 true 또는 false'); });
+    const w = sm.write || {}; if (!w.q && !(w.parts?.length && w.parts.every(x => x.q))) E.push('생각 쓰기 질문(write)이 없어요');
+  }
+  return E;
+}
+function render(d, subj) {
+  const qz = (d.quiz || []).map((q, i) => {
+    let a = '';
+    if (q.t === 'ox') a = '<div class="ans">정답: ' + (q.a ? '⭕ 맞다' : '❌ 틀리다') + '</div>';
+    else if (q.t === 'mc') a = '<ol class="opts">' + (q.o || []).map((o, k) => '<li class="' + (k === q.a ? 'ok' : '') + '">' + esc(o) + (k === q.a ? ' ✔' : '') + '</li>').join('') + '</ol>';
+    else a = '<div class="small">바른 순서:</div><ol class="opts">' + (q.items || []).map(t => '<li>' + esc(t) + '</li>').join('') + '</ol>';
+    return '<div class="item"><div class="qn">' + (i + 1) + '. <span class="tag">' + ({ ox: 'O/X', mc: '4지선다', order: '순서 맞추기' }[q.t] || q.t) + '</span> ' + esc(q.q) + '</div>' + a + (q.ex ? '<div class="ex">해설: ' + esc(q.ex) + '</div>' : '') + '</div>';
+  }).join('');
+  const g = d.game || {}; let gm = '';
+  if (g.type === 'match') gm = '<table><tr><th>카드 1</th><th>짝 카드</th></tr>' + (g.pairs || []).map(p => '<tr><td>' + esc(p[0]) + '</td><td>' + esc(p[1]) + '</td></tr>').join('') + '</table>';
+  if (g.type === 'cipher') gm = (g.locks || []).map((l, i) => '<div class="item"><div class="qn">🔒 자물쇠 ' + (i + 1) + '</div><div>' + esc(l.clue) + '</div><div class="ans">정답: ' + esc(l.answer) + ((l.accept || []).length ? ' <span class="small">(이것도 정답: ' + l.accept.map(esc).join(', ') + ')</span>' : '') + '</div>' + (l.hint ? '<div class="ex">💡 힌트: ' + esc(l.hint) + '</div>' : '') + (l.ok ? '<div class="ex">열렸을 때: ' + esc(l.ok) + '</div>' : '') + '</div>').join('');
+  if (g.type === 'sort') gm = '<div class="small">칸: ' + (g.bins || []).map((b, k) => k + '=' + esc(b)).join(' · ') + '</div><table><tr><th>카드</th><th>들어갈 칸</th><th>까닭</th></tr>' + (g.items || []).map(it => '<tr><td>' + esc(it.text) + '</td><td>' + esc((g.bins || [])[it.bin]) + '</td><td>' + esc(it.why || '') + '</td></tr>').join('') + '</table>';
+  if (g.type === 'chain') gm = '<table><tr><th>빈칸 이름</th><th>들어갈 카드</th></tr>' + (g.slots || []).map((s, k) => '<tr><td>' + esc(s) + '</td><td>' + esc((g.parts || [])[k]) + '</td></tr>').join('') + '</table><div class="small">함정 카드: ' + (g.decoys || []).map(esc).join(', ') + '</div>';
+  if (g.type === 'adventure') gm = (g.scenes || []).map((s, i) => '<div class="item"><div class="qn">장면 ' + (i + 1) + '</div><div>' + esc(s.text) + '</div><ul class="opts">' + (s.choices || []).map(c => '<li class="' + (c.ok ? 'ok' : '') + '">' + esc(c.t) + (c.ok ? ' ✔' : '') + (c.fb ? '<div class="ex">→ ' + esc(c.fb) + '</div>' : '') + '</li>').join('') + '</ul></div>').join('');
+  if (g.type === 'rhythm') gm = '<div class="small">빠르기 ' + (g.bpm || 90) + ' BPM · 16칸 중 x 칸에서 두드림</div>' + (g.patterns || []).map((p, i) => '<div class="item"><div class="qn">리듬 ' + (i + 1) + ' · ' + esc(p.name) + '</div><div class="steps">' + [...(p.steps || '')].map((c, k) => '<i class="' + (c === 'x' ? 'x' : '') + (k % 4 === 0 ? ' b' : '') + '"></i>').join('') + '</div><div class="small">' + esc(p.about || '') + '</div></div>').join('');
+  const sm = (d.subject || {})[subj] || {};
+  const si = (sm.items || []).map((q, i) => {
+    let a = q.t === 'num' ? '<div class="ans">정답: ' + esc(q.a) + ' ' + esc(q.unit || '') + (q.tol ? ' (±' + q.tol + ' 허용)' : '') + '</div>'
+      : q.t === 'ox' ? '<div class="ans">정답: ' + (q.a ? '⭕' : '❌') + '</div>'
+      : '<ol class="opts">' + (q.o || []).map((o, k) => '<li class="' + (k === q.a ? 'ok' : '') + '">' + esc(o) + (k === q.a ? ' ✔' : '') + '</li>').join('') + '</ol>';
+    return '<div class="item"><div class="qn">' + (i + 1) + '. <span class="tag">' + ({ ox: 'O/X', mc: '선택', num: '숫자 입력' }[q.t] || q.t) + '</span> ' + esc(q.q) + '</div>' + a + (q.hint ? '<div class="ex">💡 틀렸을 때 힌트: ' + esc(q.hint) + '</div>' : '') + (q.ex ? '<div class="ex">풀이: ' + esc(q.ex) + '</div>' : '') + '</div>';
+  }).join('');
+  const w = sm.write || {};
+  const guide = gs => (gs || []).length ? '<ul class="guide">' + gs.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' : '';
+  const wr = w.parts ? (w.q ? '<div>' + esc(w.q) + '</div>' : '') + w.parts.map((p, k) => '<div class="item"><div class="qn">' + (k + 1) + '. ' + esc(p.q) + '</div>' + guide(p.guide) + '</div>').join('') + '<div class="small">질문마다 ' + (w.min || 20) + '자 이상</div>'
+    : '<div class="item"><div class="qn">' + esc(w.q) + '</div>' + guide(w.guide) + '<div class="small">' + (w.min || 50) + '자 이상</div></div>';
+  return '<section><h2>① 영화 이해 퀴즈 <span class="small">10문제 중 7개 이상 맞히면 통과 · 문제 순서와 4지선다 보기는 학생 화면에서 섞여요</span></h2>' + qz + '</section>'
+    + '<section><h2>② 게임 미션 · ' + esc(GN[g.type] || g.type) + '</h2><div class="item"><div class="qn">' + esc(g.title) + '</div><div>' + esc(g.intro || '') + '</div></div>' + gm + '</section>'
+    + '<section><h2>③ ' + esc(subj) + ' 미션 · ' + esc(sm.title || '') + '</h2>' + si + '<h3>✍️ 생각 쓰기</h3>' + wr + '</section>'
+    + '<section><h2>④ 나의 감상 <span class="small">(모든 영화 공통)</span></h2><div class="item">별점 · 기억에 남는 대사나 장면 · 소감 30자 이상</div></section>';
+}
+
+(function () {
+  const box = document.getElementById('check'); let d;
+  try { d = JSON.parse(document.getElementById('activity-data').textContent); }
+  catch (e) { box.innerHTML = '<div class="bad">⚠ 데이터(JSON) 문법 오류: ' + esc(e.message) + '<br>AI에게 "JSON 문법 오류를 고쳐 줘"라고 이 문장과 함께 보내 주세요.</div>'; return; }
+  const subj = d.review_subject || "체육";
+  const E = check(d, subj);
+  box.innerHTML = E.length ? '<div class="bad">⚠ 형식 검사에서 고칠 점 ' + E.length + '개<ul>' + E.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>이 목록을 AI에게 보여 주고 고쳐 달라고 해 주세요.</div>' : '<div class="ok-msg">✅ 형식 검사 통과 — 이대로 학생 사이트에 넣을 수 있어요</div>';
+  const m = document.getElementById('memo'); if (m) m.textContent = d.review_memo;
+  document.getElementById('view').innerHTML = render(d, subj);
+})();
+</script></body></html>
