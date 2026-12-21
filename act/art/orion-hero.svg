@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 340">
+  <defs>
+    <linearGradient id="ori-h-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0d1440"/>
+      <stop offset="0.6" stop-color="#2a2a78"/>
+      <stop offset="1" stop-color="#5a3f8f"/>
+    </linearGradient>
+    <radialGradient id="ori-h-milky" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#9fb4ff" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#9fb4ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ori-h-dark" cx="0.5" cy="0.35" r="0.65">
+      <stop offset="0" stop-color="#3a3a9a"/>
+      <stop offset="1" stop-color="#1b1b5a"/>
+    </radialGradient>
+    <linearGradient id="ori-h-beam" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#fff3b0" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#fff3b0" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="ori-h-roof" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a2660"/>
+      <stop offset="1" stop-color="#1a1840"/>
+    </linearGradient>
+    <linearGradient id="ori-h-roof2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a3478"/>
+      <stop offset="1" stop-color="#26225a"/>
+    </linearGradient>
+    <radialGradient id="ori-h-moon" cx="0.4" cy="0.4" r="0.6">
+      <stop offset="0" stop-color="#fffbe0"/>
+      <stop offset="1" stop-color="#ffe7a0"/>
+    </radialGradient>
+    <path id="ori-h-st" d="M0 -6 L1.6 -1.6 L6 0 L1.6 1.6 L0 6 L-1.6 1.6 L-6 0 L-1.6 -1.6 Z"/>
+  </defs>
+
+  <rect width="800" height="340" fill="url(#ori-h-sky)"/>
+  <ellipse cx="420" cy="110" rx="420" ry="60" fill="url(#ori-h-milky)" transform="rotate(-12 420 110)"/>
+
+  <!-- stars -->
+  <g fill="#fff">
+    <circle cx="40" cy="30" r="1.5"/><circle cx="90" cy="80" r="1.2"/><circle cx="150" cy="40" r="1.8"/><circle cx="210" cy="96" r="1.1"/>
+    <circle cx="260" cy="24" r="1.4"/><circle cx="310" cy="70" r="1"/><circle cx="350" cy="30" r="1.6"/><circle cx="60" cy="140" r="1.2"/>
+    <circle cx="120" cy="190" r="1"/><circle cx="250" cy="150" r="1.3"/><circle cx="700" cy="30" r="1.6"/><circle cx="760" cy="80" r="1.2"/>
+    <circle cx="740" cy="160" r="1.4"/><circle cx="780" cy="220" r="1"/><circle cx="20" cy="220" r="1.2"/><circle cx="180" cy="130" r="1"/>
+  </g>
+  <g fill="#ffe7a0">
+    <use href="#ori-h-st" transform="translate(110 56)"/>
+    <use href="#ori-h-st" transform="translate(290 120) scale(0.8)"/>
+    <use href="#ori-h-st" transform="translate(744 120)"/>
+    <use href="#ori-h-st" transform="translate(40 180) scale(0.7)"/>
+  </g>
+
+  <!-- crescent moon -->
+  <circle cx="200" cy="70" r="30" fill="url(#ori-h-moon)"/>
+  <circle cx="214" cy="60" r="26" fill="#121a4c"/>
+
+  <!-- friendly giant shadow friend -->
+  <g>
+    <path d="M440 340 C 430 250 440 150 480 104 C 520 58 620 50 668 92 C 712 130 720 220 716 340 Z" fill="url(#ori-h-dark)"/>
+    <!-- arms resting on roofs -->
+    <path d="M462 220 C 420 220 400 236 392 252 C 410 248 430 246 452 248 Z" fill="#232368"/>
+    <path d="M706 214 C 744 220 764 238 770 256 C 752 250 734 248 712 248 Z" fill="#232368"/>
+    <!-- starry speckles in body -->
+    <g fill="#c9d4ff" opacity="0.7">
+      <circle cx="500" cy="160" r="1.6"/><circle cx="640" cy="150" r="1.4"/><circle cx="560" cy="240" r="1.2"/><circle cx="680" cy="230" r="1.6"/>
+      <circle cx="520" cy="270" r="1.4"/><circle cx="600" cy="90" r="1.2"/><circle cx="470" cy="210" r="1.1"/>
+    </g>
+    <!-- star eyes -->
+    <g fill="#ffe27a">
+      <path d="M548 132 L 553 145 L 566 150 L 553 155 L 548 168 L 543 155 L 530 150 L 543 145 Z"/>
+      <path d="M628 132 L 633 145 L 646 150 L 633 155 L 628 168 L 623 155 L 610 150 L 623 145 Z"/>
+    </g>
+    <circle cx="548" cy="150" r="22" fill="#ffe27a" opacity="0.12"/>
+    <circle cx="628" cy="150" r="22" fill="#ffe27a" opacity="0.12"/>
+    <!-- gentle smile & cheeks -->
+    <path d="M570 184 Q 588 198 606 184" stroke="#ffe27a" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <ellipse cx="528" cy="178" rx="10" ry="5" fill="#9a7bd8" opacity="0.5"/>
+    <ellipse cx="648" cy="178" rx="10" ry="5" fill="#9a7bd8" opacity="0.5"/>
+  </g>
+
+  <!-- flashlight beam toward the friend -->
+  <path d="M312 238 L 520 120 L 560 196 Z" fill="url(#ori-h-beam)" opacity="0.6"/>
+
+  <!-- back row houses -->
+  <g fill="url(#ori-h-roof2)">
+    <path d="M0 340 L 0 250 L 40 222 L 80 250 L 80 340 Z"/>
+    <path d="M80 340 L 80 240 L 150 240 L 150 340 Z"/>
+    <path d="M600 340 L 600 262 L 650 232 L 700 262 L 700 340 Z"/>
+    <path d="M700 340 L 700 250 L 800 250 L 800 340 Z"/>
+  </g>
+  <g fill="#ffd97a">
+    <rect x="28" y="262" width="14" height="16" rx="2"/><rect x="100" y="258" width="14" height="16" rx="2" opacity="0.5"/>
+    <rect x="642" y="276" width="16" height="18" rx="2"/><rect x="730" y="266" width="14" height="16" rx="2"/>
+  </g>
+
+  <!-- front rooftop where boy sits -->
+  <path d="M150 340 L 150 268 L 250 252 L 470 252 L 520 268 L 520 340 Z" fill="url(#ori-h-roof)"/>
+  <path d="M150 268 L 250 252 L 470 252 L 520 268" fill="none" stroke="#4a4290" stroke-width="4" stroke-linejoin="round"/>
+  <g stroke="#2e2a6a" stroke-width="2" opacity="0.8">
+    <path d="M170 284 H 510 M160 300 H 515 M155 316 H 518"/>
+  </g>
+  <!-- chimney -->
+  <rect x="420" y="214" width="34" height="40" fill="#3a2f6e"/>
+  <rect x="414" y="208" width="46" height="10" rx="2" fill="#4a3f88"/>
+  <!-- window glow in roof -->
+  <rect x="200" y="292" width="26" height="22" rx="3" fill="#ffd97a"/>
+  <path d="M213 292 V 314 M200 303 H 226" stroke="#c99a3a" stroke-width="2"/>
+
+  <!-- boy in pajamas sitting -->
+  <g>
+    <!-- legs dangling forward -->
+    <path d="M296 248 L 296 272" stroke="#7fb4ff" stroke-width="11" stroke-linecap="round"/>
+    <path d="M314 248 L 316 272" stroke="#7fb4ff" stroke-width="11" stroke-linecap="round"/>
+    <ellipse cx="295" cy="276" rx="7" ry="4.5" fill="#f2c29a"/>
+    <ellipse cx="318" cy="276" rx="7" ry="4.5" fill="#f2c29a"/>
+    <!-- body -->
+    <path d="M286 216 C 286 204 324 204 324 216 L 326 252 L 284 252 Z" fill="#7fb4ff"/>
+    <g stroke="#5a8ee0" stroke-width="3">
+      <path d="M286 224 H 324 M285 236 H 325"/>
+    </g>
+    <g fill="#ffe27a"><circle cx="305" cy="220" r="2"/><circle cx="305" cy="232" r="2"/><circle cx="305" cy="244" r="2"/></g>
+    <!-- arm holding flashlight up toward the friend -->
+    <path d="M320 216 C 330 222 336 230 334 238" stroke="#7fb4ff" stroke-width="9" fill="none" stroke-linecap="round"/>
+    <circle cx="334" cy="238" r="5" fill="#f2c29a"/>
+    <rect x="326" y="228" width="22" height="9" rx="3" fill="#f08a24" transform="rotate(-30 334 236)"/>
+    <rect x="344" y="222" width="5" height="11" rx="1.5" fill="#fff6c8" transform="rotate(-30 334 236)"/>
+    <!-- other arm hugging knee -->
+    <path d="M290 216 C 282 228 284 242 294 248" stroke="#7fb4ff" stroke-width="9" fill="none" stroke-linecap="round"/>
+    <circle cx="295" cy="248" r="5" fill="#f2c29a"/>
+    <!-- head -->
+    <circle cx="305" cy="190" r="18" fill="#f2c29a"/>
+    <path d="M287 188 C 284 168 304 162 316 168 C 326 170 328 182 323 190 C 318 182 308 178 298 182 C 294 186 290 188 287 188 Z" fill="#4a2e22"/>
+    <path d="M292 176 C 292 164 300 160 304 166 C 306 158 316 158 316 166 C 322 162 328 170 322 178 Z" fill="#4a2e22"/>
+    <!-- face looking up-right -->
+    <circle cx="303" cy="192" r="2.2" fill="#2a1d24"/>
+    <circle cx="315" cy="191" r="2.2" fill="#2a1d24"/>
+    <circle cx="303.7" cy="191.2" r="0.7" fill="#fff"/>
+    <circle cx="315.7" cy="190.2" r="0.7" fill="#fff"/>
+    <path d="M305 200 Q 310 204 315 199" stroke="#a5523e" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+    <ellipse cx="297" cy="198" rx="3.4" ry="2" fill="#f09a9a" opacity="0.6"/>
+    <ellipse cx="320" cy="197" rx="3.4" ry="2" fill="#f09a9a" opacity="0.6"/>
+  </g>
+
+  <!-- drifting sparkles from beam -->
+  <g fill="#fff3b0">
+    <circle cx="400" cy="196" r="2"/><circle cx="452" cy="160" r="1.6"/><circle cx="480" cy="182" r="2.2"/>
+  </g>
+</svg>

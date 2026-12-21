@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 260">
+  <defs>
+    <linearGradient id="finaleS-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#dfe3ea"/>
+      <stop offset="1" stop-color="#c9ced9"/>
+    </linearGradient>
+    <linearGradient id="finaleS-wood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8b6748"/>
+      <stop offset="1" stop-color="#6b4e37"/>
+    </linearGradient>
+    <linearGradient id="finaleS-gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e8cc7a"/>
+      <stop offset="1" stop-color="#b8923e"/>
+    </linearGradient>
+    <radialGradient id="finaleS-flame" cx="0.5" cy="0.6" r="0.5">
+      <stop offset="0" stop-color="#fff3c4" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#ffcf6b" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="260" fill="url(#finaleS-bg)"/>
+  <!-- wall panels -->
+  <g fill="#d3d8e1">
+    <rect x="40" y="20" width="150" height="150" rx="6"/><rect x="610" y="20" width="150" height="150" rx="6"/>
+  </g>
+  <g fill="none" stroke="#bfc5d1" stroke-width="3">
+    <rect x="52" y="32" width="126" height="126" rx="4"/><rect x="622" y="32" width="126" height="126" rx="4"/>
+  </g>
+  <!-- tall window light -->
+  <path d="M360 0 h80 l40 180 h-160 z" fill="#ffffff" opacity="0.25"/>
+  <!-- judge bench -->
+  <g>
+    <rect x="180" y="150" width="440" height="110" fill="url(#finaleS-wood)"/>
+    <rect x="170" y="140" width="460" height="14" rx="3" fill="#9c7655"/>
+    <g fill="none" stroke="#5a412e" stroke-width="3" opacity="0.6">
+      <rect x="200" y="170" width="120" height="74" rx="4"/><rect x="340" y="170" width="120" height="74" rx="4"/><rect x="480" y="170" width="120" height="74" rx="4"/>
+    </g>
+  </g>
+  <!-- scale of justice on bench -->
+  <g transform="translate(400 0)">
+    <rect x="-3" y="40" width="6" height="96" fill="url(#finaleS-gold)"/>
+    <path d="M-26 140 h52 l-8 -12 h-36 z" fill="url(#finaleS-gold)"/>
+    <circle cx="0" cy="36" r="7" fill="url(#finaleS-gold)"/>
+    <rect x="-80" y="46" width="160" height="5" rx="2.5" fill="url(#finaleS-gold)"/>
+    <g stroke="#b8923e" stroke-width="1.8">
+      <line x1="-76" y1="50" x2="-96" y2="98"/><line x1="-76" y1="50" x2="-56" y2="98"/>
+      <line x1="76" y1="50" x2="56" y2="98"/><line x1="76" y1="50" x2="96" y2="98"/>
+    </g>
+    <path d="M-102 98 h52 q-4 16 -26 16 q-22 0 -26 -16z" fill="url(#finaleS-gold)"/>
+    <path d="M50 98 h52 q-4 16 -26 16 q-22 0 -26 -16z" fill="url(#finaleS-gold)"/>
+  </g>
+  <!-- book (open) on bench left -->
+  <g transform="translate(192 116) scale(0.86)">
+    <path d="M0 28 q30 -10 56 0 v-26 q-26 -10 -56 0 z" fill="#f6f1e3"/>
+    <path d="M56 28 q26 -10 56 0 v-26 q-30 -10 -56 0 z" fill="#efe8d4"/>
+    <path d="M-4 30 q32 -10 60 0 q28 -10 60 0 v4 q-32 -8 -60 2 q-28 -10 -60 -2 z" fill="#5a4a6b"/>
+    <g stroke="#b3ab95" stroke-width="1.6"><line x1="10" y1="10" x2="46" y2="6"/><line x1="10" y1="17" x2="46" y2="13"/><line x1="66" y1="6" x2="102" y2="10"/><line x1="66" y1="13" x2="102" y2="17"/></g>
+  </g>
+  <!-- remembrance candles right on bench -->
+  <g transform="translate(508 0)">
+    <g>
+      <circle cx="0" cy="96" r="22" fill="url(#finaleS-flame)"/>
+      <rect x="-9" y="106" width="18" height="34" rx="3" fill="#f6f1e3"/>
+      <path d="M0 86 q-7 10 0 18 q7 -8 0 -18z" fill="#ffc857"/>
+      <path d="M0 94 q-3 5 0 9 q3 -4 0 -9z" fill="#fff6d6"/>
+    </g>
+    <g transform="translate(34 8)">
+      <circle cx="0" cy="96" r="20" fill="url(#finaleS-flame)"/>
+      <rect x="-8" y="106" width="16" height="26" rx="3" fill="#f6f1e3"/>
+      <path d="M0 88 q-6 9 0 16 q6 -7 0 -16z" fill="#ffc857"/>
+      <path d="M0 95 q-3 4 0 8 q3 -4 0 -8z" fill="#fff6d6"/>
+    </g>
+    <g transform="translate(64 -6)">
+      <circle cx="0" cy="96" r="22" fill="url(#finaleS-flame)"/>
+      <rect x="-9" y="106" width="18" height="40" rx="3" fill="#f6f1e3"/>
+      <path d="M0 86 q-7 10 0 18 q7 -8 0 -18z" fill="#ffc857"/>
+      <path d="M0 94 q-3 5 0 9 q3 -4 0 -9z" fill="#fff6d6"/>
+    </g>
+  </g>
+  <!-- olive branch (peace / memory) left panel -->
+  <g transform="translate(115 95)" fill="#8aa37a">
+    <path d="M-40 30 Q0 0 40 -30" fill="none" stroke="#6d8560" stroke-width="3"/>
+    <ellipse cx="-26" cy="16" rx="10" ry="4" transform="rotate(-50 -26 16)"/>
+    <ellipse cx="-16" cy="22" rx="10" ry="4" transform="rotate(20 -16 22)"/>
+    <ellipse cx="-6" cy="2" rx="10" ry="4" transform="rotate(-50 -6 2)"/>
+    <ellipse cx="6" cy="8" rx="10" ry="4" transform="rotate(20 6 8)"/>
+    <ellipse cx="14" cy="-12" rx="10" ry="4" transform="rotate(-50 14 -12)"/>
+    <ellipse cx="26" cy="-6" rx="10" ry="4" transform="rotate(20 26 -6)"/>
+  </g>
+  <!-- dove-like soft shape right panel: simple star of light -->
+  <g transform="translate(685 95)" fill="#f2e3b3" opacity="0.9">
+    <circle r="22" fill="#fff6d6" opacity="0.6"/>
+    <path d="M0 -14 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 l10 -4 z"/>
+  </g>
+</svg>

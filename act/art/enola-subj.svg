@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 260">
+  <defs>
+    <linearGradient id="eno-s-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f3e3c8"/>
+      <stop offset="1" stop-color="#e6cda6"/>
+    </linearGradient>
+    <linearGradient id="eno-s-page" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fffaf0"/>
+      <stop offset="0.9" stop-color="#f7ecd6"/>
+      <stop offset="1" stop-color="#e9d6b3"/>
+    </linearGradient>
+    <linearGradient id="eno-s-page2" x1="1" y1="0" x2="0" y2="0">
+      <stop offset="0" stop-color="#fffaf0"/>
+      <stop offset="0.9" stop-color="#f7ecd6"/>
+      <stop offset="1" stop-color="#e9d6b3"/>
+    </linearGradient>
+    <linearGradient id="eno-s-quill" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#d9d2f0"/>
+    </linearGradient>
+    <linearGradient id="eno-s-env" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fbf1dc"/>
+      <stop offset="1" stop-color="#efdcb8"/>
+    </linearGradient>
+    <g id="eno-s-tile">
+      <rect x="2" y="3" width="34" height="34" rx="5" fill="#8a6440" opacity="0.35"/>
+      <rect x="0" y="0" width="34" height="34" rx="5" fill="#f4dca8"/>
+      <rect x="0" y="0" width="34" height="34" rx="5" fill="none" stroke="#c9a26a" stroke-width="2"/>
+      <rect x="4" y="3" width="26" height="4" rx="2" fill="#fff" opacity="0.6"/>
+    </g>
+  </defs>
+
+  <rect width="800" height="260" fill="url(#eno-s-bg)"/>
+  <!-- desk texture -->
+  <g stroke="#d8bb8e" stroke-width="2" fill="none" opacity="0.6">
+    <path d="M0 40 C 200 30 400 50 800 36"/><path d="M0 120 C 220 110 520 130 800 116"/><path d="M0 210 C 260 200 520 220 800 206"/>
+  </g>
+
+  <!-- envelope with wax seal (left) -->
+  <g transform="rotate(-10 130 120)">
+    <rect x="52" y="70" width="160" height="104" rx="6" fill="#6b4a2a" opacity="0.2" transform="translate(5 6)"/>
+    <rect x="52" y="70" width="160" height="104" rx="6" fill="url(#eno-s-env)"/>
+    <path d="M52 76 L 132 128 L 212 76" fill="none" stroke="#d1b384" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M52 168 L 112 118 M212 168 L 152 118" stroke="#e0c79c" stroke-width="2"/>
+    <circle cx="132" cy="128" r="15" fill="#b8323f"/>
+    <circle cx="132" cy="128" r="10" fill="none" stroke="#8e1f2c" stroke-width="2"/>
+    <path d="M132 121 C 136 125 136 131 132 135 C 128 131 128 125 132 121 Z" fill="#8e1f2c"/>
+    <!-- stamp -->
+    <rect x="176" y="80" width="24" height="28" rx="2" fill="#fff" stroke="#c9a26a" stroke-dasharray="3 2"/>
+    <circle cx="188" cy="94" r="7" fill="#7aa85e"/>
+  </g>
+
+  <!-- open notebook (center) -->
+  <g>
+    <ellipse cx="400" cy="214" rx="170" ry="10" fill="#6b4a2a" opacity="0.25"/>
+    <path d="M236 40 L 400 52 L 564 40 L 568 206 L 400 214 L 232 206 Z" fill="#7a3446"/>
+    <path d="M244 38 C 300 32 360 36 400 50 L 400 206 C 360 194 300 192 244 198 Z" fill="url(#eno-s-page)"/>
+    <path d="M556 38 C 500 32 440 36 400 50 L 400 206 C 440 194 500 192 556 198 Z" fill="url(#eno-s-page2)"/>
+    <path d="M400 50 L 400 206" stroke="#d9c29a" stroke-width="2"/>
+    <!-- left page: sketch of flower + abstract writing -->
+    <g stroke="#b9c7de" stroke-width="1.5">
+      <path d="M262 70 H 384 M262 88 H 384 M262 106 H 384 M262 124 H 384 M262 142 H 384 M262 160 H 384 M262 178 H 384"/>
+    </g>
+    <g stroke="#4a4f7a" stroke-width="3" stroke-linecap="round">
+      <path d="M268 66 H 330"/><path d="M268 84 H 312"/><path d="M268 102 H 324"/>
+    </g>
+    <g transform="translate(330 146)">
+      <path d="M0 30 C -2 16 2 4 0 -6" stroke="#5f8f4a" stroke-width="2.5" fill="none"/>
+      <circle cx="0" cy="-16" r="7" fill="none" stroke="#c2506a" stroke-width="2.5"/>
+      <circle cx="-9" cy="-8" r="7" fill="none" stroke="#c2506a" stroke-width="2.5"/>
+      <circle cx="9" cy="-8" r="7" fill="none" stroke="#c2506a" stroke-width="2.5"/>
+      <circle cx="0" cy="-9" r="3" fill="#e7b44c"/>
+    </g>
+    <path d="M272 170 C 286 160 296 178 310 166" stroke="#c2506a" stroke-width="2" fill="none" stroke-dasharray="4 4"/>
+    <!-- right page: abstract lines + checkbox list + doodled magnifier -->
+    <g stroke="#b9c7de" stroke-width="1.5">
+      <path d="M416 70 H 540 M416 88 H 540 M416 106 H 540 M416 124 H 540 M416 142 H 540 M416 160 H 540 M416 178 H 540"/>
+    </g>
+    <g fill="none" stroke="#4a4f7a" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+      <rect x="420" y="59" width="10" height="10" rx="2"/><path d="M422 63 L 425 67 L 432 58"/>
+      <rect x="420" y="77" width="10" height="10" rx="2"/><path d="M422 81 L 425 85 L 432 76"/>
+      <rect x="420" y="95" width="10" height="10" rx="2"/>
+    </g>
+    <g stroke="#4a4f7a" stroke-width="3" stroke-linecap="round">
+      <path d="M440 64 H 500"/><path d="M440 82 H 520"/><path d="M440 100 H 486"/>
+    </g>
+    <circle cx="470" cy="150" r="16" fill="none" stroke="#4a4f7a" stroke-width="3"/>
+    <path d="M482 162 L 496 176" stroke="#4a4f7a" stroke-width="4" stroke-linecap="round"/>
+    <path d="M506 138 L 509 145 L 516 146 L 511 151 L 512 158 L 506 154 L 500 158 L 501 151 L 496 146 L 503 145 Z" fill="#e7b44c"/>
+    <!-- ribbon bookmark -->
+    <path d="M520 202 L 520 238 L 528 230 L 536 238 L 536 200" fill="#2f7d64"/>
+  </g>
+
+  <!-- inkwell + quill (right) -->
+  <g>
+    <ellipse cx="660" cy="206" rx="46" ry="8" fill="#6b4a2a" opacity="0.25"/>
+    <path d="M626 160 Q 626 150 636 150 L 684 150 Q 694 150 694 160 L 698 196 Q 698 206 688 206 L 632 206 Q 622 206 622 196 Z" fill="#2c3550"/>
+    <rect x="642" y="138" width="36" height="14" rx="4" fill="#3d4866"/>
+    <ellipse cx="660" cy="138" rx="18" ry="5" fill="#1a1f30"/>
+    <path d="M634 162 Q 640 156 646 160" stroke="#6a7aa6" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <!-- quill -->
+    <path d="M662 140 C 670 100 700 54 742 22 C 736 54 716 96 670 140 Z" fill="url(#eno-s-quill)"/>
+    <path d="M662 140 C 676 110 700 70 742 22" stroke="#a69cc9" stroke-width="2" fill="none"/>
+    <g stroke="#c9c1e6" stroke-width="1.5">
+      <path d="M690 80 L 706 78 M700 64 L 716 60 M682 96 L 696 98 M680 110 L 666 104 M694 88 L 680 84"/>
+    </g>
+  </g>
+
+  <!-- blank word tiles (bottom) -->
+  <g>
+    <use href="#eno-s-tile" x="96" y="200" transform="rotate(-6 113 217)"/>
+    <use href="#eno-s-tile" x="140" y="206"/>
+    <use href="#eno-s-tile" x="184" y="202" transform="rotate(5 201 219)"/>
+    <use href="#eno-s-tile" x="596" y="214" transform="rotate(-4 613 231)"/>
+    <use href="#eno-s-tile" x="712" y="208" transform="rotate(8 729 225)"/>
+  </g>
+  <g fill="#8a5a3a">
+    <circle cx="157" cy="223" r="4"/>
+    <path d="M201 212 L 207 220 L 201 228 L 195 220 Z" transform="rotate(5 201 219)"/>
+    <path d="M613 224 L 615 229 L 620 230 L 616 233 L 617 238 L 613 235 L 609 238 L 610 233 L 606 230 L 611 229 Z"/>
+    <rect x="723" y="219" width="12" height="12" rx="2" transform="rotate(8 729 225)"/>
+    <path d="M108 222 H 118 M113 217 V 227" stroke="#8a5a3a" stroke-width="3" stroke-linecap="round" transform="rotate(-6 113 222)"/>
+  </g>
+</svg>

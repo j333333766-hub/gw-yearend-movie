@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 260">
+  <defs>
+    <linearGradient id="ironmanG-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4c1d95"/>
+      <stop offset="0.55" stop-color="#db2777"/>
+      <stop offset="1" stop-color="#fb923c"/>
+    </linearGradient>
+    <linearGradient id="ironmanG-dune1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f59e0b"/>
+      <stop offset="1" stop-color="#d97706"/>
+    </linearGradient>
+    <linearGradient id="ironmanG-dune2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fbbf24"/>
+      <stop offset="1" stop-color="#f59e0b"/>
+    </linearGradient>
+    <linearGradient id="ironmanG-rock" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#a16207"/>
+      <stop offset="1" stop-color="#713f12"/>
+    </linearGradient>
+    <radialGradient id="ironmanG-cave" cx="0.5" cy="0.75" r="0.7">
+      <stop offset="0" stop-color="#1e3a8a"/>
+      <stop offset="1" stop-color="#0b0f24"/>
+    </radialGradient>
+    <radialGradient id="ironmanG-glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#67e8f9" stop-opacity="0.8"/>
+      <stop offset="1" stop-color="#67e8f9" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ironmanG-lantern" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fef08a" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#fde047" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ironmanG-sun" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fff7ed"/>
+      <stop offset="0.5" stop-color="#fdba74"/>
+      <stop offset="1" stop-color="#fdba74" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="800" height="260" fill="url(#ironmanG-sky)"/>
+  <circle cx="130" cy="150" r="70" fill="url(#ironmanG-sun)"/>
+  <g fill="#fdf4ff" opacity="0.8">
+    <circle cx="520" cy="22" r="1.5"/><circle cx="610" cy="40" r="1.2"/><circle cx="700" cy="18" r="1.6"/><circle cx="300" cy="30" r="1.2"/><circle cx="220" cy="16" r="1.4"/>
+  </g>
+
+  <!-- far dunes -->
+  <path d="M0 170 Q120 140 240 162 T480 158 T800 150 V260 H0 Z" fill="url(#ironmanG-dune1)" opacity="0.85"/>
+  <!-- rock mountain with cave -->
+  <path d="M270 200 Q300 110 360 86 Q400 66 450 82 Q510 104 540 200 Z" fill="url(#ironmanG-rock)"/>
+  <path d="M360 86 Q400 66 450 82 Q420 84 400 96 Q378 92 360 86 Z" fill="#ca8a04" opacity="0.6"/>
+  <path d="M300 160 q20 -8 30 4 M480 140 q18 -6 28 8 M340 112 q14 -6 24 2" stroke="#854d0e" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <!-- cave mouth -->
+  <path d="M346 204 Q346 120 405 116 Q464 120 464 204 Z" fill="url(#ironmanG-cave)"/>
+  <!-- glowing workbench inside -->
+  <ellipse cx="405" cy="178" rx="60" ry="34" fill="url(#ironmanG-glow)"/>
+  <rect x="374" y="176" width="62" height="7" rx="2" fill="#94a3b8"/>
+  <rect x="378" y="183" width="5" height="18" fill="#475569"/>
+  <rect x="427" y="183" width="5" height="18" fill="#475569"/>
+  <circle cx="405" cy="168" r="8" fill="#a5f3fc"/>
+  <circle cx="405" cy="168" r="4" fill="#ecfeff"/>
+  <rect x="384" y="168" width="10" height="8" rx="1" fill="#64748b"/>
+  <path d="M418 176 l6 -12 l6 2" stroke="#cbd5e1" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <!-- lantern -->
+  <path d="M370 122 q8 6 8 14" stroke="#422006" stroke-width="2" fill="none"/>
+  <circle cx="378" cy="146" r="22" fill="url(#ironmanG-lantern)"/>
+  <rect x="372" y="138" width="12" height="16" rx="3" fill="#fde047" stroke="#713f12" stroke-width="2"/>
+  <rect x="371" y="135" width="14" height="4" rx="1" fill="#713f12"/>
+
+  <!-- near dunes -->
+  <path d="M0 210 Q150 186 300 204 Q400 214 500 200 Q650 184 800 206 V260 H0 Z" fill="url(#ironmanG-dune2)"/>
+
+  <!-- forking paths -->
+  <path d="M370 260 Q385 232 400 210 Q415 232 430 260 Z" fill="#fde68a"/>
+  <path d="M392 236 Q300 222 200 214 L196 220 Q300 232 384 252 Z" fill="#fde68a"/>
+  <path d="M408 236 Q500 222 600 214 L604 220 Q500 232 416 252 Z" fill="#fde68a"/>
+  <g fill="#b45309" opacity="0.5">
+    <circle cx="300" cy="228" r="2"/><circle cx="500" cy="228" r="2"/><circle cx="400" cy="244" r="2"/><circle cx="250" cy="222" r="1.6"/><circle cx="550" cy="222" r="1.6"/>
+  </g>
+
+  <!-- signpost -->
+  <g transform="translate(26 6)">
+    <rect x="448" y="168" width="6" height="58" fill="#78350f"/>
+    <path d="M454 174 h40 l10 8 l-10 8 h-40 z" fill="#fef3c7" stroke="#78350f" stroke-width="2.5"/>
+    <path d="M448 196 h-36 l-10 8 l10 8 h36 z" fill="#fef3c7" stroke="#78350f" stroke-width="2.5"/>
+    <path d="M466 182 h20 M480 177 l6 5 l-6 5" stroke="#b45309" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M436 204 h-18 M424 199 l-6 5 l6 5" stroke="#b45309" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- left choice card -->
+  <g transform="translate(150 80) rotate(-7)">
+    <rect x="0" y="0" width="104" height="80" rx="14" fill="#0f172a" opacity="0.25" transform="translate(4 6)"/>
+    <rect x="0" y="0" width="104" height="80" rx="14" fill="#ffffff"/>
+    <rect x="0" y="0" width="104" height="22" rx="11" fill="#38bdf8"/>
+    <rect x="0" y="11" width="104" height="11" fill="#38bdf8"/>
+    <circle cx="20" cy="11" r="5" fill="#ffffff"/>
+    <!-- wrench + gear icon -->
+    <g transform="translate(52 52)">
+      <circle r="14" fill="none" stroke="#0ea5e9" stroke-width="6" stroke-dasharray="5 4"/>
+      <circle r="6" fill="#0ea5e9"/>
+    </g>
+  </g>
+  <!-- right choice card -->
+  <g transform="translate(548 74) rotate(7)">
+    <rect x="0" y="0" width="104" height="80" rx="14" fill="#0f172a" opacity="0.25" transform="translate(4 6)"/>
+    <rect x="0" y="0" width="104" height="80" rx="14" fill="#ffffff"/>
+    <rect x="0" y="0" width="104" height="22" rx="11" fill="#f97316"/>
+    <rect x="0" y="11" width="104" height="11" fill="#f97316"/>
+    <circle cx="20" cy="11" r="5" fill="#ffffff"/>
+    <!-- lightning icon -->
+    <path d="M58 30 L40 56 H52 L46 72 L66 44 H54 Z" fill="#f59e0b" stroke="#c2410c" stroke-width="2" stroke-linejoin="round"/>
+  </g>
+  <!-- question bubble above cave -->
+  <g transform="translate(405 40)">
+    <circle r="22" fill="#ffffff"/>
+    <path d="M-6 22 l6 12 l6 -12 z" fill="#ffffff"/>
+    <path d="M-8 -6 q0 -10 9 -10 q9 0 9 8 q0 6 -7 9 q-3 2 -3 7" fill="none" stroke="#7c3aed" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="0" cy="13" r="3.2" fill="#7c3aed"/>
+  </g>
+
+  <!-- hearts (lives) -->
+  <g transform="translate(32 26)">
+    <path id="ironmanG-heart" d="M12 21 C-6 9 2 -4 12 4 C22 -4 30 9 12 21 Z" fill="#f43f5e" stroke="#ffffff" stroke-width="2"/>
+    <use href="#ironmanG-heart" x="30"/>
+    <use href="#ironmanG-heart" x="60"/>
+  </g>
+  <!-- seven-step progress -->
+  <g transform="translate(608 30)">
+    <line x1="0" y1="0" x2="156" y2="0" stroke="#ffffff" stroke-opacity="0.5" stroke-width="3"/>
+    <circle cx="0" r="7" fill="#fde047"/><circle cx="26" r="7" fill="#fde047"/><circle cx="52" r="7" fill="#fde047"/>
+    <circle cx="78" r="7" fill="#ffffff" stroke="#fde047" stroke-width="3"/>
+    <circle cx="104" r="6" fill="#ffffff" opacity="0.55"/><circle cx="130" r="6" fill="#ffffff" opacity="0.55"/><circle cx="156" r="6" fill="#ffffff" opacity="0.55"/>
+  </g>
+
+  <!-- small explorer figure at the fork -->
+  <g transform="translate(400 214) scale(0.8)">
+    <ellipse cx="0" cy="44" rx="16" ry="4" fill="#92400e" opacity="0.35"/>
+    <rect x="-8" y="20" width="7" height="24" rx="3" fill="#1e293b"/>
+    <rect x="1" y="20" width="7" height="24" rx="3" fill="#1e293b"/>
+    <path d="M-12 22 q0 -22 12 -22 q12 0 12 22 z" fill="#0ea5e9"/>
+    <rect x="-14" y="2" width="8" height="18" rx="4" fill="#7c2d12"/>
+    <circle cx="0" cy="-8" r="10" fill="#f2c4a0"/>
+    <path d="M-10 -10 q2 -12 12 -10 q8 2 8 10 q-8 -6 -20 0 z" fill="#3f2a1d"/>
+  </g>
+</svg>

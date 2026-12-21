@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 260">
+  <defs>
+    <linearGradient id="hiddenS-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe7c2"/>
+      <stop offset="1" stop-color="#ffc9a8"/>
+    </linearGradient>
+    <pattern id="hiddenS-grid" width="16" height="16" patternUnits="userSpaceOnUse">
+      <path d="M16 0 H0 V16" fill="none" stroke="#9fd0e6" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="hiddenS-pencil" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd34d"/>
+      <stop offset="1" stop-color="#f0a500"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="260" fill="url(#hiddenS-bg)"/>
+  <g fill="#ffffff" opacity="0.35">
+    <circle cx="70" cy="60" r="38"/><circle cx="740" cy="210" r="50"/><circle cx="720" cy="40" r="18"/>
+  </g>
+  <!-- back paper (calculation sheet) -->
+  <g transform="rotate(6 560 130)">
+    <rect x="470" y="36" width="190" height="190" rx="6" fill="#fffdf6"/>
+    <g stroke="#b9c4d6" stroke-width="2" stroke-linecap="round">
+      <line x1="490" y1="66" x2="640" y2="66"/><line x1="490" y1="92" x2="640" y2="92"/>
+      <line x1="490" y1="118" x2="640" y2="118"/><line x1="490" y1="144" x2="640" y2="144"/>
+      <line x1="490" y1="170" x2="640" y2="170"/><line x1="490" y1="196" x2="640" y2="196"/>
+    </g>
+    <g fill="none" stroke="#34495e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M494 60 h12 M500 54 v12 M514 54 l10 12 M524 54 l-10 12 M532 60 h12 M532 64 h12 M552 54 v12 M560 54 q8 0 8 6 q0 6 -8 6"/>
+      <path d="M494 112 q6 -10 12 0 t12 0 M528 108 h12 M528 112 h12 M548 104 v12 M556 104 h8 v12"/>
+      <path d="M494 164 h12 M500 158 v12 M514 158 l8 12 l8 -12 M540 164 h12 M540 168 h12 M560 160 a6 6 0 1 1 0 8"/>
+    </g>
+    <g fill="none" stroke="#27ae60" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M606 58 l6 7 l12 -14"/><path d="M606 110 l6 7 l12 -14"/><path d="M606 162 l6 7 l12 -14"/>
+    </g>
+  </g>
+  <!-- main graph paper -->
+  <g transform="rotate(-4 330 130)">
+    <rect x="186" y="22" width="300" height="216" rx="6" fill="#000" opacity="0.08" transform="translate(5 6)"/>
+    <rect x="186" y="22" width="300" height="216" rx="6" fill="#ffffff"/>
+    <rect x="196" y="32" width="280" height="196" fill="url(#hiddenS-grid)"/>
+    <!-- axes -->
+    <g stroke="#2c3e50" stroke-width="2.5" stroke-linecap="round" fill="none">
+      <line x1="212" y1="212" x2="466" y2="212"/>
+      <line x1="228" y1="224" x2="228" y2="42"/>
+      <path d="M458 206 L468 212 L458 218"/>
+      <path d="M222 50 L228 40 L234 50"/>
+    </g>
+    <!-- parabola -->
+    <path d="M244 212 Q340 0 436 212" fill="none" stroke="#e74c3c" stroke-width="4" stroke-linecap="round"/>
+    <path d="M244 212 Q340 0 436 212" fill="none" stroke="#ffffff" stroke-width="1.2" stroke-dasharray="2 10" opacity="0.7"/>
+    <!-- vertex & points -->
+    <circle cx="340" cy="106" r="7" fill="#f39c12" stroke="#ffffff" stroke-width="2"/>
+    <line x1="340" y1="114" x2="340" y2="212" stroke="#f39c12" stroke-width="2" stroke-dasharray="4 4"/>
+    <circle cx="244" cy="212" r="5" fill="#2c3e50"/>
+    <circle cx="436" cy="212" r="5" fill="#2c3e50"/>
+    <circle cx="292" cy="146" r="4.5" fill="#3498db"/>
+    <circle cx="388" cy="146" r="4.5" fill="#3498db"/>
+    <line x1="292" y1="146" x2="388" y2="146" stroke="#3498db" stroke-width="1.6" stroke-dasharray="3 4"/>
+    <!-- tiny rocket at end of curve -->
+    <g transform="translate(398 158) rotate(40)">
+      <rect x="-4" y="-12" width="8" height="18" rx="2" fill="#ecf0f1" stroke="#2c3e50" stroke-width="1.2"/>
+      <path d="M-4 -12 L0 -19 L4 -12 Z" fill="#e74c3c"/>
+      <path d="M-3 6 l3 6 l3 -6 z" fill="#f39c12"/>
+    </g>
+  </g>
+  <!-- big check badge -->
+  <g transform="translate(500 186)">
+    <circle r="30" fill="#27ae60"/>
+    <circle r="30" fill="none" stroke="#ffffff" stroke-width="3" opacity="0.6"/>
+    <path d="M-13 1 l9 10 l18 -20" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <!-- pencil -->
+  <g transform="translate(150 196) rotate(-38)">
+    <rect x="0" y="-9" width="150" height="18" rx="3" fill="url(#hiddenS-pencil)"/>
+    <rect x="0" y="-3" width="150" height="2" fill="#ffffff" opacity="0.4"/>
+    <rect x="-18" y="-9" width="20" height="18" rx="4" fill="#ff8fa3"/>
+    <rect x="-2" y="-9" width="8" height="18" fill="#bdc3c7"/>
+    <path d="M150 -9 L176 0 L150 9 Z" fill="#f5d6a8"/>
+    <path d="M168 -3 L176 0 L168 3 Z" fill="#2c3e50"/>
+  </g>
+  <!-- ruler -->
+  <g transform="translate(60 120) rotate(-8)">
+    <rect x="0" y="0" width="120" height="26" rx="3" fill="#7fd1c7" opacity="0.9"/>
+    <g stroke="#2c7a70" stroke-width="2">
+      <line x1="12" y1="0" x2="12" y2="10"/><line x1="24" y1="0" x2="24" y2="6"/><line x1="36" y1="0" x2="36" y2="10"/>
+      <line x1="48" y1="0" x2="48" y2="6"/><line x1="60" y1="0" x2="60" y2="12"/><line x1="72" y1="0" x2="72" y2="6"/>
+      <line x1="84" y1="0" x2="84" y2="10"/><line x1="96" y1="0" x2="96" y2="6"/><line x1="108" y1="0" x2="108" y2="10"/>
+    </g>
+  </g>
+  <!-- math symbols floating -->
+  <g fill="none" stroke="#e67e22" stroke-width="3" stroke-linecap="round" opacity="0.7">
+    <path d="M700 100 h20 M710 90 v20"/>
+    <path d="M90 200 l14 14 M104 200 l-14 14"/>
+    <path d="M740 150 h18 M740 158 h18"/>
+    <path d="M120 40 h20 M130 32 v0" />
+    <circle cx="130" cy="32" r="2" fill="#e67e22"/><circle cx="130" cy="48" r="2" fill="#e67e22"/>
+  </g>
+</svg>

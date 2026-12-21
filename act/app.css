@@ -149,3 +149,15 @@ html.big { font-size: 112.5%; }
   .card2 { font-size: .8rem; }
   .q { font-size: 1.06rem; }
 }
+
+/* 영화 일러스트 */
+.art { margin: 12px 0 0; border-radius: 18px; overflow: hidden; box-shadow: 0 6px 18px rgba(40,30,10,.12); background: #eef2f7; line-height: 0; }
+.art img { width: 100%; display: block; object-fit: cover; }
+.art.hero img { aspect-ratio: 800 / 340; }
+.art.band img { aspect-ratio: 800 / 260; max-height: 190px; }
+.art.hero { animation: artIn .6s ease-out; }
+.art.band { animation: artIn .5s ease-out; }
+.cert .cert-art { margin: -6px -6px 12px; box-shadow: none; }
+.cert .cert-art img { aspect-ratio: 800 / 340; max-height: 200px; }
+@keyframes artIn { from { opacity: 0; transform: translateY(8px) scale(.98); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .art { animation: none; } }

@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 260">
+  <defs>
+    <linearGradient id="phx-g-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3a1f6e"/>
+      <stop offset="0.55" stop-color="#6a2c8a"/>
+      <stop offset="1" stop-color="#d9485f"/>
+    </linearGradient>
+    <radialGradient id="phx-g-glow" cx="0.5" cy="0.55" r="0.5">
+      <stop offset="0" stop-color="#ffd36b" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#ffd36b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="phx-g-shine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.35"/>
+      <stop offset="0.5" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <g id="phx-g-card">
+      <rect x="3" y="5" width="120" height="164" rx="14" fill="#1c0f33" opacity="0.35"/>
+      <rect x="0" y="0" width="120" height="164" rx="14" fill="currentColor"/>
+      <rect x="8" y="8" width="104" height="148" rx="10" fill="none" stroke="#fff" stroke-opacity="0.55" stroke-width="2"/>
+      <circle cx="60" cy="66" r="38" fill="#fff"/>
+      <rect x="22" y="116" width="76" height="9" rx="4.5" fill="#fff" opacity="0.9"/>
+      <rect x="34" y="132" width="52" height="7" rx="3.5" fill="#fff" opacity="0.55"/>
+      <rect x="0" y="0" width="120" height="164" rx="14" fill="url(#phx-g-shine)"/>
+    </g>
+    <path id="phx-g-star" d="M0 -8 L2.4 -2.4 L8 0 L2.4 2.4 L0 8 L-2.4 2.4 L-8 0 L-2.4 -2.4 Z"/>
+  </defs>
+
+  <rect width="800" height="260" fill="url(#phx-g-bg)"/>
+  <ellipse cx="400" cy="150" rx="360" ry="150" fill="url(#phx-g-glow)"/>
+
+  <!-- speed streaks -->
+  <g stroke="#fff" stroke-opacity="0.18" stroke-width="6" stroke-linecap="round">
+    <path d="M30 60 L 150 60"/><path d="M60 92 L 140 92"/><path d="M20 190 L 120 190"/>
+    <path d="M650 60 L 770 60"/><path d="M660 92 L 740 92"/><path d="M680 190 L 780 190"/>
+  </g>
+  <g fill="#ffe28a">
+    <use href="#phx-g-star" transform="translate(90 140) scale(1.2)"/>
+    <use href="#phx-g-star" transform="translate(710 140) scale(1.2)"/>
+    <use href="#phx-g-star" transform="translate(180 34)"/>
+    <use href="#phx-g-star" transform="translate(620 34)"/>
+    <use href="#phx-g-star" transform="translate(744 228) scale(0.8)"/>
+    <use href="#phx-g-star" transform="translate(56 228) scale(0.8)"/>
+  </g>
+
+  <!-- fanned cards: pivot at (400, 420) -->
+  <!-- 1. archery -->
+  <g transform="translate(136 146) rotate(-12) translate(-60 -82)" color="#2f9e8f">
+    <use href="#phx-g-card"/>
+    <circle cx="60" cy="66" r="26" fill="#e8345a"/>
+    <circle cx="60" cy="66" r="18" fill="#fff"/>
+    <circle cx="60" cy="66" r="10" fill="#ffcc33"/>
+    <path d="M90 36 L 62 64" stroke="#3a2a52" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M90 36 L 96 30 M90 36 L 98 38 M90 36 L 88 28" stroke="#3a2a52" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <!-- 2. swimming -->
+  <g transform="translate(268 128) rotate(-6) translate(-60 -82)" color="#3b7dd8">
+    <use href="#phx-g-card"/>
+    <circle cx="48" cy="56" r="9" fill="#f2c29a"/>
+    <path d="M39 54 C 40 44 58 44 57 54 Z" fill="#e8345a"/>
+    <path d="M58 60 C 70 54 80 52 90 56" stroke="#f2c29a" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <path d="M26 74 Q 34 66 42 74 T 58 74 T 74 74 T 90 74" stroke="#3b7dd8" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M30 88 Q 38 80 46 88 T 62 88 T 78 88 T 92 88" stroke="#7fb6f0" stroke-width="5" fill="none" stroke-linecap="round"/>
+  </g>
+  <!-- 3. blade running (center) -->
+  <g transform="translate(400 120) rotate(0) translate(-60 -82)" color="#e8345a">
+    <use href="#phx-g-card"/>
+    <circle cx="66" cy="40" r="8" fill="#f2c29a"/>
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M63 50 L 56 72" stroke="#e8345a" stroke-width="10"/>
+      <path d="M62 54 L 74 62 L 84 56" stroke="#f2c29a" stroke-width="5"/>
+      <path d="M61 54 L 50 64 L 42 74" stroke="#f2c29a" stroke-width="5"/>
+      <path d="M56 72 L 70 82 L 66 98" stroke="#3a2a52" stroke-width="6"/>
+      <path d="M56 72 L 46 86 L 40 92" stroke="#3a2a52" stroke-width="6"/>
+      <path d="M40 92 C 28 98 28 108 38 110 L 46 109" stroke="#56627a" stroke-width="4"/>
+    </g>
+  </g>
+  <!-- 4. wheelchair racing -->
+  <g transform="translate(532 128) rotate(6) translate(-60 -82)" color="#f08a24">
+    <use href="#phx-g-card"/>
+    <circle cx="50" cy="76" r="22" fill="none" stroke="#3a2a52" stroke-width="5"/>
+    <circle cx="50" cy="76" r="14" fill="none" stroke="#f08a24" stroke-width="3"/>
+    <circle cx="50" cy="76" r="3.5" fill="#3a2a52"/>
+    <path d="M50 76 L 92 88" stroke="#3a2a52" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="93" cy="90" r="5" fill="#3a2a52"/>
+    <path d="M38 64 C 46 50 66 46 80 54 L 82 62 C 68 60 56 64 48 72 Z" fill="#f08a24"/>
+    <circle cx="86" cy="50" r="8" fill="#f2c29a"/>
+    <path d="M78 47 C 80 38 94 38 95 47 Z" fill="#ffcc33"/>
+  </g>
+  <!-- 5. wheelchair fencing -->
+  <g transform="translate(664 146) rotate(12) translate(-60 -82)" color="#7a4fd6">
+    <use href="#phx-g-card"/>
+    <g id="phx-g-sword">
+      <path d="M42 90 L 92 40" stroke="#9aa1bb" stroke-width="3.5" stroke-linecap="round"/>
+      <ellipse cx="43" cy="89" rx="9" ry="4" transform="rotate(45 43 89)" fill="#3a2a52"/>
+      <path d="M40 92 L 30 102" stroke="#7a4fd6" stroke-width="6" stroke-linecap="round"/>
+    </g>
+    <use href="#phx-g-sword" transform="translate(120 0) scale(-1 1)"/>
+    <path d="M60 30 L 62.4 35.6 L 68 38 L 62.4 40.4 L 60 46 L 57.6 40.4 L 52 38 L 57.6 35.6 Z" fill="#ffcc33"/>
+  </g>
+</svg>

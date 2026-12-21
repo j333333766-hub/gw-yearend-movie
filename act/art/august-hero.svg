@@ -1,0 +1,191 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 340">
+  <defs>
+    <linearGradient id="augustH-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9fd3f0"/>
+      <stop offset="0.55" stop-color="#fde9c8"/>
+      <stop offset="1" stop-color="#fcd9a8"/>
+    </linearGradient>
+    <radialGradient id="augustH-sun" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fffbea"/>
+      <stop offset="0.25" stop-color="#fff1c2" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#fde68a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="augustH-wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff7e8"/>
+      <stop offset="1" stop-color="#f3e2c3"/>
+    </linearGradient>
+    <linearGradient id="augustH-glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#cfeee6"/>
+      <stop offset="1" stop-color="#8cc9bd"/>
+    </linearGradient>
+    <linearGradient id="augustH-tree" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#86c06a"/>
+      <stop offset="1" stop-color="#4d8f48"/>
+    </linearGradient>
+    <linearGradient id="augustH-road" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d8c3a2"/>
+      <stop offset="1" stop-color="#bfa57f"/>
+    </linearGradient>
+    <linearGradient id="augustH-ray" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff7d6" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#fff7d6" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="340" fill="url(#augustH-sky)"/>
+  <!-- soft clouds -->
+  <g fill="#ffffff" opacity="0.7">
+    <ellipse cx="560" cy="46" rx="60" ry="12"/><ellipse cx="600" cy="38" rx="34" ry="10"/>
+    <ellipse cx="300" cy="30" rx="46" ry="9"/>
+  </g>
+
+  <!-- background houses -->
+  <g>
+    <rect x="0" y="120" width="120" height="140" fill="#e8c9a0"/>
+    <path d="M-10 124 L60 96 L130 124 Z" fill="#b5654a"/>
+    <rect x="20" y="150" width="28" height="24" fill="#a9d4cc"/><rect x="70" y="150" width="28" height="24" fill="#a9d4cc"/>
+    <rect x="630" y="110" width="170" height="150" fill="#f0d5b0"/>
+    <rect x="630" y="104" width="170" height="10" fill="#c98b6b"/>
+    <rect x="652" y="134" width="34" height="30" fill="#a9d4cc"/><rect x="706" y="134" width="34" height="30" fill="#a9d4cc"/><rect x="760" y="134" width="34" height="30" fill="#a9d4cc"/>
+    <!-- rooftop water tank -->
+    <rect x="740" y="80" width="30" height="24" rx="4" fill="#e9eef2"/>
+    <rect x="744" y="74" width="22" height="8" rx="3" fill="#cfd8de"/>
+  </g>
+
+  <!-- utility pole & wires -->
+  <g>
+    <rect x="610" y="20" width="8" height="250" fill="#8b7765"/>
+    <rect x="596" y="40" width="36" height="5" rx="2" fill="#8b7765"/>
+    <path d="M0 52 Q300 82 600 42" stroke="#4b3f36" stroke-width="1.6" fill="none"/>
+    <path d="M0 64 Q300 96 600 44" stroke="#4b3f36" stroke-width="1.6" fill="none"/>
+    <path d="M628 42 Q720 62 800 52" stroke="#4b3f36" stroke-width="1.6" fill="none"/>
+    <!-- birds on wire -->
+    <path d="M180 66 q4 -6 8 0 M196 68 q4 -6 8 0" stroke="#4b3f36" stroke-width="2" fill="none"/>
+  </g>
+
+  <!-- photo studio (original storefront) -->
+  <g>
+    <rect x="232" y="88" width="360" height="200" fill="url(#augustH-wall)"/>
+    <rect x="224" y="80" width="376" height="12" rx="3" fill="#d9c2a0"/>
+    <!-- signboard -->
+    <rect x="262" y="98" width="300" height="44" rx="6" fill="#4fa596"/>
+    <rect x="268" y="104" width="288" height="32" rx="4" fill="none" stroke="#e8f6f2" stroke-width="2"/>
+    <!-- camera emblem -->
+    <g transform="translate(300 120)">
+      <rect x="-16" y="-9" width="32" height="20" rx="4" fill="#fff7e8"/>
+      <rect x="-8" y="-13" width="12" height="5" rx="1.5" fill="#fff7e8"/>
+      <circle cx="0" cy="1" r="7" fill="#4fa596"/>
+      <circle cx="0" cy="1" r="3.5" fill="#fff7e8"/>
+    </g>
+    <!-- abstract lettering shapes (not readable) -->
+    <g fill="#fff7e8">
+      <rect x="336" y="112" width="34" height="16" rx="5"/>
+      <rect x="380" y="112" width="34" height="16" rx="5"/>
+      <rect x="424" y="112" width="34" height="16" rx="5"/>
+      <rect x="468" y="112" width="34" height="16" rx="5"/>
+      <circle cx="526" cy="120" r="7"/>
+    </g>
+    <!-- striped awning -->
+    <path d="M244 150 H580 L596 182 H228 Z" fill="#fef3e2"/>
+    <g fill="#e07a5f">
+      <path d="M244 150 H272 L266 182 H228 Z"/>
+      <path d="M300 150 H328 L326 182 H290 Z"/>
+      <path d="M356 150 H384 L386 182 H350 Z"/>
+      <path d="M412 150 H440 L446 182 H410 Z"/>
+      <path d="M468 150 H496 L506 182 H470 Z"/>
+      <path d="M524 150 H552 L566 182 H530 Z"/>
+    </g>
+    <path d="M228 182 q12 10 24 0 q12 10 24 0 q12 10 24 0 q12 10 24 0 q12 10 24 0 q12 10 24 0 q12 10 24 0 q12 10 24 0 q12 10 24 0 q12 10 24 0 q12 10 24 0 q12 10 24 0 q12 10 24 0 q12 10 24 0 q12 10 24 0 h-8" fill="#fef3e2"/>
+    <!-- display windows -->
+    <rect x="248" y="196" width="150" height="80" rx="3" fill="url(#augustH-glass)" stroke="#4fa596" stroke-width="5"/>
+    <rect x="488" y="196" width="92" height="80" rx="3" fill="url(#augustH-glass)" stroke="#4fa596" stroke-width="5"/>
+    <!-- framed portraits in window (generic) -->
+    <g>
+      <rect x="262" y="206" width="38" height="48" rx="2" fill="#fffaf0" stroke="#9c6b4e" stroke-width="3"/>
+      <circle cx="281" cy="224" r="8" fill="#c9a98c"/><path d="M268 252 q13 -22 26 0 z" fill="#7d8fa3"/>
+      <rect x="310" y="212" width="34" height="42" rx="2" fill="#fffaf0" stroke="#9c6b4e" stroke-width="3"/>
+      <circle cx="322" cy="228" r="6" fill="#c9a98c"/><circle cx="334" cy="230" r="5" fill="#c9a98c"/>
+      <path d="M314 252 q8 -18 16 0 z M326 252 q8 -16 16 0 z" fill="#d9a3a0"/>
+      <rect x="354" y="208" width="34" height="46" rx="2" fill="#fffaf0" stroke="#9c6b4e" stroke-width="3"/>
+      <path d="M358 250 l10 -14 l8 8 l6 -6 l4 12 z" fill="#8fb98a"/><circle cx="380" cy="218" r="4" fill="#f4c27a"/>
+      <rect x="500" y="208" width="34" height="44" rx="2" fill="#fffaf0" stroke="#9c6b4e" stroke-width="3"/>
+      <circle cx="517" cy="224" r="7" fill="#c9a98c"/><path d="M505 250 q12 -20 24 0 z" fill="#4fa596"/>
+      <rect x="542" y="214" width="28" height="36" rx="2" fill="#fffaf0" stroke="#9c6b4e" stroke-width="3"/>
+      <circle cx="556" cy="230" r="9" fill="#f6d7a7"/>
+      <path d="M250 198 l40 74 M330 198 l40 74" stroke="#ffffff" stroke-width="6" opacity="0.35"/>
+    </g>
+    <!-- door -->
+    <rect x="410" y="190" width="66" height="98" rx="3" fill="#4fa596"/>
+    <rect x="418" y="198" width="50" height="62" rx="2" fill="url(#augustH-glass)"/>
+    <circle cx="466" cy="270" r="3.5" fill="#f4c27a"/>
+    <path d="M422 202 l20 52" stroke="#ffffff" stroke-width="5" opacity="0.4"/>
+    <!-- small hanging plaque (blank) -->
+    <rect x="428" y="214" width="30" height="16" rx="3" fill="#fff7e8"/>
+    <path d="M434 214 l9 -8 l9 8" stroke="#9c6b4e" stroke-width="1.5" fill="none"/>
+    <!-- flower pots -->
+    <rect x="236" y="272" width="18" height="16" rx="2" fill="#c96f53"/>
+    <circle cx="245" cy="266" r="10" fill="#6fae5c"/><circle cx="241" cy="262" r="3" fill="#f6a5b3"/><circle cx="250" cy="266" r="3" fill="#fde68a"/>
+  </g>
+
+  <!-- big summer tree (left) -->
+  <g>
+    <path d="M150 300 q6 -70 -4 -130 h22 q-8 60 4 130 z" fill="#7a5a43"/>
+    <path d="M156 200 q-30 -20 -46 -40 M162 190 q30 -24 50 -40" stroke="#7a5a43" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <g fill="url(#augustH-tree)">
+      <circle cx="100" cy="120" r="56"/><circle cx="170" cy="90" r="64"/><circle cx="226" cy="132" r="46"/><circle cx="130" cy="164" r="44"/><circle cx="196" cy="170" r="36"/>
+    </g>
+    <g fill="#a6d48a" opacity="0.6">
+      <circle cx="160" cy="62" r="24"/><circle cx="96" cy="96" r="18"/><circle cx="226" cy="114" r="16"/>
+    </g>
+    <!-- cicada -->
+    <g transform="translate(162 238) rotate(-80)">
+      <ellipse cx="0" cy="0" rx="7" ry="4" fill="#3d3a2e"/>
+      <path d="M-2 -2 q8 -8 14 -2 q-6 4 -14 2z M-2 2 q8 8 14 2 q-6 -4 -14 -2z" fill="#d4e8ea" opacity="0.85"/>
+    </g>
+    <g stroke="#7a5a43" stroke-width="1.6" fill="none" opacity="0.7">
+      <path d="M176 226 q6 -4 12 0"/><path d="M178 218 q8 -6 16 0"/>
+    </g>
+  </g>
+
+  <!-- sidewalk & road -->
+  <rect y="288" width="800" height="16" fill="#e9dcc6"/>
+  <rect y="302" width="800" height="38" fill="url(#augustH-road)"/>
+  <g stroke="#f3e9d8" stroke-width="2" opacity="0.8">
+    <line x1="60" y1="288" x2="60" y2="302"/><line x1="160" y1="288" x2="160" y2="302"/><line x1="260" y1="288" x2="260" y2="302"/><line x1="360" y1="288" x2="360" y2="302"/><line x1="460" y1="288" x2="460" y2="302"/><line x1="560" y1="288" x2="560" y2="302"/><line x1="660" y1="288" x2="660" y2="302"/><line x1="760" y1="288" x2="760" y2="302"/>
+  </g>
+  <!-- long afternoon shadows -->
+  <path d="M150 300 L230 330 L270 330 L176 300 Z" fill="#8a6f4f" opacity="0.18"/>
+  <path d="M610 296 L700 330 L716 330 L620 296 Z" fill="#8a6f4f" opacity="0.18"/>
+
+  <!-- vintage scooter (original) -->
+  <g transform="translate(650 228)">
+    <ellipse cx="34" cy="76" rx="62" ry="6" fill="#6b5640" opacity="0.25"/>
+    <!-- rear body -->
+    <path d="M14 66 q-6 -34 30 -38 h30 q14 0 16 16 l2 22 z" fill="#8fd0e0"/>
+    <path d="M40 30 h40" stroke="#ffffff" stroke-width="3" opacity="0.5" stroke-linecap="round"/>
+    <!-- seat -->
+    <rect x="34" y="20" width="46" height="11" rx="5.5" fill="#7a4b33"/>
+    <!-- floorboard -->
+    <path d="M-8 66 h30 v-10 h-26 z" fill="#5fb3c7"/>
+    <!-- front leg shield -->
+    <path d="M-20 66 q-6 -36 6 -58 l12 2 q-6 26 6 56 z" fill="#8fd0e0"/>
+    <!-- handlebar & headlight -->
+    <path d="M-14 8 l-6 -14" stroke="#6b7280" stroke-width="4" stroke-linecap="round"/>
+    <path d="M-30 -8 h22" stroke="#6b7280" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="-22" cy="-4" r="6" fill="#fff7cc" stroke="#6b7280" stroke-width="2"/>
+    <!-- basket -->
+    <rect x="-40" y="4" width="20" height="14" rx="2" fill="#d7a96f"/>
+    <path d="M-38 8 h16 M-38 13 h16" stroke="#a77b45" stroke-width="1.5"/>
+    <!-- wheels -->
+    <circle cx="-14" cy="68" r="11" fill="#2f2a26"/><circle cx="-14" cy="68" r="4.5" fill="#cbd5e1"/>
+    <circle cx="80" cy="68" r="11" fill="#2f2a26"/><circle cx="80" cy="68" r="4.5" fill="#cbd5e1"/>
+  </g>
+
+  <!-- sun flare (top-left, over everything) -->
+  <circle cx="40" cy="20" r="110" fill="url(#augustH-sun)"/>
+  <polygon points="40,20 420,120 400,160" fill="url(#augustH-ray)"/>
+  <polygon points="40,20 300,230 250,240" fill="url(#augustH-ray)" opacity="0.7"/>
+  <circle cx="330" cy="150" r="12" fill="#fff3c4" opacity="0.35"/>
+  <circle cx="420" cy="200" r="22" fill="#ffe2b3" opacity="0.25"/>
+  <circle cx="500" cy="248" r="8" fill="#fff3c4" opacity="0.4"/>
+</svg>

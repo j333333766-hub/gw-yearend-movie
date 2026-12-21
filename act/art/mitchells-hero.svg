@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 340">
+  <defs>
+    <linearGradient id="mitchellsH-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7dd3fc"/>
+      <stop offset="0.6" stop-color="#fbcfe8"/>
+      <stop offset="1" stop-color="#fed7aa"/>
+    </linearGradient>
+    <linearGradient id="mitchellsH-mesa" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f97316"/>
+      <stop offset="1" stop-color="#c2410c"/>
+    </linearGradient>
+    <linearGradient id="mitchellsH-ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fdba74"/>
+      <stop offset="1" stop-color="#f59e0b"/>
+    </linearGradient>
+    <linearGradient id="mitchellsH-car" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5eead4"/>
+      <stop offset="1" stop-color="#0d9488"/>
+    </linearGradient>
+    <linearGradient id="mitchellsH-glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e0f2fe"/>
+      <stop offset="1" stop-color="#93c5fd"/>
+    </linearGradient>
+    <linearGradient id="mitchellsH-bot" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c4b5fd"/>
+      <stop offset="1" stop-color="#7c3aed"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="340" fill="url(#mitchellsH-sky)"/>
+  <circle cx="640" cy="70" r="38" fill="#fef08a" opacity="0.9"/>
+  <circle cx="640" cy="70" r="54" fill="#fef08a" opacity="0.25"/>
+
+  <!-- mesas -->
+  <path d="M0 200 V150 h40 l10 -30 h90 l14 30 h40 V200 Z" fill="url(#mitchellsH-mesa)" opacity="0.75"/>
+  <path d="M520 200 V160 h30 l12 -40 h120 l10 40 h60 l12 -20 h36 V200 Z" fill="url(#mitchellsH-mesa)" opacity="0.6"/>
+  <path d="M260 200 V176 h20 l8 -20 h50 l8 20 h24 V200Z" fill="#fb923c" opacity="0.55"/>
+
+  <!-- ground -->
+  <rect y="196" width="800" height="144" fill="url(#mitchellsH-ground)"/>
+  <!-- road -->
+  <path d="M0 252 Q400 236 800 252 V318 Q400 300 0 318 Z" fill="#475569"/>
+  <path d="M0 256 Q400 240 800 256" stroke="#334155" stroke-width="3" fill="none"/>
+  <g stroke="#fde047" stroke-width="5" stroke-linecap="round" stroke-dasharray="34 30">
+    <path d="M0 286 Q400 268 800 286" fill="none"/>
+  </g>
+  <!-- cactus -->
+  <g fill="#16a34a">
+    <rect x="62" y="186" width="14" height="56" rx="7"/>
+    <path d="M62 214 h-10 a6 6 0 0 1 -6 -6 v-14" stroke="#16a34a" stroke-width="10" fill="none" stroke-linecap="round"/>
+    <path d="M76 206 h10 a6 6 0 0 0 6 -6 v-12" stroke="#16a34a" stroke-width="10" fill="none" stroke-linecap="round"/>
+    <rect x="726" y="196" width="12" height="44" rx="6"/>
+    <path d="M738 216 h8 a5 5 0 0 0 5 -5 v-10" stroke="#16a34a" stroke-width="8" fill="none" stroke-linecap="round"/>
+  </g>
+  <!-- dust puffs behind car -->
+  <g fill="#fde68a" opacity="0.85">
+    <circle cx="580" cy="272" r="14"/><circle cx="604" cy="262" r="10"/><circle cx="626" cy="274" r="8"/><circle cx="646" cy="266" r="5"/>
+  </g>
+
+  <!-- flying robots (original, boxy, hovering) -->
+  <g id="mitchellsH-robot">
+    <g transform="translate(150 70) rotate(-8)">
+      <ellipse cx="0" cy="34" rx="16" ry="5" fill="#a78bfa" opacity="0.4"/>
+      <rect x="-22" y="-16" width="44" height="36" rx="12" fill="url(#mitchellsH-bot)"/>
+      <rect x="-15" y="-9" width="30" height="16" rx="8" fill="#1e1b4b"/>
+      <circle cx="-6" cy="-1" r="4" fill="#f472b6"/>
+      <circle cx="6" cy="-1" r="4" fill="#f472b6"/>
+      <line x1="0" y1="-16" x2="0" y2="-26" stroke="#7c3aed" stroke-width="3"/>
+      <circle cx="0" cy="-28" r="4" fill="#facc15"/>
+      <path d="M-22 4 l-10 6 M22 4 l10 6" stroke="#7c3aed" stroke-width="4" stroke-linecap="round"/>
+      <path d="M-10 24 l10 6 l10 -6" fill="#fbbf24"/>
+    </g>
+  </g>
+  <use href="#mitchellsH-robot" transform="translate(300 -28) scale(0.7)"/>
+  <use href="#mitchellsH-robot" transform="translate(340 -36) scale(0.9)"/>
+  <use href="#mitchellsH-robot" transform="translate(620 50) scale(0.55)"/>
+
+  <!-- station wagon (original) -->
+  <g transform="translate(240 150)">
+    <ellipse cx="160" cy="128" rx="170" ry="10" fill="#1e293b" opacity="0.35"/>
+    <!-- roof rack luggage -->
+    <rect x="70" y="2" width="200" height="6" rx="3" fill="#334155"/>
+    <rect x="84" y="-26" width="58" height="28" rx="6" fill="#f43f5e"/>
+    <rect x="148" y="-20" width="46" height="22" rx="5" fill="#facc15"/>
+    <rect x="200" y="-30" width="52" height="32" rx="6" fill="#8b5cf6"/>
+    <path d="M84 -12 h58 M200 -14 h52" stroke="#ffffff" stroke-width="2" opacity="0.6"/>
+    <path d="M96 -26 q16 -10 34 0" stroke="#1e293b" stroke-width="3" fill="none"/>
+    <!-- body -->
+    <path d="M10 70 Q10 50 30 46 L76 40 L104 10 H284 Q300 10 304 30 L310 66 Q322 70 322 86 V104 Q322 116 308 116 H18 Q4 116 4 102 V84 Q4 72 10 70 Z" fill="url(#mitchellsH-car)" stroke="#115e59" stroke-width="3"/>
+    <!-- wood side panel -->
+    <path d="M110 66 H300 V96 H110 Z" fill="#b45309" opacity="0.85"/>
+    <path d="M110 74 H300 M110 88 H300" stroke="#92400e" stroke-width="2" opacity="0.6"/>
+    <!-- dents & patch -->
+    <path d="M40 84 q8 6 16 0" stroke="#115e59" stroke-width="2.5" fill="none"/>
+    <rect x="250" y="70" width="26" height="18" rx="2" fill="#a3e635" transform="rotate(-6 263 79)"/>
+    <path d="M254 72 l18 14 M272 72 l-18 14" stroke="#4d7c0f" stroke-width="1.6"/>
+    <!-- windows -->
+    <path d="M84 44 L108 18 H168 V60 H84 Z" fill="url(#mitchellsH-glass)" stroke="#115e59" stroke-width="3"/>
+    <rect x="176" y="18" width="54" height="42" fill="url(#mitchellsH-glass)" stroke="#115e59" stroke-width="3"/>
+    <path d="M238 18 H284 Q294 18 296 30 L300 60 H238 Z" fill="url(#mitchellsH-glass)" stroke="#115e59" stroke-width="3"/>
+    <!-- family silhouettes -->
+    <g>
+      <!-- driver dad -->
+      <circle cx="132" cy="38" r="13" fill="#7c2d12"/>
+      <path d="M118 30 q14 -14 28 0" fill="#3f2a1d"/>
+      <rect x="120" y="50" width="24" height="10" rx="5" fill="#2563eb"/>
+      <rect x="126" y="34" width="20" height="6" rx="3" fill="#1e293b" opacity="0.7"/>
+      <!-- teen with headphones & camera -->
+      <circle cx="202" cy="40" r="12" fill="#f2c4a0"/>
+      <path d="M188 38 q0 -18 14 -18 q14 0 14 18 q-6 -10 -14 -10 q-8 0 -14 10z" fill="#422006"/>
+      <path d="M189 40 q0 -20 13 -20 q13 0 13 20" stroke="#ec4899" stroke-width="3" fill="none"/>
+      <rect x="185" y="38" width="6" height="9" rx="3" fill="#ec4899"/>
+      <rect x="212" y="38" width="6" height="9" rx="3" fill="#ec4899"/>
+      <rect x="194" y="52" width="16" height="8" rx="2" fill="#1e293b"/>
+      <circle cx="205" cy="56" r="3" fill="#60a5fa"/>
+      <!-- little kid -->
+      <circle cx="262" cy="44" r="10" fill="#f2c4a0"/>
+      <path d="M252 42 q4 -14 18 -6 q-6 -2 -18 6z" fill="#1f2937"/>
+      <rect x="256" y="40" width="14" height="6" rx="3" fill="none" stroke="#1f2937" stroke-width="2"/>
+    </g>
+    <!-- pug-like dog head out the back window -->
+    <g transform="translate(300 20)">
+      <path d="M-6 4 q-4 -16 10 -22 q8 -3 14 0 l2 14 z" fill="#d6a76c"/>
+      <circle cx="16" cy="10" r="20" fill="#e8c08a"/>
+      <path d="M2 -6 q-10 -4 -12 8 q6 0 10 -4z" fill="#4b3621"/>
+      <path d="M30 -6 q10 -4 12 8 q-6 0 -10 -4z" fill="#4b3621"/>
+      <ellipse cx="18" cy="18" rx="12" ry="9" fill="#4b3621"/>
+      <circle cx="8" cy="6" r="4.5" fill="#ffffff"/><circle cx="28" cy="6" r="4.5" fill="#ffffff"/>
+      <circle cx="7" cy="7" r="2.5" fill="#111827"/><circle cx="29" cy="7" r="2.5" fill="#111827"/>
+      <ellipse cx="18" cy="14" rx="4" ry="3" fill="#111827"/>
+      <path d="M16 22 q2 10 6 8 q2 -4 0 -8" fill="#f472b6"/>
+      <path d="M20 -8 q-4 -4 -2 -8 M14 -6 q-2 -4 0 -8" stroke="#c08a50" stroke-width="2" fill="none"/>
+    </g>
+    <!-- lights -->
+    <rect x="6" y="76" width="12" height="10" rx="3" fill="#fef08a"/>
+    <rect x="312" y="74" width="8" height="12" rx="2" fill="#f87171"/>
+    <rect x="2" y="98" width="320" height="8" rx="4" fill="#94a3b8"/>
+    <!-- wheels -->
+    <circle cx="70" cy="116" r="22" fill="#1e293b"/><circle cx="70" cy="116" r="10" fill="#cbd5e1"/><circle cx="70" cy="116" r="3" fill="#475569"/>
+    <circle cx="256" cy="116" r="22" fill="#1e293b"/><circle cx="256" cy="116" r="10" fill="#cbd5e1"/><circle cx="256" cy="116" r="3" fill="#475569"/>
+    <path d="M62 108 l16 16 M248 108 l16 16" stroke="#94a3b8" stroke-width="2"/>
+  </g>
+
+  <!-- hand-drawn doodle stickers (original) -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- star -->
+    <path d="M60 50 l8 18 l20 2 l-15 13 l5 20 l-18 -11 l-17 11 l4 -20 l-15 -13 l20 -2 z" fill="#facc15" stroke="#1e1b4b" stroke-width="3.5" transform="rotate(-10 60 75)"/>
+    <!-- heart -->
+    <path d="M740 140 c-18 -14 -32 4 -18 18 l18 16 l18 -16 c14 -14 0 -32 -18 -18 z" fill="#f472b6" stroke="#1e1b4b" stroke-width="3.5" transform="rotate(10 740 150)"/>
+    <!-- lightning -->
+    <path transform="translate(-280 50)" d="M500 20 l-22 36 h16 l-10 30 l30 -42 h-16 l10 -24 z" fill="#22d3ee" stroke="#1e1b4b" stroke-width="3.5"/>
+    <!-- swirls / scribble -->
+    <path d="M222 28 q10 -14 20 0 t20 0 t20 0" stroke="#ec4899" stroke-width="4"/>
+    <path d="M536 120 q-12 -6 -8 -18 q6 -10 16 -4 q8 6 0 14" stroke="#8b5cf6" stroke-width="4"/>
+    <!-- sparkle crosses -->
+    <path d="M700 230 v20 M690 240 h20" stroke="#ffffff" stroke-width="4"/>
+    <path d="M110 140 v14 M103 147 h14" stroke="#ffffff" stroke-width="4"/>
+    <path d="M470 200 v14 M463 207 h14" transform="translate(-60 -110)" stroke="#1e1b4b" stroke-width="3"/>
+    <!-- smiley sticker -->
+    <g transform="translate(700 300)">
+      <circle r="18" fill="#a3e635" stroke="#1e1b4b" stroke-width="3.5"/>
+      <circle cx="-6" cy="-4" r="2.5" fill="#1e1b4b" stroke="none"/>
+      <circle cx="6" cy="-4" r="2.5" fill="#1e1b4b" stroke="none"/>
+      <path d="M-8 4 q8 9 16 0" stroke="#1e1b4b" stroke-width="3"/>
+    </g>
+    <!-- doodle arrow -->
+    <g transform="translate(250 0) scale(-1 1)">
+    <path d="M90 300 q30 -30 70 -14" stroke="#1e1b4b" stroke-width="3.5"/>
+    <path d="M150 278 l12 8 l-12 8" stroke="#1e1b4b" stroke-width="3.5"/>
+    </g>
+  </g>
+</svg>

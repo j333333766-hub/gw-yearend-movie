@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 260">
+  <defs>
+    <linearGradient id="ori-s-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#26306e"/>
+      <stop offset="1" stop-color="#4a3a86"/>
+    </linearGradient>
+    <radialGradient id="ori-s-glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffd98a" stop-opacity="0.75"/>
+      <stop offset="0.5" stop-color="#ffb86b" stop-opacity="0.25"/>
+      <stop offset="1" stop-color="#ffb86b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ori-s-shade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe6a6"/>
+      <stop offset="1" stop-color="#f7b65a"/>
+    </linearGradient>
+    <linearGradient id="ori-s-page" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fff8ea"/>
+      <stop offset="0.92" stop-color="#f6ead0"/>
+      <stop offset="1" stop-color="#e6d3ad"/>
+    </linearGradient>
+    <linearGradient id="ori-s-page2" x1="1" y1="0" x2="0" y2="0">
+      <stop offset="0" stop-color="#fff8ea"/>
+      <stop offset="0.92" stop-color="#f6ead0"/>
+      <stop offset="1" stop-color="#e6d3ad"/>
+    </linearGradient>
+    <linearGradient id="ori-s-night" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1a2260"/>
+      <stop offset="1" stop-color="#4a3a8e"/>
+    </linearGradient>
+    <linearGradient id="ori-s-room" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd9b0"/>
+      <stop offset="1" stop-color="#f3b98a"/>
+    </linearGradient>
+    <linearGradient id="ori-s-frame" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f7d98a"/>
+      <stop offset="1" stop-color="#c9922e"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="260" fill="url(#ori-s-bg)"/>
+  <g fill="#fff" opacity="0.7">
+    <circle cx="300" cy="24" r="1.4"/><circle cx="420" cy="14" r="1.2"/><circle cx="540" cy="30" r="1.5"/><circle cx="660" cy="20" r="1.2"/>
+    <circle cx="740" cy="60" r="1.4"/><circle cx="770" cy="140" r="1.2"/><circle cx="250" cy="60" r="1"/>
+  </g>
+
+  <!-- bedside table + lamp (left) -->
+  <circle cx="120" cy="90" r="140" fill="url(#ori-s-glow)"/>
+  <rect x="40" y="196" width="160" height="64" rx="6" fill="#6a4a3a"/>
+  <rect x="40" y="196" width="160" height="12" rx="4" fill="#8a6248"/>
+  <circle cx="120" cy="232" r="4" fill="#e7b44c"/>
+  <rect x="112" y="128" width="16" height="70" rx="6" fill="#4a3a6a"/>
+  <ellipse cx="120" cy="198" rx="32" ry="6" fill="#3a2e56"/>
+  <path d="M78 128 L 162 128 L 146 66 L 94 66 Z" fill="url(#ori-s-shade)"/>
+  <path d="M78 128 L 162 128" stroke="#e0963a" stroke-width="4" stroke-linecap="round"/>
+  <path d="M100 76 L 92 118" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity="0.5"/>
+
+  <!-- open storybook (center) -->
+  <g>
+    <ellipse cx="460" cy="230" rx="210" ry="12" fill="#14183e" opacity="0.45"/>
+    <path d="M262 64 L 460 76 L 658 64 L 664 224 L 460 232 L 256 224 Z" fill="#2f6f8a"/>
+    <path d="M270 60 C 340 52 410 56 460 74 L 460 222 C 410 208 340 206 270 214 Z" fill="url(#ori-s-page)"/>
+    <path d="M650 60 C 580 52 510 56 460 74 L 460 222 C 510 208 580 206 650 214 Z" fill="url(#ori-s-page2)"/>
+    <path d="M460 74 L 460 222" stroke="#d9c29a" stroke-width="2"/>
+
+    <!-- left page: outer frame (a story room) containing inner frame (night story) -->
+    <rect x="292" y="80" width="146" height="112" rx="6" fill="url(#ori-s-frame)"/>
+    <rect x="300" y="88" width="130" height="96" rx="3" fill="url(#ori-s-room)"/>
+    <!-- tiny parent & child reading in the outer picture -->
+    <rect x="300" y="160" width="130" height="24" fill="#d98a6a"/>
+    <path d="M310 160 C 310 140 330 136 336 150 L 338 160 Z" fill="#6a4a8a"/>
+    <circle cx="324" cy="132" r="9" fill="#e9b48e"/>
+    <path d="M315 130 C 314 120 334 118 333 130 C 328 124 320 124 315 130 Z" fill="#3a2a2a"/>
+    <path d="M412 160 C 412 148 400 144 394 152 L 392 160 Z" fill="#7fb4ff"/>
+    <circle cx="402" cy="142" r="7" fill="#f2c29a"/>
+    <path d="M395 140 C 395 132 410 132 409 140 C 405 136 400 136 395 140 Z" fill="#4a2e22"/>
+    <path d="M338 150 L 354 146 L 354 158 L 338 160 Z" fill="#fff"/>
+    <!-- inner frame: the night story -->
+    <rect x="340" y="94" width="54" height="44" rx="3" fill="url(#ori-s-frame)"/>
+    <rect x="345" y="99" width="44" height="34" rx="2" fill="url(#ori-s-night)"/>
+    <path d="M372 104 a6 6 0 1 0 6 8 a4.6 4.6 0 1 1 -6 -8 Z" fill="#ffe27a"/>
+    <g fill="#fff"><circle cx="352" cy="106" r="1"/><circle cx="360" cy="112" r="0.9"/><circle cx="384" cy="122" r="1"/></g>
+    <path d="M345 133 L 345 124 L 356 118 L 366 124 L 366 133 Z" fill="#14164a"/>
+    <!-- innermost tiny frame -->
+    <rect x="370" y="119" width="15" height="11" rx="1" fill="#f7d98a"/>
+    <rect x="372" y="121" width="11" height="7" fill="#ffb86b"/>
+
+    <!-- right page: abstract story lines + small star doodles -->
+    <g stroke="#9aa6c8" stroke-width="3" stroke-linecap="round">
+      <path d="M484 96 H 620"/><path d="M484 114 H 630"/><path d="M484 132 H 600"/><path d="M484 150 H 626"/><path d="M484 168 H 580"/><path d="M484 186 H 612"/>
+    </g>
+    <path d="M630 172 L 633 179 L 640 180 L 635 185 L 636 192 L 630 188 L 624 192 L 625 185 L 620 180 L 627 179 Z" fill="#ffc93c"/>
+    <!-- opening quote-like bracket ornaments framing the story -->
+    <path d="M478 86 L 472 86 L 472 196 L 478 196" fill="none" stroke="#c9922e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M636 86 L 642 86 L 642 160" fill="none" stroke="#c9922e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- ribbon -->
+    <path d="M560 216 L 560 248 L 568 240 L 576 248 L 576 214" fill="#e8345a"/>
+  </g>
+
+  <!-- floating little star trail from book -->
+  <g fill="#ffe27a">
+    <path d="M700 90 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z"/>
+    <path d="M730 44 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z" opacity="0.8"/>
+    <path d="M680 30 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z" opacity="0.6"/>
+  </g>
+  <path d="M664 120 C 690 110 700 104 704 96" stroke="#ffe27a" stroke-width="2" stroke-dasharray="3 6" fill="none" stroke-linecap="round" opacity="0.7"/>
+</svg>

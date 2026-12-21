@@ -25,6 +25,8 @@ function xpFly(n, el) {
   document.body.appendChild(d); setTimeout(() => d.remove(), 1000);
 }
 function guide(ch, text) { const img = { read: 'ch-read', walk: 'ch-walk', write: 'ch-write' }[ch] || 'ch-read'; const c = { read: 't-read', walk: 't-walk', write: 't-write' }[ch]; return `<div class="guide ${c}"><img src="img/${img}.png" alt=""><div class="bub">${text}</div></div>`; }
+/* 영화별 일러스트(art/<key>-<kind>.svg). 파일이 없으면 저절로 숨김 */
+function art(kind, cls) { return S.m ? `<figure class="art ${cls || ''}"><img src="art/${esc(S.m.key)}-${kind}.svg" alt="" loading="lazy" onerror="this.parentNode.remove()"></figure>` : ''; }
 function top(title, sub) { $('#hTitle').textContent = title; $('#hSub').textContent = sub; document.title = title + ' — 영화 감상 미션'; }
 window.scrollToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
 
@@ -164,7 +166,7 @@ function closed(op) {
   const msg = und ? '아직 상영 날짜가 정해지지 않은 영화예요.<br><span class="small">미리 보기로 해 볼 수 있지만 기록은 남지 않아요.</span>'
     : op.state === 'before' ? `이 활동지는 <b>${esc(op.date)} ${hh(op.from)}</b>에 열려요.<br><span class="small">상영 당일 ${hh(op.from)}부터 ${hh(op.to)}까지 쓸 수 있어요.</span>`
     : `작성 시간이 끝났어요.<br><span class="small">이 활동지는 ${esc(op.date)} ${hh(op.from)}부터 ${hh(op.to)}까지 쓸 수 있었어요.</span>`;
-  app.innerHTML = `<div class="panel peek t-read mt">${filmHead(m)}
+  app.innerHTML = art('hero', 'hero') + `<div class="panel peek t-read mt">${filmHead(m)}
     <div class="guidebox mt2" id="closed" style="text-align:center;font-size:1.1rem">${und ? '🎬' : '⏰'} ${msg}</div>
     ${und ? '<button class="btn block mt2" id="pv">미리 보기 ▶</button>' : `<details class="mt2"><summary class="small" style="cursor:pointer">선생님 미리 보기</summary><div class="row mt"><input class="field" id="tc" type="password" placeholder="대시보드 비밀번호" autocomplete="off"><button class="btn" id="pv" style="flex:0 0 auto">열기</button></div></details>`}
     <div id="err"></div><div class="center mt"><a href="./" class="small">← 다른 영화 고르기</a></div></div>`;
@@ -190,7 +192,7 @@ function form(op) {
   const m = S.m, last = load(STORE + ':who', {});
   const fixedSubj = m.subjects.includes(op.subject) ? op.subject : qs.get('s') && m.subjects.includes(qs.get('s')) ? qs.get('s') : (m.subjects.length === 1 ? m.subjects[0] : '');
   const cls = window.CLASSES || 12;
-  app.innerHTML = `<div class="panel peek t-read mt">${filmHead(m)}
+  app.innerHTML = art('hero', 'hero') + `<div class="panel peek t-read mt">${filmHead(m)}
     <div class="guidebox mt"><b>이렇게 해요</b><ol style="margin:6px 0 0;padding-left:20px">
       <li>① <b>영화 이해 퀴즈</b> 10문제 — ${P.quiz}개 이상 맞히면 통과</li>
       <li>② <b>게임 미션</b> — 끝까지 해결하면 통과</li>
@@ -272,7 +274,7 @@ function map() {
   const nextI = st.findIndex(s => !s.done);
   const lvUp = lv.i > (p.lvSeen || 0); if (lvUp) { p.lvSeen = lv.i; persist(); }
   const talk = p.passed ? '모든 미션 통과! 🏆 선생님 화면에 기록됐어요.' : nextI === 0 ? '먼저 <b>① 영화 이해 퀴즈</b>부터! 영화 내용을 잘 기억하나 볼까요?' : `좋아요! 이제 <b>${st[nextI].n}. ${st[nextI].t.split(' · ')[0]}</b> 차례예요.`;
-  app.innerHTML = guide(['read', 'walk', 'write', 'read'][Math.max(0, nextI)] || 'walk', talk) +
+  app.innerHTML = art('hero', 'hero') + guide(['read', 'walk', 'write', 'read'][Math.max(0, nextI)] || 'walk', talk) +
     `<div class="panel t-walk"><div class="lv"><span>Lv.${lv.i + 1} ${lv.name}</span><span>${p.xp} XP${lv.next ? ` · 다음 단계까지 ${lv.next}` : ''}</span></div><div class="xpbar"><i style="width:${lv.pct}%"></i></div>
     <div class="badges">${BADGES.map(b => `<span class="bdg ${p.badges.includes(b.id) ? '' : 'off'}" title="${esc(b.d)}">${b.i} ${b.t}</span>`).join('')}</div></div>
     <div class="stages">${st.map((s, i) => `<button class="stage ${s.ch} ${s.done ? 'done' : ''}" data-k="${s.k}" ${nextI >= 0 && i > nextI && !s.done ? 'disabled' : ''}>
@@ -307,7 +309,7 @@ function quiz() {
     else if (q.t === 'mc') body = `<div class="opts">${q.order.map(k => `<button class="opt" data-v="${k}">${esc(q.o[k])}</button>`).join('')}</div>`;
     else body = `<div class="small">카드를 <b>일어난 순서대로</b> 누르세요. 잘못 놓은 카드는 위 칸을 누르면 빠져요.</div><div class="picked" id="pk"></div><div class="pool" id="pool"></div><button class="btn block mt" id="chk" disabled>확인</button>`;
     let streak = 0; for (let k = res.length - 1; k >= 0 && res[k]; k--) streak++;
-    app.innerHTML = `<div class="panel t-read mt"><div class="qhead"><span>문제 ${i + 1} / ${qs10.length}${streak >= 2 ? ` <span class="combo">🔥 ${streak}연속 정답</span>` : ''}</span>${dots()}</div>
+    app.innerHTML = (i === 0 ? art('hero', 'band') : '') + `<div class="panel t-read mt"><div class="qhead"><span>문제 ${i + 1} / ${qs10.length}${streak >= 2 ? ` <span class="combo">🔥 ${streak}연속 정답</span>` : ''}</span>${dots()}</div>
       <div class="q">${esc(q.q)}</div>${body}<div id="fb"></div></div>`;
     if (q.t === 'order') orderUI(q); else app.querySelectorAll('.opt').forEach(b => b.onclick = () => answer(q, b));
   }
@@ -363,7 +365,7 @@ const GAME_NAME = { match: '🃏 카드 짝 맞추기', cipher: '🔐 방탈출 
 function game() {
   const g = S.m.game;
   top(S.m.title, '② 게임 미션 · ' + (GAME_NAME[g.type] || ''));
-  app.innerHTML = guide('walk', `<b>${esc(g.title)}</b><br>${esc(g.intro || '')}`) + `<div class="panel t-walk" id="gp"></div>`;
+  app.innerHTML = art('game', 'band') + guide('walk', `<b>${esc(g.title)}</b><br>${esc(g.intro || '')}`) + `<div class="panel t-walk" id="gp"></div>`;
   const box = $('#gp');
   const finish = (mistakes) => {
     const p = S.p; const first = !p.game.done;
@@ -525,7 +527,7 @@ function subject() {
   const sm = S.m.subject[S.subj]; if (!sm) { toast('교과 미션이 없어요'); return map(); }
   top(S.m.title, '③ 교과 미션 · ' + S.subj);
   const items = sm.items || []; let i = 0, wrongAll = 0;
-  app.innerHTML = guide('write', `<b>${esc(sm.title || S.subj + ' 미션')}</b><br>영화 속 장면을 ${esc(S.subj)} 눈으로 다시 봐요. 문제를 풀고 내 생각을 써요.`) + `<div class="panel t-write" id="sp"></div>`;
+  app.innerHTML = art('subj', 'band') + guide('write', `<b>${esc(sm.title || S.subj + ' 미션')}</b><br>영화 속 장면을 ${esc(S.subj)} 눈으로 다시 봐요. 문제를 풀고 내 생각을 써요.`) + `<div class="panel t-write" id="sp"></div>`;
   const box = $('#sp');
   function showItem() {
     if (i >= items.length) return writeUI();
@@ -580,7 +582,7 @@ function subject() {
 function reflect() {
   const r = S.p.ref;
   top(S.m.title, '④ 나의 감상');
-  app.innerHTML = guide('read', '마지막 단계! 영화를 본 <b>나만의 생각</b>을 남겨요. 친구들의 별점이 모여 「우리 반 올해의 영화」를 뽑아요.') +
+  app.innerHTML = art('hero', 'band') + guide('read', '마지막 단계! 영화를 본 <b>나만의 생각</b>을 남겨요. 친구들의 별점이 모여 「우리 반 올해의 영화」를 뽑아요.') +
     `<div class="panel t-read"><span class="lbl">⭐ 이 영화에 별점을 준다면?</span><div class="stars" id="st">${[1, 2, 3, 4, 5].map(k => `<button data-k="${k}" class="${k <= r.stars ? 'on' : ''}" aria-label="별 ${k}개">⭐</button>`).join('')}</div>
     <span class="lbl">💬 기억에 남는 대사나 장면 (내 기억대로 써도 돼요)</span><input class="field" id="qt" maxlength="120" value="${esc(r.quote)}" placeholder="예) “…” 라고 말한 장면">
     <span class="lbl">📝 한 줄 넘는 소감 — 무엇을 느꼈고, 누구에게 추천하고 싶나요? (${P.reviewMin}자 이상)</span>
@@ -602,7 +604,7 @@ function reflect() {
 function done() {
   const p = S.p, lv = level(p.xp);
   top(S.m.title, '🏆 미션 통과');
-  app.innerHTML = `<div class="cert mt2"><div class="big">🏆</div><div class="small">구월중학교 학년말 교과연계 프로그램</div>
+  app.innerHTML = `<div class="cert mt2">${art('hero', 'cert-art')}<div class="big">🏆</div><div class="small">구월중학교 학년말 교과연계 프로그램</div>
     <h2>영화 감상 미션 통과</h2>
     <p style="font-size:1.1rem;font-weight:800">${S.preview ? '미리 보기(기록 안 됨)' : `${S.who.g}학년 ${S.who.c}반 ${S.who.n}번 ${esc(S.who.name)}`}</p>
     <p>「${esc(S.m.title)}」 · ${esc(S.subj)} 연계<br>이해 퀴즈 ${p.quiz.best}/10 · 게임 미션 성공 · 교과 미션 완료 · 별점 ${'⭐'.repeat(p.ref.stars)}</p>

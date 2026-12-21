@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 260">
+  <defs>
+    <linearGradient id="vivoS-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e3f7f2"/>
+      <stop offset="1" stop-color="#fff0d9"/>
+    </linearGradient>
+    <linearGradient id="vivoS-clave" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e09a5c"/>
+      <stop offset="1" stop-color="#a85a2a"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="260" fill="url(#vivoS-bg)"/>
+  <g fill="#ffffff" opacity="0.6">
+    <circle cx="60" cy="50" r="36"/><circle cx="760" cy="220" r="46"/>
+  </g>
+  <!-- sheet with staff -->
+  <g transform="rotate(-3 210 120)">
+    <rect x="70" y="40" width="270" height="170" rx="8" fill="#000" opacity="0.07" transform="translate(5 6)"/>
+    <rect x="70" y="40" width="270" height="170" rx="8" fill="#ffffff"/>
+    <g stroke="#9aa5b8" stroke-width="1.6">
+      <line x1="90" y1="78" x2="320" y2="78"/><line x1="90" y1="90" x2="320" y2="90"/><line x1="90" y1="102" x2="320" y2="102"/>
+      <line x1="90" y1="114" x2="320" y2="114"/><line x1="90" y1="126" x2="320" y2="126"/>
+      <line x1="90" y1="150" x2="320" y2="150"/><line x1="90" y1="162" x2="320" y2="162"/><line x1="90" y1="174" x2="320" y2="174"/>
+      <line x1="90" y1="186" x2="320" y2="186"/><line x1="90" y1="198" x2="320" y2="198"/>
+      <line x1="205" y1="78" x2="205" y2="126"/><line x1="320" y1="78" x2="320" y2="126"/>
+      <line x1="205" y1="150" x2="205" y2="198"/><line x1="320" y1="150" x2="320" y2="198"/>
+    </g>
+    <!-- notes row 1 -->
+    <g fill="#2b2d42">
+      <ellipse cx="116" cy="108" rx="6.5" ry="5" transform="rotate(-20 116 108)"/><rect x="121" y="72" width="2.4" height="36"/>
+      <ellipse cx="148" cy="102" rx="6.5" ry="5" transform="rotate(-20 148 102)"/><rect x="153" y="66" width="2.4" height="36"/>
+      <ellipse cx="180" cy="96" rx="6.5" ry="5" transform="rotate(-20 180 96)"/><rect x="185" y="60" width="2.4" height="36"/>
+      <path d="M121 72 L187.4 60 v6 L121 78 z"/>
+      <ellipse cx="236" cy="102" rx="6.5" ry="5" transform="rotate(-20 236 102)"/><rect x="241" y="66" width="2.4" height="36"/>
+      <ellipse cx="280" cy="96" rx="6.5" ry="5" transform="rotate(-20 280 96)"/><rect x="285" y="60" width="2.4" height="36"/>
+      <path d="M241 66 q10 4 12 14 q-4 -6 -12 -8z"/><path d="M285 60 q10 4 12 14 q-4 -6 -12 -8z"/>
+    </g>
+    <!-- notes row 2 (rests + notes) -->
+    <g fill="#2b2d42">
+      <path d="M112 162 l6 6 l-5 6 l6 6 q-8 -2 -6 6 q-8 -6 2 -8 l-5 -6 l6 -6 z"/>
+      <ellipse cx="150" cy="180" rx="6.5" ry="5" transform="rotate(-20 150 180)"/><rect x="155" y="144" width="2.4" height="36"/>
+      <ellipse cx="182" cy="174" rx="6.5" ry="5" transform="rotate(-20 182 174)"/><rect x="187" y="138" width="2.4" height="36"/>
+      <path d="M155 144 L189.4 138 v6 L155 150 z"/>
+      <ellipse cx="240" cy="168" rx="6.5" ry="5" transform="rotate(-20 240 168)"/><rect x="245" y="132" width="2.4" height="36"/>
+      <ellipse cx="290" cy="174" rx="6.5" ry="5" transform="rotate(-20 290 174)"/><rect x="295" y="138" width="2.4" height="36"/>
+    </g>
+  </g>
+  <!-- rhythm grid: 2 bars x 8 steps (3-2 clave) -->
+  <g transform="translate(372 58)">
+    <rect x="-14" y="-16" width="300" height="150" rx="14" fill="#2b2d42"/>
+    <!-- bar 1: x . . x . . x . -->
+    <g>
+      <rect x="0" y="0" width="30" height="48" rx="6" fill="#ff8c42"/>
+      <rect x="34" y="0" width="30" height="48" rx="6" fill="#43465e"/>
+      <rect x="68" y="0" width="30" height="48" rx="6" fill="#43465e"/>
+      <rect x="102" y="0" width="30" height="48" rx="6" fill="#ff8c42"/>
+      <rect x="136" y="0" width="30" height="48" rx="6" fill="#43465e"/>
+      <rect x="170" y="0" width="30" height="48" rx="6" fill="#43465e"/>
+      <rect x="204" y="0" width="30" height="48" rx="6" fill="#ff8c42"/>
+      <rect x="238" y="0" width="30" height="48" rx="6" fill="#43465e"/>
+    </g>
+    <g fill="#ffffff"><circle cx="15" cy="24" r="8"/><circle cx="117" cy="24" r="8"/><circle cx="219" cy="24" r="8"/></g>
+    <!-- bar 2: . . x . x . . . -->
+    <g>
+      <rect x="0" y="66" width="30" height="48" rx="6" fill="#43465e"/>
+      <rect x="34" y="66" width="30" height="48" rx="6" fill="#43465e"/>
+      <rect x="68" y="66" width="30" height="48" rx="6" fill="#4ecdc4"/>
+      <rect x="102" y="66" width="30" height="48" rx="6" fill="#43465e"/>
+      <rect x="136" y="66" width="30" height="48" rx="6" fill="#4ecdc4"/>
+      <rect x="170" y="66" width="30" height="48" rx="6" fill="#43465e"/>
+      <rect x="204" y="66" width="30" height="48" rx="6" fill="#43465e"/>
+      <rect x="238" y="66" width="30" height="48" rx="6" fill="#43465e"/>
+    </g>
+    <g fill="#ffffff"><circle cx="83" cy="90" r="8"/><circle cx="151" cy="90" r="8"/></g>
+    <!-- step markers -->
+    <g fill="#8d90a8">
+      <circle cx="15" cy="56" r="2"/><circle cx="83" cy="56" r="2"/><circle cx="151" cy="56" r="2"/><circle cx="219" cy="56" r="2"/>
+      <circle cx="15" cy="122" r="2"/><circle cx="83" cy="122" r="2"/><circle cx="151" cy="122" r="2"/><circle cx="219" cy="122" r="2"/>
+    </g>
+    <!-- grouping brackets 3+3+2 -->
+    <g fill="none" stroke="#ffd166" stroke-width="2.5" stroke-linecap="round">
+      <path d="M2 -8 h94"/><path d="M104 -8 h94"/><path d="M206 -8 h60"/>
+    </g>
+  </g>
+  <!-- claves -->
+  <g transform="translate(700 120)">
+    <ellipse cx="0" cy="70" rx="50" ry="7" fill="#000" opacity="0.08"/>
+    <g transform="rotate(-60)">
+      <rect x="-70" y="-9" width="140" height="18" rx="9" fill="url(#vivoS-clave)"/>
+      <rect x="-60" y="-5" width="120" height="3" rx="1.5" fill="#ffffff" opacity="0.35"/>
+    </g>
+    <g transform="rotate(30) translate(0 -26)">
+      <rect x="-56" y="-9" width="112" height="18" rx="9" fill="url(#vivoS-clave)"/>
+      <rect x="-48" y="-5" width="96" height="3" rx="1.5" fill="#ffffff" opacity="0.35"/>
+    </g>
+    <g stroke="#ff8c42" stroke-width="3.5" stroke-linecap="round">
+      <line x1="-22" y1="-62" x2="-30" y2="-76"/><line x1="-6" y1="-66" x2="-6" y2="-82"/><line x1="10" y1="-62" x2="18" y2="-76"/>
+    </g>
+  </g>
+  <!-- floating notes -->
+  <g fill="#ff8c42" opacity="0.8">
+    <g transform="translate(372 210)"><ellipse cx="0" cy="14" rx="5" ry="4" transform="rotate(-20 0 14)"/><rect x="3.6" y="-3" width="2.2" height="17"/></g>
+    <g transform="translate(640 30)" fill="#4ecdc4"><ellipse cx="0" cy="14" rx="5" ry="4" transform="rotate(-20 0 14)"/><rect x="3.6" y="-3" width="2.2" height="17"/><path d="M3.6 -3 q8 3 10 11 q-3 -5 -10 -6z"/></g>
+  </g>
+</svg>

@@ -1,0 +1,187 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 260">
+  <defs>
+    <linearGradient id="augustG-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3b1420"/>
+      <stop offset="1" stop-color="#5c1f2b"/>
+    </linearGradient>
+    <radialGradient id="augustG-safe" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ff6b6b" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#ff6b6b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="augustG-table" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8a5a44"/>
+      <stop offset="1" stop-color="#5a3628"/>
+    </linearGradient>
+    <linearGradient id="augustG-tray" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f1f5f9"/>
+      <stop offset="1" stop-color="#cbd5e1"/>
+    </linearGradient>
+    <linearGradient id="augustG-liquid" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fca5a5" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#fecaca" stop-opacity="0.8"/>
+    </linearGradient>
+    <linearGradient id="augustG-cam" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4b5563"/>
+      <stop offset="1" stop-color="#1f2937"/>
+    </linearGradient>
+    <linearGradient id="augustG-can" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#facc15"/>
+      <stop offset="0.5" stop-color="#fde68a"/>
+      <stop offset="1" stop-color="#eab308"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="260" fill="url(#augustG-bg)"/>
+  <!-- safelight glow -->
+  <circle cx="700" cy="40" r="170" fill="url(#augustG-safe)"/>
+  <!-- safelight -->
+  <g>
+    <line x1="700" y1="0" x2="700" y2="22" stroke="#1f1115" stroke-width="3"/>
+    <rect x="684" y="20" width="32" height="10" rx="3" fill="#1f1115"/>
+    <path d="M684 30 h32 l-4 22 h-24 z" fill="#ef4444"/>
+    <ellipse cx="700" cy="52" rx="12" ry="4" fill="#fecaca"/>
+    <circle cx="700" cy="48" r="20" fill="#ff8080" opacity="0.35"/>
+  </g>
+
+  <!-- clothesline of prints -->
+  <path d="M0 36 Q330 74 640 40" stroke="#e7cfc4" stroke-width="2" fill="none"/>
+  <g>
+    <!-- print 1: mountain -->
+    <g transform="translate(70 44) rotate(-4)">
+      <rect x="-4" y="-6" width="8" height="12" rx="2" fill="#c08457"/>
+      <rect x="-30" y="4" width="60" height="50" fill="#fffaf0"/>
+      <rect x="-25" y="9" width="50" height="34" fill="#9cc7d9"/>
+      <path d="M-25 43 l16 -20 l10 10 l8 -8 l16 18 z" fill="#5f9a6a"/>
+      <circle cx="14" cy="16" r="4" fill="#fde68a"/>
+    </g>
+    <!-- print 2: portrait -->
+    <g transform="translate(170 56) rotate(3)">
+      <rect x="-4" y="-6" width="8" height="12" rx="2" fill="#c08457"/>
+      <rect x="-28" y="4" width="56" height="58" fill="#fffaf0"/>
+      <rect x="-23" y="9" width="46" height="40" fill="#e5d3c0"/>
+      <circle cx="0" cy="24" r="8" fill="#b08968"/>
+      <path d="M-14 49 q14 -22 28 0 z" fill="#6b7a8f"/>
+    </g>
+    <!-- print 3: ice cream / summer -->
+    <g transform="translate(270 62) rotate(-3)">
+      <rect x="-4" y="-6" width="8" height="12" rx="2" fill="#c08457"/>
+      <rect x="-28" y="4" width="56" height="54" fill="#fffaf0"/>
+      <rect x="-23" y="9" width="46" height="36" fill="#f9d8b5"/>
+      <path d="M-8 30 l8 14 l8 -14 z" fill="#d9a066"/>
+      <circle cx="0" cy="26" r="8" fill="#f9a8d4"/>
+    </g>
+    <!-- print 4: still developing (faint) -->
+    <g transform="translate(370 64) rotate(4)">
+      <rect x="-4" y="-6" width="8" height="12" rx="2" fill="#c08457"/>
+      <rect x="-28" y="4" width="56" height="54" fill="#fffaf0"/>
+      <rect x="-23" y="9" width="46" height="36" fill="#f1e4d8"/>
+      <circle cx="-6" cy="24" r="6" fill="#d8c3b2"/><circle cx="8" cy="26" r="5" fill="#d8c3b2"/>
+    </g>
+    <!-- print 5: house -->
+    <g transform="translate(470 60) rotate(-2)">
+      <rect x="-4" y="-6" width="8" height="12" rx="2" fill="#c08457"/>
+      <rect x="-28" y="4" width="56" height="54" fill="#fffaf0"/>
+      <rect x="-23" y="9" width="46" height="36" fill="#bfe3dd"/>
+      <rect x="-12" y="26" width="24" height="19" fill="#f3e2c3"/>
+      <path d="M-15 27 l15 -12 l15 12 z" fill="#e07a5f"/>
+    </g>
+    <!-- print 6 -->
+    <g transform="translate(570 50) rotate(5)">
+      <rect x="-4" y="-6" width="8" height="12" rx="2" fill="#c08457"/>
+      <rect x="-28" y="4" width="56" height="54" fill="#fffaf0"/>
+      <rect x="-23" y="9" width="46" height="36" fill="#fde68a"/>
+      <circle cx="0" cy="27" r="11" fill="#f59e0b"/>
+      <path d="M-23 45 q23 -10 46 0 z" fill="#86c06a"/>
+    </g>
+  </g>
+
+  <!-- table -->
+  <rect y="196" width="800" height="64" fill="url(#augustG-table)"/>
+  <rect y="192" width="800" height="8" fill="#a06a4f"/>
+
+  <!-- film camera (generic rangefinder) -->
+  <g transform="translate(112 150)">
+    <ellipse cx="0" cy="48" rx="84" ry="7" fill="#1f1115" opacity="0.4"/>
+    <rect x="-72" y="-30" width="144" height="76" rx="12" fill="url(#augustG-cam)"/>
+    <rect x="-72" y="-6" width="144" height="34" fill="#a78b6d"/>
+    <path d="M-72 -6 h144 M-72 28 h144" stroke="#6b5442" stroke-width="2"/>
+    <rect x="-56" y="-42" width="26" height="14" rx="3" fill="#374151"/>
+    <rect x="34" y="-40" width="22" height="12" rx="3" fill="#374151"/>
+    <circle cx="45" cy="-42" r="5" fill="#cbd5e1"/>
+    <rect x="-58" y="-22" width="26" height="12" rx="3" fill="#cbd5e1"/>
+    <rect x="34" y="-22" width="22" height="12" rx="3" fill="#94a3b8"/>
+    <!-- lens -->
+    <circle cx="0" cy="12" r="36" fill="#111827"/>
+    <circle cx="0" cy="12" r="28" fill="#374151" stroke="#9ca3af" stroke-width="3"/>
+    <circle cx="0" cy="12" r="17" fill="#1e3a5f"/>
+    <circle cx="0" cy="12" r="9" fill="#312e81"/>
+    <circle cx="-7" cy="4" r="5" fill="#ffffff" opacity="0.6"/>
+    <circle cx="6" cy="18" r="2.5" fill="#ffffff" opacity="0.4"/>
+  </g>
+
+  <!-- film canister and strip -->
+  <g>
+    <g transform="translate(236 168)">
+      <rect x="-16" y="-26" width="32" height="50" rx="6" fill="url(#augustG-can)"/>
+      <rect x="-10" y="-34" width="20" height="10" rx="2" fill="#374151"/>
+      <rect x="-16" y="-8" width="32" height="14" fill="#1f2937"/>
+    </g>
+    <path d="M252 168 Q300 140 340 176 Q380 212 420 180" stroke="#2a1b17" stroke-width="26" fill="none"/>
+    <path d="M252 168 Q300 140 340 176 Q380 212 420 180" stroke="#e8a87c" stroke-width="14" stroke-dasharray="20 5" fill="none" opacity="0.55"/>
+    <path d="M252 157 Q300 129 340 165 Q380 201 420 169" stroke="#f5e6d8" stroke-width="3" stroke-dasharray="4 5" fill="none"/>
+    <path d="M252 179 Q300 151 340 187 Q380 223 420 191" stroke="#f5e6d8" stroke-width="3" stroke-dasharray="4 5" fill="none"/>
+  </g>
+
+  <!-- developing tray with emerging photo -->
+  <g transform="translate(560 0)">
+    <path d="M-110 196 l16 -34 h188 l16 34 z" fill="url(#augustG-tray)"/>
+    <path d="M-96 190 l10 -22 h172 l10 22 z" fill="url(#augustG-liquid)"/>
+    <!-- photo in liquid -->
+    <g transform="rotate(-4 0 180)">
+      <rect x="-44" y="168" width="88" height="22" fill="#fffaf0" opacity="0.9"/>
+      <rect x="-38" y="171" width="76" height="16" fill="#f1d9cf"/>
+      <circle cx="-12" cy="178" r="5" fill="#c9a896" opacity="0.7"/>
+      <circle cx="8" cy="179" r="4" fill="#c9a896" opacity="0.5"/>
+    </g>
+    <!-- ripples -->
+    <path d="M60 176 q8 -4 16 0 M-80 184 q8 -4 16 0" stroke="#ffffff" stroke-width="2" fill="none" opacity="0.6"/>
+    <!-- tongs -->
+    <path d="M70 140 l-32 34 M80 146 l-36 30" stroke="#d6d3d1" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="76" cy="142" r="6" fill="#a8a29e"/>
+  </g>
+
+  <!-- bottles -->
+  <g>
+    <rect x="696" y="140" width="30" height="56" rx="6" fill="#7c2d12"/>
+    <rect x="703" y="128" width="16" height="14" rx="3" fill="#292524"/>
+    <rect x="700" y="160" width="22" height="18" rx="2" fill="#fef3c7"/>
+    <rect x="736" y="150" width="26" height="46" rx="6" fill="#57534e"/>
+    <rect x="742" y="140" width="14" height="12" rx="3" fill="#292524"/>
+    <rect x="740" y="166" width="18" height="14" rx="2" fill="#fef3c7"/>
+  </g>
+  <!-- table grain -->
+  <g stroke="#4a2c20" stroke-width="2" opacity="0.35" fill="none">
+    <path d="M0 220 Q200 214 400 222 T800 218"/>
+    <path d="M0 244 Q220 238 420 246 T800 240"/>
+  </g>
+  <!-- loose prints & loupe on table -->
+  <g transform="translate(300 232) rotate(-8)">
+    <rect x="-30" y="-20" width="60" height="44" fill="#fffaf0"/>
+    <rect x="-25" y="-15" width="50" height="28" fill="#bfe3dd"/>
+    <path d="M-25 13 q25 -16 50 0 z" fill="#86c06a"/>
+  </g>
+  <g transform="translate(360 238) rotate(10)">
+    <rect x="-28" y="-18" width="56" height="40" fill="#fffaf0"/>
+    <rect x="-23" y="-13" width="46" height="26" fill="#f9d8b5"/>
+    <circle cx="0" cy="0" r="7" fill="#e07a5f"/>
+  </g>
+  <g transform="translate(470 236)">
+    <circle r="14" fill="#e0f2fe" opacity="0.5" stroke="#d6d3d1" stroke-width="4"/>
+    <path d="M10 10 l18 12" stroke="#292524" stroke-width="7" stroke-linecap="round"/>
+  </g>
+  <!-- negatives strip on table -->
+  <g transform="translate(620 230) rotate(-4)">
+    <rect x="-70" y="-10" width="140" height="22" fill="#3a2520"/>
+    <g fill="#c8865a" opacity="0.7"><rect x="-64" y="-5" width="28" height="12"/><rect x="-30" y="-5" width="28" height="12"/><rect x="4" y="-5" width="28" height="12"/><rect x="38" y="-5" width="28" height="12"/></g>
+  </g>
+</svg>
