@@ -152,7 +152,7 @@ async function start() {
   let op;
   try { op = await ask({ action: 'open', movie: S.key }, () => { app.innerHTML = '<p class="center small mt2">접속이 많아 기다리는 중이에요. 화면을 닫지 마세요…</p>'; }); }
   catch (e) { app.innerHTML = '<div class="err mt2">서버에 연결하지 못했어요. 인터넷을 확인하고 새로 고침해 주세요.</div>'; return; }
-  if (op.state === 'open') return form(op);
+  if (op.state === 'open' || qs.get('test')) return form(op); // ?test=1: 시험 계정(1학년 0반 0번)으로 아무 때나 해 보기(다른 번호는 서버가 막음)
   closed(op);
 }
 /* 작성 시간이 아닐 때. 아직 정해지지 않은 영화는 선생님이 고를 수 있게 기록 없는 미리 보기를 열어 둠 */
